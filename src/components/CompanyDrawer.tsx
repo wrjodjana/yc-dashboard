@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useIndex, industryOf } from "../lib/data";
 import { FORM_HINT, FORM_LABEL, batchName } from "../lib/labels";
 import { useCompare, useLinkTo, useOpenCompany } from "../lib/nav";
@@ -32,8 +32,8 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
   const neighbours = c.neighbours.map((id) => index.byId.get(id)).filter((n): n is Company => Boolean(n));
   const sameGroup = neighbours.filter((n) => n.group === c.group);
   const elsewhere = neighbours.filter((n) => n.group !== c.group);
-  const peers = index.dataset.companies.filter((x) => x.group === c.group && x.id !== c.id).length;
   const inCompare = compare.includes(c.id);
+  const onGroupPage = useLocation().pathname === `/${group.industry}/${group.id}`;
 
   return (
     <aside className="drawer" aria-label={`${c.name} details`}>
@@ -92,18 +92,19 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
 
         {c.description && <p className="description">{c.description}</p>}
 
-        <section className="drawer-section">
-          <h3>Group</h3>
-          <Link className="group-card" to={linkTo(`/${group.industry}/${group.id}`)}>
-            <span className="group-card-path">{industry.name}</span>
-            <strong>{group.name}</strong>
-            <span className="why">{group.why}</span>
-            <span className="muted">
-              {peers} other {peers === 1 ? "company" : "companies"}
-              {c.suggested && " · placed automatically, not reviewed yet"}
-            </span>
-          </Link>
-        </section>
+        {onGroupPage ? (
+          c.suggested && <p className="muted small">Placed in this group automatically, not reviewed yet</p>
+        ) : (
+          <section className="drawer-section">
+            <h3>Group</h3>
+            <Link className="group-card" to={linkTo(`/${group.industry}/${group.id}`)}>
+              <span className="group-card-path">{industry.name}</span>
+              <strong>{group.name}</strong>
+              <span className="why">{group.why}</span>
+              {c.suggested && <span className="muted">Placed automatically, not reviewed yet</span>}
+            </Link>
+          </section>
+        )}
 
         <NeighbourList title="Closest in this group" companies={sameGroup} />
         <NeighbourList title="Closest in other groups" companies={elsewhere} showGroup />

@@ -65,6 +65,16 @@ test("a company opens in the drawer with links and its closest companies", async
   await expect(page).not.toHaveURL(/company=/);
 });
 
+test("the drawer links to the company's group only when that group is not already open", async ({ page }) => {
+  await page.goto("./healthcare/rcm?company=taiga");
+  const drawer = page.getByRole("complementary", { name: "Taiga details" });
+  await expect(drawer.getByText("Closest in this group")).toBeVisible();
+  await expect(drawer.locator(".group-card")).toHaveCount(0);
+
+  await page.goto("./healthcare?company=taiga");
+  await expect(drawer.locator(".group-card")).toBeVisible();
+});
+
 test("j and k move through the table", async ({ page }) => {
   await page.goto("./healthcare/dental");
   const rows = page.locator("table.companies tbody tr");
