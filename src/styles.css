@@ -672,17 +672,6 @@ kbd {
 
 p.why {
   font-size: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.why-label {
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
 }
 
 .stats {
@@ -908,10 +897,6 @@ td.col-batch {
   width: 68px;
 }
 
-.col-links {
-  width: 84px;
-}
-
 .company-cell {
   display: flex;
   align-items: center;
@@ -970,15 +955,6 @@ td.col-batch {
   color: var(--ink);
 }
 
-.yc-link {
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  padding: 3px 4px;
-}
-
 .logo {
   border-radius: 6px;
   flex: 0 0 auto;
@@ -998,14 +974,6 @@ td.col-batch {
 .batch-bars {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-}
-
-.batch-bars.small {
-  height: 22px;
-}
-
-.batch-bars.large {
   gap: 4px;
   padding: 8px;
   border-radius: 14px;
@@ -1019,14 +987,6 @@ td.col-batch {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-}
-
-.batch-bars.small .bar-col {
-  width: 7px;
-  height: 100%;
-}
-
-.batch-bars.large .bar-col {
   width: 40px;
 }
 
@@ -1041,15 +1001,10 @@ button.bar-col:hover {
 }
 
 .bar-track {
-  width: 100%;
-  height: 100%;
+  width: 20px;
+  height: 56px;
   display: flex;
   align-items: flex-end;
-}
-
-.batch-bars.large .bar-track {
-  height: 56px;
-  width: 20px;
 }
 
 .bar {
@@ -1114,15 +1069,9 @@ button.bar-col:hover {
   flex: 1;
 }
 
-.group-tile-foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding-top: 4px;
-}
-
 .logos {
   display: flex;
+  padding-top: 4px;
 }
 
 .logos .logo + .logo {
@@ -1256,13 +1205,6 @@ a.kpi:hover {
   flex-basis: 0;
   min-width: 3px;
   border-radius: 6px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 500;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-variant-numeric: tabular-nums;
 }
 
 .segmented {

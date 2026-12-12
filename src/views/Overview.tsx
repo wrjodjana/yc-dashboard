@@ -47,7 +47,6 @@ export function Overview() {
     return [{ title: order === "size" ? "All groups, largest first" : "All groups, fastest growing first", href: null, groups: [...all].sort((a, b) => key(b) - key(a) || a.name.localeCompare(b.name)) }];
   }, [index, order, cells]);
 
-  const agentShare = shown.length ? shown.filter((c) => c.form === "agent").length / shown.length : 0;
   const busiest = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => sum(b[1]) - sum(a[1]))[0];
   const rising = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => growth(b[1]) - growth(a[1]))[0];
 
@@ -64,8 +63,6 @@ export function Overview() {
 
       <div className="kpis">
         <Kpi label="Companies" value={number.format(shown.length)} note={hasFilters(filters) ? `of ${number.format(index.dataset.companies.length)}` : `${batches.length} batches`} />
-        <Kpi label="Groups with companies" value={String([...cells.keys()].filter((g) => g !== REVIEW_GROUP).length)} note={`${index.dataset.industries.length - 1} industries`} />
-        <Kpi label="Agents" value={`${Math.round(agentShare * 100)}%`} note="do the work end to end" />
         {busiest && <Kpi label="Largest group" value={index.group.get(busiest[0])!.name} note={`${sum(busiest[1])} companies`} href={linkTo(`/${index.group.get(busiest[0])!.industry}/${busiest[0]}`)} />}
         {rising && growth(rising[1]) > 0 && <Kpi label="Fastest growing" value={index.group.get(rising[0])!.name} note={`+${growth(rising[1])} in the last ${Math.ceil(batches.length / 2)} batches`} href={linkTo(`/${index.group.get(rising[0])!.industry}/${rising[0]}`)} />}
       </div>
@@ -177,12 +174,7 @@ function FormMix({ companies, batches, active, onToggle }: { companies: Company[
                 {FORMS.map((f) => {
                   const n = inBatch.filter((c) => c.form === f).length;
                   if (!n) return null;
-                  const share = n / inBatch.length;
-                  return (
-                    <span key={f} className={`mix-seg form-bg-${f}`} style={{ flexGrow: n }} title={`${batchName(b)} · ${FORM_LABEL[f]}: ${n} (${Math.round(share * 100)}%)`}>
-                      {share >= 0.08 ? `${Math.round(share * 100)}%` : ""}
-                    </span>
-                  );
+                  return <span key={f} className={`mix-seg form-bg-${f}`} style={{ flexGrow: n }} title={`${batchName(b)} · ${FORM_LABEL[f]}: ${n} (${Math.round((n / inBatch.length) * 100)}%)`} />;
                 })}
               </span>
               <span className="mix-total">{inBatch.length}</span>

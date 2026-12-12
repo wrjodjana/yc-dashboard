@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BatchBars } from "../components/BatchBars";
 import { CompanyTable } from "../components/CompanyTable";
 import { Logo } from "../components/Logo";
 import { useIndex } from "../lib/data";
@@ -49,13 +48,10 @@ export function IndustryView() {
               <span className="group-tile-count">{companies.length}</span>
             </span>
             <span className="why">{group.why}</span>
-            <span className="group-tile-foot">
-              <span className="logos">
-                {companies.slice(0, 5).map((c) => (
-                  <Logo key={c.id} src={c.logo} name={c.name} size={20} />
-                ))}
-              </span>
-              <BatchBars batches={index.dataset.batches} companies={companies} />
+            <span className="logos">
+              {companies.slice(0, 5).map((c) => (
+                <Logo key={c.id} src={c.logo} name={c.name} size={20} />
+              ))}
             </span>
           </Link>
         ))}

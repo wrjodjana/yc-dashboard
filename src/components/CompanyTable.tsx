@@ -4,13 +4,12 @@ import { useIndex } from "../lib/data";
 import { FORM_LABEL, batchName } from "../lib/labels";
 import { useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
-import { GlobeIcon } from "./icons";
 import { Logo } from "./Logo";
 
 type SortKey = "name" | "batch" | "team" | "group";
 type Sort = { key: SortKey; dir: 1 | -1 };
 
-export function CompanyTable({ companies, showGroup }: { companies: Company[]; showGroup: boolean }) {
+export function CompanyTable({ companies, showGroup, showForm = true }: { companies: Company[]; showGroup: boolean; showForm?: boolean }) {
   const index = useIndex();
   const linkTo = useLinkTo();
   const [openSlug, open] = useOpenCompany();
@@ -66,9 +65,8 @@ export function CompanyTable({ companies, showGroup }: { companies: Company[]; s
             <th className="col-what">What they build</th>
             {showGroup && header("group", "Group", "col-group")}
             {header("batch", "Batch", "col-batch")}
-            <th className="col-form">Form</th>
+            {showForm && <th className="col-form">Form</th>}
             {header("team", "Team", "col-team num")}
-            <th className="col-links">Links</th>
           </tr>
         </thead>
         <tbody ref={body}>
@@ -99,22 +97,12 @@ export function CompanyTable({ companies, showGroup }: { companies: Company[]; s
                 <td className="col-batch" title={batchName(c.batch)}>
                   {c.batch}
                 </td>
-                <td className="col-form">
-                  <span className={`form form-${c.form}`}>{FORM_LABEL[c.form]}</span>
-                </td>
+                {showForm && (
+                  <td className="col-form">
+                    <span className={`form form-${c.form}`}>{FORM_LABEL[c.form]}</span>
+                  </td>
+                )}
                 <td className="col-team num">{c.teamSize ?? "–"}</td>
-                <td className="col-links">
-                  <span className="links">
-                    {c.website && (
-                      <a href={c.website} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} aria-label={`${c.name} website`} title={c.website}>
-                        <GlobeIcon />
-                      </a>
-                    )}
-                    <a href={c.ycUrl} target="_blank" rel="noreferrer" className="yc-link" onClick={(e) => e.stopPropagation()} aria-label={`${c.name} on the YC directory`} title="YC directory page">
-                      YC
-                    </a>
-                  </span>
-                </td>
               </tr>
             );
           })}

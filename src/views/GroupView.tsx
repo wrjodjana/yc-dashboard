@@ -56,10 +56,7 @@ export function GroupView() {
             <Link to={linkTo(`/${industry.id}`)}>{industry.name}</Link>
           </nav>
           <h1>{group.name}</h1>
-          <p className="why">
-            <span className="why-label">Why they are grouped</span>
-            {group.why}
-          </p>
+          <p className="why">{group.why}</p>
           <div className="stats">
             <span>
               <strong>{number.format(shown.length)}</strong> {shown.length === all.length ? (all.length === 1 ? "company" : "companies") : `of ${all.length} companies`}
@@ -72,7 +69,7 @@ export function GroupView() {
           </div>
         </div>
         <div className="view-aside">
-          <BatchBars batches={index.dataset.batches} companies={withoutBatch} active={filters.batches} onToggle={toggleBatch} size="large" />
+          <BatchBars batches={index.dataset.batches} companies={withoutBatch} active={filters.batches} onToggle={toggleBatch} />
         </div>
       </header>
       {related.length > 0 && (
@@ -85,7 +82,7 @@ export function GroupView() {
           ))}
         </div>
       )}
-      <CompanyTable companies={shown} showGroup={false} />
+      <CompanyTable companies={shown} showGroup={false} showForm={false} />
     </div>
   );
 }

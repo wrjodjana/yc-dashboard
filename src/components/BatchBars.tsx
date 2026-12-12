@@ -6,14 +6,13 @@ type Props = {
   companies: Company[];
   active?: BatchCode[];
   onToggle?: (batch: BatchCode) => void;
-  size?: "small" | "large";
 };
 
-export function BatchBars({ batches, companies, active = [], onToggle, size = "small" }: Props) {
+export function BatchBars({ batches, companies, active = [], onToggle }: Props) {
   const counts = batches.map((b) => companies.filter((c) => c.batch === b).length);
   const max = Math.max(1, ...counts);
   return (
-    <div className={`batch-bars ${size}`} role="list" aria-label="Companies per batch">
+    <div className="batch-bars" role="list" aria-label="Companies per batch">
       {batches.map((b, i) => {
         const on = active.length === 0 || active.includes(b);
         const bar = (
@@ -21,12 +20,8 @@ export function BatchBars({ batches, companies, active = [], onToggle, size = "s
             <span className="bar-track">
               <span className="bar" style={{ height: `${(counts[i]! / max) * 100}%` }} />
             </span>
-            {size === "large" && (
-              <>
-                <span className="bar-count">{counts[i]}</span>
-                <span className="bar-label">{b}</span>
-              </>
-            )}
+            <span className="bar-count">{counts[i]}</span>
+            <span className="bar-label">{b}</span>
           </>
         );
         const title = `${batchName(b)}: ${counts[i]} ${counts[i] === 1 ? "company" : "companies"}`;
