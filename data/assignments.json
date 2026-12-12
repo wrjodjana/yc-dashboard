@@ -1,1 +1,5906 @@
-{}
+{
+ "26144": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "28841": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "28879": {
+  "group": "ai-analysts",
+  "form": "agent"
+ },
+ "28922": {
+  "group": "dental",
+  "form": "agent"
+ },
+ "29155": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "29161": {
+  "group": "finance-ops",
+  "form": "app"
+ },
+ "29656": {
+  "group": "ai-transformation",
+  "form": "app"
+ },
+ "29662": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "29666": {
+  "group": "personal-assistants",
+  "form": "app"
+ },
+ "29697": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "29727": {
+  "group": "company-brain",
+  "form": "app"
+ },
+ "29763": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "29790": {
+  "group": "provider-ops",
+  "form": "app"
+ },
+ "29959": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "29986": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "29988": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "29999": {
+  "group": "creative-tools",
+  "form": "app"
+ },
+ "30086": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30160": {
+  "group": "engineering-knowledge",
+  "form": "agent"
+ },
+ "30165": {
+  "group": "teacher-tools",
+  "form": "copilot"
+ },
+ "30172": {
+  "group": "aviation",
+  "form": "app"
+ },
+ "30173": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30174": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30176": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "30177": {
+  "group": "aec-design",
+  "form": "agent"
+ },
+ "30178": {
+  "group": "gov-sales",
+  "form": "agent"
+ },
+ "30179": {
+  "group": "clinical-ai",
+  "form": "copilot"
+ },
+ "30181": {
+  "group": "voice-agents",
+  "form": "agent"
+ },
+ "30182": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "30183": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30185": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30187": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30188": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "30189": {
+  "group": "security-ops",
+  "form": "app"
+ },
+ "30190": {
+  "group": "materials",
+  "form": "hardware"
+ },
+ "30191": {
+  "group": "chips",
+  "form": "app"
+ },
+ "30192": {
+  "group": "consumer-investing",
+  "form": "app"
+ },
+ "30193": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30194": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "30196": {
+  "group": "agent-coordination",
+  "form": "infra"
+ },
+ "30197": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30198": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30199": {
+  "group": "creative-tools",
+  "form": "copilot"
+ },
+ "30200": {
+  "group": "lending",
+  "form": "service"
+ },
+ "30201": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "30202": {
+  "group": "datacenter-power",
+  "form": "service"
+ },
+ "30203": {
+  "group": "clinical-ai",
+  "form": "copilot"
+ },
+ "30204": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30205": {
+  "group": "teacher-tools",
+  "form": "app"
+ },
+ "30207": {
+  "group": "engineering-knowledge",
+  "form": "agent"
+ },
+ "30209": {
+  "group": "public-safety",
+  "form": "agent"
+ },
+ "30210": {
+  "group": "physical-security",
+  "form": "app"
+ },
+ "30212": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "30213": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30214": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "30215": {
+  "group": "recruiting",
+  "form": "service"
+ },
+ "30216": {
+  "group": "hr-payroll",
+  "form": "app"
+ },
+ "30217": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "30218": {
+  "group": "dental",
+  "form": "agent"
+ },
+ "30220": {
+  "group": "ai-sdrs",
+  "form": "app"
+ },
+ "30221": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "30222": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "30223": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30224": {
+  "group": "energy-generation",
+  "form": "hardware"
+ },
+ "30225": {
+  "group": "regulatory-compliance",
+  "form": "agent"
+ },
+ "30226": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "30227": {
+  "group": "law-firm-growth",
+  "form": "agent"
+ },
+ "30228": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30229": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "30230": {
+  "group": "distribution",
+  "form": "app"
+ },
+ "30231": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30232": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "30233": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "30234": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "30235": {
+  "group": "finance-ops",
+  "form": "app"
+ },
+ "30236": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30237": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30238": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "30239": {
+  "group": "fin-compliance",
+  "form": "copilot"
+ },
+ "30240": {
+  "group": "ai-marketing",
+  "form": "app"
+ },
+ "30241": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30242": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "30243": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30244": {
+  "group": "video-media",
+  "form": "agent"
+ },
+ "30246": {
+  "group": "games",
+  "form": "app"
+ },
+ "30247": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30248": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "30249": {
+  "group": "clinical-trials",
+  "form": "app"
+ },
+ "30250": {
+  "group": "dental",
+  "form": "agent"
+ },
+ "30251": {
+  "group": "medical-imaging",
+  "form": "copilot"
+ },
+ "30252": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "30253": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "30254": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30255": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30256": {
+  "group": "prediction-markets",
+  "form": "infra"
+ },
+ "30257": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30258": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "30259": {
+  "group": "health-data",
+  "form": "infra"
+ },
+ "30260": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "30261": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30262": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "30264": {
+  "group": "hardware-design",
+  "form": "service"
+ },
+ "30265": {
+  "group": "rcm",
+  "form": "app"
+ },
+ "30266": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "30267": {
+  "group": "ai-analysts",
+  "form": "agent"
+ },
+ "30268": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "30269": {
+  "group": "compute-markets",
+  "form": "marketplace"
+ },
+ "30270": {
+  "group": "clinical-trials",
+  "form": "app"
+ },
+ "30271": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30272": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30273": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "30274": {
+  "group": "investment-research",
+  "form": "service"
+ },
+ "30275": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30276": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30277": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30278": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "30279": {
+  "group": "data-apis",
+  "form": "app"
+ },
+ "30280": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "30281": {
+  "group": "govtech",
+  "form": "agent"
+ },
+ "30282": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "30283": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30284": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "30285": {
+  "group": "banking",
+  "form": "app"
+ },
+ "30286": {
+  "group": "games",
+  "form": "infra"
+ },
+ "30287": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30288": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "30289": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30290": {
+  "group": "property",
+  "form": "app"
+ },
+ "30291": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "30292": {
+  "group": "accounting-automation",
+  "form": "app"
+ },
+ "30293": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30294": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "30295": {
+  "group": "cross-border",
+  "form": "infra"
+ },
+ "30296": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "30297": {
+  "group": "law-firm-growth",
+  "form": "agent"
+ },
+ "30298": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "30299": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30301": {
+  "group": "ai-sdrs",
+  "form": "app"
+ },
+ "30302": {
+  "group": "collectibles",
+  "form": "marketplace"
+ },
+ "30303": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30304": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30305": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "30307": {
+  "group": "gov-sales",
+  "form": "app"
+ },
+ "30312": {
+  "group": "consumer-commerce",
+  "form": "marketplace"
+ },
+ "30314": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30315": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "30316": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30317": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "30318": {
+  "group": "consumer-commerce",
+  "form": "app"
+ },
+ "30319": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30320": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "30321": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "30322": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "30324": {
+  "group": "aviation",
+  "form": "agent"
+ },
+ "30325": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30328": {
+  "group": "hardware-design",
+  "form": "app"
+ },
+ "30329": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30333": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30334": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30335": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "30336": {
+  "group": "voice-agents",
+  "form": "agent"
+ },
+ "30337": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30338": {
+  "group": "insurance-software",
+  "form": "copilot"
+ },
+ "30339": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "30340": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30341": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "30343": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "30345": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30346": {
+  "group": "distribution",
+  "form": "copilot"
+ },
+ "30347": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30348": {
+  "group": "legal-ai",
+  "form": "app"
+ },
+ "30350": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30351": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30352": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30353": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "30354": {
+  "group": "hardware-design",
+  "form": "app"
+ },
+ "30355": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30356": {
+  "group": "agent-coordination",
+  "form": "infra"
+ },
+ "30357": {
+  "group": "insurance-software",
+  "form": "app"
+ },
+ "30362": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30363": {
+  "group": "cross-border",
+  "form": "infra"
+ },
+ "30364": {
+  "group": "property",
+  "form": "agent"
+ },
+ "30365": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "30366": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "30367": {
+  "group": "prediction-markets",
+  "form": "marketplace"
+ },
+ "30368": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30384": {
+  "group": "lending",
+  "form": "service"
+ },
+ "30399": {
+  "group": "clinical-trials",
+  "form": "app"
+ },
+ "30400": {
+  "group": "model-ops",
+  "form": "agent"
+ },
+ "30402": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30403": {
+  "group": "datacenter-power",
+  "form": "app"
+ },
+ "30404": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30405": {
+  "group": "ai-analysts",
+  "form": "infra"
+ },
+ "30406": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30407": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "30408": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "30411": {
+  "group": "code-quality",
+  "form": "copilot"
+ },
+ "30412": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30413": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "30415": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "30417": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "30418": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30419": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "30420": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "30421": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "30422": {
+  "group": "consumer-health",
+  "form": "agent"
+ },
+ "30425": {
+  "group": "ai-transformation",
+  "form": "app"
+ },
+ "30426": {
+  "group": "lending",
+  "form": "service"
+ },
+ "30427": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "30428": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30429": {
+  "group": "rcm",
+  "form": "app"
+ },
+ "30430": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "30431": {
+  "group": "model-ops",
+  "form": "service"
+ },
+ "30432": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "30433": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30434": {
+  "group": "lab-automation",
+  "form": "hardware"
+ },
+ "30435": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30437": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30438": {
+  "group": "creator-marketing",
+  "form": "service"
+ },
+ "30439": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "30440": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "30441": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30442": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30443": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30444": {
+  "group": "ai-analysts",
+  "form": "copilot"
+ },
+ "30445": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30446": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "30447": {
+  "group": "govtech",
+  "form": "app"
+ },
+ "30448": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "30449": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30450": {
+  "group": "product-analytics",
+  "form": "app"
+ },
+ "30451": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30452": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30453": {
+  "group": "document-ai",
+  "form": "infra"
+ },
+ "30454": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30455": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30456": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "30457": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30458": {
+  "group": "autonomous-factories",
+  "form": "service"
+ },
+ "30459": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30460": {
+  "group": "personal-assistants",
+  "form": "app"
+ },
+ "30461": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30462": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30463": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "30464": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "30465": {
+  "group": "hardware-design",
+  "form": "app"
+ },
+ "30466": {
+  "group": "lab-automation",
+  "form": "infra"
+ },
+ "30467": {
+  "group": "construction-ops",
+  "form": "copilot"
+ },
+ "30468": {
+  "group": "company-brain",
+  "form": "app"
+ },
+ "30469": {
+  "group": "research-labs",
+  "form": "agent"
+ },
+ "30471": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30472": {
+  "group": "consumer-commerce",
+  "form": "app"
+ },
+ "30474": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30475": {
+  "group": "care-at-home",
+  "form": "agent"
+ },
+ "30476": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "30477": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "30479": {
+  "group": "legal-ai",
+  "form": "copilot"
+ },
+ "30480": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30482": {
+  "group": "consumer-health",
+  "form": "service"
+ },
+ "30484": {
+  "group": "ai-sdrs",
+  "form": "service"
+ },
+ "30485": {
+  "group": "hospitality",
+  "form": "app"
+ },
+ "30487": {
+  "group": "banking",
+  "form": "service"
+ },
+ "30488": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30491": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30492": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30494": {
+  "group": "ai-transformation",
+  "form": "app"
+ },
+ "30496": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "30497": {
+  "group": "product-analytics",
+  "form": "app"
+ },
+ "30498": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "30500": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30501": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30502": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "30503": {
+  "group": "agent-computers",
+  "form": "app"
+ },
+ "30504": {
+  "group": "ip-patents",
+  "form": "service"
+ },
+ "30506": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30507": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "30508": {
+  "group": "inference-compute",
+  "form": "hardware"
+ },
+ "30509": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30510": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30511": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "30512": {
+  "group": "hardware-design",
+  "form": "infra"
+ },
+ "30513": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30514": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "30515": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30516": {
+  "group": "lab-automation",
+  "form": "bio"
+ },
+ "30517": {
+  "group": "property",
+  "form": "app"
+ },
+ "30518": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30519": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30520": {
+  "group": "ai-marketing",
+  "form": "app"
+ },
+ "30521": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30522": {
+  "group": "research-labs",
+  "form": "agent"
+ },
+ "30523": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30524": {
+  "group": "customer-support",
+  "form": "app"
+ },
+ "30526": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30527": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "30528": {
+  "group": "regulatory-compliance",
+  "form": "service"
+ },
+ "30529": {
+  "group": "rcm",
+  "form": "copilot"
+ },
+ "30530": {
+  "group": "document-ai",
+  "form": "app"
+ },
+ "30531": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30532": {
+  "group": "engineering-knowledge",
+  "form": "agent"
+ },
+ "30533": {
+  "group": "health-plans",
+  "form": "agent"
+ },
+ "30535": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "30536": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "30538": {
+  "group": "games",
+  "form": "app"
+ },
+ "30539": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30540": {
+  "group": "procurement",
+  "form": "agent"
+ },
+ "30541": {
+  "group": "public-safety",
+  "form": "copilot"
+ },
+ "30542": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "30543": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "30544": {
+  "group": "games",
+  "form": "app"
+ },
+ "30545": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30547": {
+  "group": "social",
+  "form": "app"
+ },
+ "30548": {
+  "group": "code-quality",
+  "form": "infra"
+ },
+ "30549": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30552": {
+  "group": "document-ai",
+  "form": "infra"
+ },
+ "30553": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "30554": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30556": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30557": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "30558": {
+  "group": "security-ops",
+  "form": "app"
+ },
+ "30559": {
+  "group": "engineering-simulation",
+  "form": "infra"
+ },
+ "30560": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "30561": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30562": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "30565": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "30566": {
+  "group": "investment-research",
+  "form": "agent"
+ },
+ "30569": {
+  "group": "games",
+  "form": "app"
+ },
+ "30582": {
+  "group": "language-learning",
+  "form": "app"
+ },
+ "30591": {
+  "group": "consumer-investing",
+  "form": "service"
+ },
+ "30592": {
+  "group": "robot-software",
+  "form": "app"
+ },
+ "30596": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "30598": {
+  "group": "logistics",
+  "form": "service"
+ },
+ "30602": {
+  "group": "investment-research",
+  "form": "infra"
+ },
+ "30603": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "30604": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "30605": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "30606": {
+  "group": "voice-agents",
+  "form": "infra"
+ },
+ "30607": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "30608": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30609": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30610": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30611": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "30612": {
+  "group": "ai-security",
+  "form": "agent"
+ },
+ "30613": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "30614": {
+  "group": "consumer-investing",
+  "form": "agent"
+ },
+ "30615": {
+  "group": "logistics",
+  "form": "agent"
+ },
+ "30616": {
+  "group": "dev-platforms",
+  "form": "app"
+ },
+ "30618": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30619": {
+  "group": "hr-payroll",
+  "form": "app"
+ },
+ "30620": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "30622": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30623": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30624": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30625": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30626": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "30628": {
+  "group": "ai-transformation",
+  "form": "copilot"
+ },
+ "30629": {
+  "group": "hardware-design",
+  "form": "infra"
+ },
+ "30630": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "30631": {
+  "group": "defense-systems",
+  "form": "infra"
+ },
+ "30634": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30635": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30636": {
+  "group": "govtech",
+  "form": "agent"
+ },
+ "30637": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30638": {
+  "group": "ai-trading",
+  "form": "copilot"
+ },
+ "30639": {
+  "group": "ecommerce",
+  "form": "app"
+ },
+ "30640": {
+  "group": "document-ai",
+  "form": "app"
+ },
+ "30641": {
+  "group": "rcm",
+  "form": "service"
+ },
+ "30642": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "30643": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30644": {
+  "group": "inference-compute",
+  "form": "agent"
+ },
+ "30645": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30646": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "30647": {
+  "group": "workflow-automation",
+  "form": "infra"
+ },
+ "30648": {
+  "group": "ai-sdrs",
+  "form": "app"
+ },
+ "30649": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30650": {
+  "group": "ai-marketing",
+  "form": "infra"
+ },
+ "30651": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "30652": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30653": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "30655": {
+  "group": "teacher-tools",
+  "form": "copilot"
+ },
+ "30656": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30657": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "30659": {
+  "group": "agent-coordination",
+  "form": "app"
+ },
+ "30660": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30661": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30662": {
+  "group": "robot-parts",
+  "form": "marketplace"
+ },
+ "30663": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "30664": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30665": {
+  "group": "security-ops",
+  "form": "infra"
+ },
+ "30666": {
+  "group": "clinical-ai",
+  "form": "copilot"
+ },
+ "30668": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30669": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30670": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30671": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "30672": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "30673": {
+  "group": "agbio",
+  "form": "hardware"
+ },
+ "30675": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "30676": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30677": {
+  "group": "legal-ai",
+  "form": "agent"
+ },
+ "30680": {
+  "group": "security-ops",
+  "form": "infra"
+ },
+ "30681": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "30683": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30684": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30685": {
+  "group": "finance-ops",
+  "form": "app"
+ },
+ "30686": {
+  "group": "social",
+  "form": "app"
+ },
+ "30687": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "30688": {
+  "group": "agent-evals",
+  "form": "agent"
+ },
+ "30689": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "30690": {
+  "group": "auto-services",
+  "form": "agent"
+ },
+ "30691": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "30692": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30694": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30695": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "30696": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "30697": {
+  "group": "hardware-design",
+  "form": "infra"
+ },
+ "30698": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30699": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "30700": {
+  "group": "consumer-ai-apps",
+  "form": "app"
+ },
+ "30701": {
+  "group": "law-firm-growth",
+  "form": "app"
+ },
+ "30702": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "30703": {
+  "group": "robot-software",
+  "form": "hardware"
+ },
+ "30704": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "30706": {
+  "group": "insurance-software",
+  "form": "app"
+ },
+ "30707": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30708": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "30709": {
+  "group": "lab-automation",
+  "form": "agent"
+ },
+ "30710": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30711": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30712": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30713": {
+  "group": "simulated-customers",
+  "form": "agent"
+ },
+ "30715": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "30716": {
+  "group": "order-to-cash",
+  "form": "agent"
+ },
+ "30717": {
+  "group": "datacenter-power",
+  "form": "app"
+ },
+ "30719": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30720": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "30721": {
+  "group": "ai-marketing",
+  "form": "service"
+ },
+ "30722": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30723": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30724": {
+  "group": "teacher-tools",
+  "form": "agent"
+ },
+ "30725": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30726": {
+  "group": "fin-compliance",
+  "form": "agent"
+ },
+ "30727": {
+  "group": "dental",
+  "form": "marketplace"
+ },
+ "30728": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "30729": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "30730": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30731": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30732": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30733": {
+  "group": "auto-services",
+  "form": "app"
+ },
+ "30734": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "30735": {
+  "group": "health-plans",
+  "form": "agent"
+ },
+ "30736": {
+  "group": "property",
+  "form": "service"
+ },
+ "30737": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "30738": {
+  "group": "order-to-cash",
+  "form": "agent"
+ },
+ "30739": {
+  "group": "sales-copilots",
+  "form": "app"
+ },
+ "30740": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30741": {
+  "group": "hardware-design",
+  "form": "app"
+ },
+ "30742": {
+  "group": "hr-payroll",
+  "form": "app"
+ },
+ "30743": {
+  "group": "consumer-ai-apps",
+  "form": "copilot"
+ },
+ "30744": {
+  "group": "chips",
+  "form": "copilot"
+ },
+ "30747": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "30748": {
+  "group": "ai-analysts",
+  "form": "agent"
+ },
+ "30749": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "30754": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30755": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30756": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "30758": {
+  "group": "creative-tools",
+  "form": "copilot"
+ },
+ "30759": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "30761": {
+  "group": "creator-marketing",
+  "form": "app"
+ },
+ "30762": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "30763": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30765": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30768": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "30769": {
+  "group": "navigation",
+  "form": "infra"
+ },
+ "30770": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "30771": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30772": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30774": {
+  "group": "data-apis",
+  "form": "app"
+ },
+ "30775": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "30776": {
+  "group": "tax-software",
+  "form": "agent"
+ },
+ "30777": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30778": {
+  "group": "provider-ops",
+  "form": "app"
+ },
+ "30779": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "30781": {
+  "group": "materials",
+  "form": "hardware"
+ },
+ "30782": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "30785": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "30786": {
+  "group": "cross-border",
+  "form": "app"
+ },
+ "30789": {
+  "group": "product-analytics",
+  "form": "app"
+ },
+ "30791": {
+  "group": "property",
+  "form": "service"
+ },
+ "30792": {
+  "group": "voice-agents",
+  "form": "agent"
+ },
+ "30794": {
+  "group": "govtech",
+  "form": "agent"
+ },
+ "30795": {
+  "group": "home-services",
+  "form": "copilot"
+ },
+ "30796": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "30797": {
+  "group": "lending",
+  "form": "agent"
+ },
+ "30798": {
+  "group": "cross-border",
+  "form": "app"
+ },
+ "30799": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30801": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30802": {
+  "group": "voice-agents",
+  "form": "agent"
+ },
+ "30803": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "30804": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30805": {
+  "group": "social",
+  "form": "app"
+ },
+ "30806": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30807": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "30812": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30813": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "30816": {
+  "group": "games",
+  "form": "app"
+ },
+ "30818": {
+  "group": "materials",
+  "form": "hardware"
+ },
+ "30821": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "30822": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "30828": {
+  "group": "care-at-home",
+  "form": "hardware"
+ },
+ "30829": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30832": {
+  "group": "investment-research",
+  "form": "copilot"
+ },
+ "30835": {
+  "group": "construction-ops",
+  "form": "agent"
+ },
+ "30837": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30844": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "30845": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "30846": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "30847": {
+  "group": "property",
+  "form": "agent"
+ },
+ "30848": {
+  "group": "language-learning",
+  "form": "app"
+ },
+ "30849": {
+  "group": "engineering-simulation",
+  "form": "agent"
+ },
+ "30850": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30851": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "30852": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "30853": {
+  "group": "voice-agents",
+  "form": "infra"
+ },
+ "30854": {
+  "group": "company-brain",
+  "form": "infra"
+ },
+ "30856": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "30857": {
+  "group": "creative-tools",
+  "form": "app"
+ },
+ "30858": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "30859": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "30860": {
+  "group": "prediction-markets",
+  "form": "marketplace"
+ },
+ "30861": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30862": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "30863": {
+  "group": "agent-evals",
+  "form": "app"
+ },
+ "30864": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "30865": {
+  "group": "logistics",
+  "form": "agent"
+ },
+ "30867": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "30868": {
+  "group": "care-at-home",
+  "form": "app"
+ },
+ "30869": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "30870": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30871": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "30873": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "30874": {
+  "group": "product-analytics",
+  "form": "app"
+ },
+ "30875": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "30876": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "30877": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "30878": {
+  "group": "tax-software",
+  "form": "agent"
+ },
+ "30879": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "30880": {
+  "group": "agent-context",
+  "form": "app"
+ },
+ "30881": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "30882": {
+  "group": "product-analytics",
+  "form": "app"
+ },
+ "30883": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30884": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30885": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "30886": {
+  "group": "order-to-cash",
+  "form": "agent"
+ },
+ "30887": {
+  "group": "consumer-commerce",
+  "form": "app"
+ },
+ "30888": {
+  "group": "public-safety",
+  "form": "app"
+ },
+ "30889": {
+  "group": "order-to-cash",
+  "form": "agent"
+ },
+ "30890": {
+  "group": "lab-automation",
+  "form": "copilot"
+ },
+ "30891": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "30894": {
+  "group": "document-ai",
+  "form": "infra"
+ },
+ "30895": {
+  "group": "manufacturing-ops",
+  "form": "infra"
+ },
+ "30896": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "30899": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "30900": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "30903": {
+  "group": "dev-platforms",
+  "form": "agent"
+ },
+ "30904": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "30905": {
+  "group": "property",
+  "form": "service"
+ },
+ "30906": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "30907": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "30910": {
+  "group": "language-learning",
+  "form": "app"
+ },
+ "30911": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "30912": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "30913": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30914": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "30915": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "30916": {
+  "group": "dev-platforms",
+  "form": "agent"
+ },
+ "30917": {
+  "group": "distribution",
+  "form": "copilot"
+ },
+ "30918": {
+  "group": "regulatory-compliance",
+  "form": "app"
+ },
+ "30919": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "30920": {
+  "group": "legal-ai",
+  "form": "copilot"
+ },
+ "30921": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "30922": {
+  "group": "prediction-markets",
+  "form": "service"
+ },
+ "30923": {
+  "group": "inference-compute",
+  "form": "bio"
+ },
+ "30924": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "30925": {
+  "group": "clinical-trials",
+  "form": "service"
+ },
+ "30927": {
+  "group": "accounting-automation",
+  "form": "app"
+ },
+ "30928": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30929": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30930": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "30931": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30932": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "30933": {
+  "group": "medical-imaging",
+  "form": "copilot"
+ },
+ "30934": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30935": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "30936": {
+  "group": "ip-patents",
+  "form": "app"
+ },
+ "30937": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "30938": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "30939": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "30940": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "30942": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "30943": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "30944": {
+  "group": "recruiting",
+  "form": "service"
+ },
+ "30945": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "30946": {
+  "group": "engineering-knowledge",
+  "form": "app"
+ },
+ "30947": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "30948": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "30949": {
+  "group": "investment-research",
+  "form": "copilot"
+ },
+ "30950": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30953": {
+  "group": "legal-ai",
+  "form": "app"
+ },
+ "30954": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "30956": {
+  "group": "property",
+  "form": "service"
+ },
+ "30957": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "30958": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "30959": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30960": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "30962": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "30963": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "30964": {
+  "group": "consumer-investing",
+  "form": "service"
+ },
+ "30965": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "30966": {
+  "group": "ai-sdrs",
+  "form": "agent"
+ },
+ "30967": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "30969": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "30970": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "30972": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30973": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "30975": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "30977": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "30978": {
+  "group": "consumer-commerce",
+  "form": "marketplace"
+ },
+ "30981": {
+  "group": "consumer-investing",
+  "form": "app"
+ },
+ "30982": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "30983": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "30986": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "30987": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "30989": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "30991": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "30992": {
+  "group": "health-plans",
+  "form": "app"
+ },
+ "30993": {
+  "group": "investment-research",
+  "form": "service"
+ },
+ "30995": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "30996": {
+  "group": "engineering-simulation",
+  "form": "infra"
+ },
+ "30997": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "30999": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "31000": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31001": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "31002": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31003": {
+  "group": "grid",
+  "form": "hardware"
+ },
+ "31004": {
+  "group": "prediction-markets",
+  "form": "infra"
+ },
+ "31005": {
+  "group": "regulatory-compliance",
+  "form": "app"
+ },
+ "31007": {
+  "group": "investment-research",
+  "form": "agent"
+ },
+ "31008": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "31009": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "31010": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31011": {
+  "group": "hr-payroll",
+  "form": "app"
+ },
+ "31013": {
+  "group": "creative-tools",
+  "form": "app"
+ },
+ "31016": {
+  "group": "security-ops",
+  "form": "app"
+ },
+ "31018": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "31019": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "31020": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "31021": {
+  "group": "energy-generation",
+  "form": "hardware"
+ },
+ "31022": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "31023": {
+  "group": "engineering-simulation",
+  "form": "infra"
+ },
+ "31025": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31030": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "31036": {
+  "group": "simulated-customers",
+  "form": "infra"
+ },
+ "31040": {
+  "group": "collectibles",
+  "form": "app"
+ },
+ "31041": {
+  "group": "ai-marketing",
+  "form": "app"
+ },
+ "31043": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31046": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31047": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31048": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "31051": {
+  "group": "ai-sdrs",
+  "form": "agent"
+ },
+ "31054": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "31057": {
+  "group": "insurance-software",
+  "form": "infra"
+ },
+ "31058": {
+  "group": "health-data",
+  "form": "infra"
+ },
+ "31062": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "31063": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "31064": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "31066": {
+  "group": "regulatory-compliance",
+  "form": "agent"
+ },
+ "31074": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31076": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "31077": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "31080": {
+  "group": "privacy-identity",
+  "form": "infra"
+ },
+ "31081": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31082": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "31083": {
+  "group": "lending",
+  "form": "app"
+ },
+ "31084": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31085": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31086": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "31087": {
+  "group": "product-analytics",
+  "form": "agent"
+ },
+ "31088": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31089": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "31090": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31091": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "31092": {
+  "group": "ai-trading",
+  "form": "copilot"
+ },
+ "31094": {
+  "group": "physical-security",
+  "form": "app"
+ },
+ "31095": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31096": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31097": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "31098": {
+  "group": "lab-automation",
+  "form": "app"
+ },
+ "31100": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "31101": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31102": {
+  "group": "regulatory-compliance",
+  "form": "service"
+ },
+ "31104": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "31107": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "31108": {
+  "group": "clinical-trials",
+  "form": "infra"
+ },
+ "31109": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "31111": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "31112": {
+  "group": "logistics",
+  "form": "agent"
+ },
+ "31113": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "31114": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "31116": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "31117": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "31118": {
+  "group": "dev-platforms",
+  "form": "app"
+ },
+ "31119": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31120": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "31121": {
+  "group": "aec-design",
+  "form": "app"
+ },
+ "31122": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "31123": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31126": {
+  "group": "accounting-automation",
+  "form": "copilot"
+ },
+ "31127": {
+  "group": "clinical-ai",
+  "form": "app"
+ },
+ "31128": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31129": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "31130": {
+  "group": "aec-design",
+  "form": "agent"
+ },
+ "31131": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "31132": {
+  "group": "fin-compliance",
+  "form": "app"
+ },
+ "31133": {
+  "group": "agent-context",
+  "form": "app"
+ },
+ "31135": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31136": {
+  "group": "provider-ops",
+  "form": "app"
+ },
+ "31137": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "31138": {
+  "group": "ai-science",
+  "form": "agent"
+ },
+ "31139": {
+  "group": "model-ops",
+  "form": "agent"
+ },
+ "31140": {
+  "group": "games",
+  "form": "app"
+ },
+ "31141": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31142": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "31144": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "31145": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "31146": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31147": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "31149": {
+  "group": "document-ai",
+  "form": "app"
+ },
+ "31151": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "31152": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31153": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "31154": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31155": {
+  "group": "investment-research",
+  "form": "agent"
+ },
+ "31156": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "31157": {
+  "group": "creative-tools",
+  "form": "app"
+ },
+ "31158": {
+  "group": "materials",
+  "form": "service"
+ },
+ "31159": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31160": {
+  "group": "medical-imaging",
+  "form": "copilot"
+ },
+ "31161": {
+  "group": "fin-compliance",
+  "form": "agent"
+ },
+ "31162": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "31163": {
+  "group": "provider-ops",
+  "form": "app"
+ },
+ "31164": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "31165": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "31166": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "31167": {
+  "group": "ip-patents",
+  "form": "copilot"
+ },
+ "31168": {
+  "group": "ai-trading",
+  "form": "app"
+ },
+ "31169": {
+  "group": "lending",
+  "form": "agent"
+ },
+ "31170": {
+  "group": "ai-science",
+  "form": "agent"
+ },
+ "31171": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31172": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "31173": {
+  "group": "ai-marketing",
+  "form": "app"
+ },
+ "31174": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "31175": {
+  "group": "games",
+  "form": "app"
+ },
+ "31176": {
+  "group": "clinical-trials",
+  "form": "agent"
+ },
+ "31177": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "31178": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "31179": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "31180": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31181": {
+  "group": "ai-science",
+  "form": "infra"
+ },
+ "31182": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "31183": {
+  "group": "dental",
+  "form": "agent"
+ },
+ "31184": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "31185": {
+  "group": "model-ops",
+  "form": "agent"
+ },
+ "31186": {
+  "group": "order-to-cash",
+  "form": "app"
+ },
+ "31187": {
+  "group": "banking",
+  "form": "agent"
+ },
+ "31188": {
+  "group": "personal-assistants",
+  "form": "agent"
+ },
+ "31189": {
+  "group": "auto-services",
+  "form": "copilot"
+ },
+ "31191": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "31192": {
+  "group": "consumer-ai-apps",
+  "form": "app"
+ },
+ "31193": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "31194": {
+  "group": "prediction-markets",
+  "form": "app"
+ },
+ "31195": {
+  "group": "procurement",
+  "form": "marketplace"
+ },
+ "31196": {
+  "group": "navigation",
+  "form": "hardware"
+ },
+ "31197": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "31198": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31199": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31200": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "31201": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "31203": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "31204": {
+  "group": "prediction-markets",
+  "form": "marketplace"
+ },
+ "31205": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31206": {
+  "group": "voice-agents",
+  "form": "agent"
+ },
+ "31207": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "31208": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "31209": {
+  "group": "space",
+  "form": "infra"
+ },
+ "31210": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "31211": {
+  "group": "security-ops",
+  "form": "infra"
+ },
+ "31212": {
+  "group": "space",
+  "form": "app"
+ },
+ "31213": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31214": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "31215": {
+  "group": "social",
+  "form": "app"
+ },
+ "31216": {
+  "group": "code-quality",
+  "form": "copilot"
+ },
+ "31217": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "31219": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "31221": {
+  "group": "ai-analysts",
+  "form": "app"
+ },
+ "31222": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31223": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31224": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31225": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "31226": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31227": {
+  "group": "prediction-markets",
+  "form": "infra"
+ },
+ "31229": {
+  "group": "language-learning",
+  "form": "app"
+ },
+ "31230": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31231": {
+  "group": "rl-environments",
+  "form": "service"
+ },
+ "31232": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31233": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "31234": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "31236": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "31239": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "31240": {
+  "group": "ai-law-firms",
+  "form": "service"
+ },
+ "31241": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "31242": {
+  "group": "hospitality",
+  "form": "app"
+ },
+ "31243": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "31244": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "31245": {
+  "group": "grid",
+  "form": "agent"
+ },
+ "31246": {
+  "group": "privacy-identity",
+  "form": "infra"
+ },
+ "31247": {
+  "group": "gov-sales",
+  "form": "service"
+ },
+ "31248": {
+  "group": "security-ops",
+  "form": "infra"
+ },
+ "31249": {
+  "group": "energy-generation",
+  "form": "hardware"
+ },
+ "31250": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "31252": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "31253": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31254": {
+  "group": "agent-coordination",
+  "form": "app"
+ },
+ "31255": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "31256": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "31257": {
+  "group": "property",
+  "form": "service"
+ },
+ "31258": {
+  "group": "auto-services",
+  "form": "hardware"
+ },
+ "31259": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "31260": {
+  "group": "lending",
+  "form": "agent"
+ },
+ "31261": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "31262": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31263": {
+  "group": "agent-builders",
+  "form": "marketplace"
+ },
+ "31264": {
+  "group": "recruiting",
+  "form": "agent"
+ },
+ "31268": {
+  "group": "care-at-home",
+  "form": "app"
+ },
+ "31269": {
+  "group": "care-at-home",
+  "form": "service"
+ },
+ "31271": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "31272": {
+  "group": "product-analytics",
+  "form": "agent"
+ },
+ "31273": {
+  "group": "cross-border",
+  "form": "app"
+ },
+ "31274": {
+  "group": "ai-transformation",
+  "form": "app"
+ },
+ "31275": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "31276": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "31277": {
+  "group": "inference-compute",
+  "form": "hardware"
+ },
+ "31278": {
+  "group": "aviation",
+  "form": "copilot"
+ },
+ "31279": {
+  "group": "regulatory-compliance",
+  "form": "app"
+ },
+ "31280": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "31283": {
+  "group": "company-brain",
+  "form": "app"
+ },
+ "31284": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "31285": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31287": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31289": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "31292": {
+  "group": "hardware-design",
+  "form": "copilot"
+ },
+ "31293": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "31294": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "31295": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "31296": {
+  "group": "cross-border",
+  "form": "infra"
+ },
+ "31298": {
+  "group": "navigation",
+  "form": "hardware"
+ },
+ "31299": {
+  "group": "legal-ai",
+  "form": "app"
+ },
+ "31300": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "31301": {
+  "group": "physical-security",
+  "form": "infra"
+ },
+ "31302": {
+  "group": "creator-marketing",
+  "form": "app"
+ },
+ "31303": {
+  "group": "energy-generation",
+  "form": "app"
+ },
+ "31304": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "31306": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "31307": {
+  "group": "video-media",
+  "form": "copilot"
+ },
+ "31311": {
+  "group": "revenue-platforms",
+  "form": "agent"
+ },
+ "31318": {
+  "group": "ai-analysts",
+  "form": "agent"
+ },
+ "31323": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "31325": {
+  "group": "counter-drone",
+  "form": "app"
+ },
+ "31326": {
+  "group": "clinical-ai",
+  "form": "agent"
+ },
+ "31327": {
+  "group": "revenue-platforms",
+  "form": "infra"
+ },
+ "31329": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31330": {
+  "group": "ai-trading",
+  "form": "service"
+ },
+ "31332": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31333": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31334": {
+  "group": "legal-ai",
+  "form": "copilot"
+ },
+ "31335": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "31340": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "31341": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31342": {
+  "group": "law-firm-growth",
+  "form": "agent"
+ },
+ "31343": {
+  "group": "investment-research",
+  "form": "copilot"
+ },
+ "31344": {
+  "group": "prediction-markets",
+  "form": "infra"
+ },
+ "31345": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "31346": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "31349": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31350": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "31351": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "31352": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "31359": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "31360": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "31362": {
+  "group": "ai-science",
+  "form": "bio"
+ },
+ "31363": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "31364": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31366": {
+  "group": "hardware-design",
+  "form": "hardware"
+ },
+ "31367": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31369": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31370": {
+  "group": "logistics",
+  "form": "agent"
+ },
+ "31371": {
+  "group": "ai-employees",
+  "form": "app"
+ },
+ "31372": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "31373": {
+  "group": "chips",
+  "form": "agent"
+ },
+ "31374": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "31375": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31376": {
+  "group": "ecommerce",
+  "form": "service"
+ },
+ "31377": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31378": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "31380": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "31381": {
+  "group": "govtech",
+  "form": "agent"
+ },
+ "31382": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "31383": {
+  "group": "consumer-health",
+  "form": "app"
+ },
+ "31385": {
+  "group": "lending",
+  "form": "agent"
+ },
+ "31386": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31388": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "31389": {
+  "group": "grid",
+  "form": "app"
+ },
+ "31390": {
+  "group": "consumer-investing",
+  "form": "app"
+ },
+ "31391": {
+  "group": "cross-border",
+  "form": "app"
+ },
+ "31393": {
+  "group": "ai-trading",
+  "form": "infra"
+ },
+ "31395": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "31396": {
+  "group": "inference-compute",
+  "form": "hardware"
+ },
+ "31398": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31399": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "31400": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31402": {
+  "group": "recruiting",
+  "form": "marketplace"
+ },
+ "31403": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "31404": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "31407": {
+  "group": "ai-marketing",
+  "form": "infra"
+ },
+ "31408": {
+  "group": "ai-science",
+  "form": "agent"
+ },
+ "31409": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31410": {
+  "group": "agent-commerce",
+  "form": "marketplace"
+ },
+ "31411": {
+  "group": "legal-ai",
+  "form": "agent"
+ },
+ "31412": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "31413": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "31414": {
+  "group": "recruiting",
+  "form": "agent"
+ },
+ "31415": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31416": {
+  "group": "customer-support",
+  "form": "agent"
+ },
+ "31417": {
+  "group": "manufacturing-ops",
+  "form": "copilot"
+ },
+ "31418": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31419": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "31420": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "31421": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31423": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31424": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "31425": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "31426": {
+  "group": "ai-sdrs",
+  "form": "agent"
+ },
+ "31427": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "31428": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "31429": {
+  "group": "prediction-markets",
+  "form": "infra"
+ },
+ "31430": {
+  "group": "diagnostics",
+  "form": "app"
+ },
+ "31431": {
+  "group": "chips",
+  "form": "agent"
+ },
+ "31432": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31433": {
+  "group": "company-brain",
+  "form": "app"
+ },
+ "31434": {
+  "group": "diagnostics",
+  "form": "hardware"
+ },
+ "31435": {
+  "group": "medical-imaging",
+  "form": "hardware"
+ },
+ "31436": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "31437": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "31438": {
+  "group": "finance-ops",
+  "form": "app"
+ },
+ "31439": {
+  "group": "auto-services",
+  "form": "agent"
+ },
+ "31440": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "31441": {
+  "group": "lab-automation",
+  "form": "copilot"
+ },
+ "31442": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31443": {
+  "group": "regulatory-compliance",
+  "form": "app"
+ },
+ "31444": {
+  "group": "regulatory-compliance",
+  "form": "service"
+ },
+ "31445": {
+  "group": "clinical-trials",
+  "form": "service"
+ },
+ "31447": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31448": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31450": {
+  "group": "prediction-markets",
+  "form": "app"
+ },
+ "31451": {
+  "group": "lending",
+  "form": "service"
+ },
+ "31452": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31453": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "31454": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31455": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31456": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31457": {
+  "group": "ai-trading",
+  "form": "service"
+ },
+ "31458": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "31459": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31460": {
+  "group": "aec-design",
+  "form": "app"
+ },
+ "31461": {
+  "group": "investment-research",
+  "form": "agent"
+ },
+ "31463": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "31464": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "31465": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31466": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "31468": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "31470": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "31472": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "31473": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "31475": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31477": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "31478": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "31480": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31481": {
+  "group": "procurement",
+  "form": "service"
+ },
+ "31482": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "31484": {
+  "group": "lab-automation",
+  "form": "infra"
+ },
+ "31485": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "31486": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31487": {
+  "group": "property",
+  "form": "hardware"
+ },
+ "31488": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "31489": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "31490": {
+  "group": "clinical-trials",
+  "form": "service"
+ },
+ "31491": {
+  "group": "code-quality",
+  "form": "infra"
+ },
+ "31493": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "31494": {
+  "group": "security-ops",
+  "form": "app"
+ },
+ "31495": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "31496": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "31497": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "31498": {
+  "group": "ai-science",
+  "form": "agent"
+ },
+ "31501": {
+  "group": "aviation",
+  "form": "hardware"
+ },
+ "31503": {
+  "group": "energy-generation",
+  "form": "hardware"
+ },
+ "31505": {
+  "group": "agent-builders",
+  "form": "app"
+ },
+ "31506": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "31507": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31509": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31510": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "31511": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "31512": {
+  "group": "climate-chemicals",
+  "form": "hardware"
+ },
+ "31513": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31515": {
+  "group": "model-ops",
+  "form": "app"
+ },
+ "31516": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31517": {
+  "group": "creative-tools",
+  "form": "copilot"
+ },
+ "31518": {
+  "group": "finance-ops",
+  "form": "agent"
+ },
+ "31520": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "31522": {
+  "group": "consumer-investing",
+  "form": "agent"
+ },
+ "31524": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31525": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "31526": {
+  "group": "banking",
+  "form": "app"
+ },
+ "31527": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31528": {
+  "group": "recruiting",
+  "form": "agent"
+ },
+ "31529": {
+  "group": "consumer-investing",
+  "form": "app"
+ },
+ "31530": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31531": {
+  "group": "ai-search-visibility",
+  "form": "service"
+ },
+ "31532": {
+  "group": "drug-discovery",
+  "form": "bio"
+ },
+ "31533": {
+  "group": "medical-imaging",
+  "form": "app"
+ },
+ "31534": {
+  "group": "clinical-trials",
+  "form": "app"
+ },
+ "31535": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "31536": {
+  "group": "ai-sdrs",
+  "form": "agent"
+ },
+ "31537": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "31538": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "31539": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "31540": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "31543": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "31544": {
+  "group": "clinical-trials",
+  "form": "service"
+ },
+ "31545": {
+  "group": "order-to-cash",
+  "form": "agent"
+ },
+ "31546": {
+  "group": "personal-assistants",
+  "form": "agent"
+ },
+ "31547": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "31548": {
+  "group": "company-brain",
+  "form": "app"
+ },
+ "31549": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "31552": {
+  "group": "rcm",
+  "form": "agent"
+ },
+ "31553": {
+  "group": "provider-ops",
+  "form": "app"
+ },
+ "31554": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "31555": {
+  "group": "ai-science",
+  "form": "agent"
+ },
+ "31557": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "31560": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "31561": {
+  "group": "manufacturing-ops",
+  "form": "copilot"
+ },
+ "31562": {
+  "group": "investment-research",
+  "form": "copilot"
+ },
+ "31563": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "31564": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "31569": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "31570": {
+  "group": "coding-agent-ops",
+  "form": "app"
+ },
+ "31572": {
+  "group": "personal-assistants",
+  "form": "agent"
+ },
+ "31574": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "31575": {
+  "group": "cross-border",
+  "form": "app"
+ },
+ "31576": {
+  "group": "revenue-platforms",
+  "form": "agent"
+ },
+ "31582": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "31584": {
+  "group": "clinical-ai",
+  "form": "copilot"
+ },
+ "31591": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "31592": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "31725": {
+  "group": "fin-compliance",
+  "form": "copilot"
+ },
+ "31825": {
+  "group": "home-services",
+  "form": "copilot"
+ },
+ "31858": {
+  "group": "aec-design",
+  "form": "app"
+ },
+ "31923": {
+  "group": "collectibles",
+  "form": "app"
+ },
+ "31989": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "32088": {
+  "group": "agent-coordination",
+  "form": "app"
+ },
+ "32089": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "32121": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "32122": {
+  "group": "procurement",
+  "form": "service"
+ },
+ "32123": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "32124": {
+  "group": "law-firm-growth",
+  "form": "app"
+ },
+ "32126": {
+  "group": "lab-automation",
+  "form": "app"
+ },
+ "32127": {
+  "group": "legal-ai",
+  "form": "app"
+ },
+ "32128": {
+  "group": "materials",
+  "form": "hardware"
+ },
+ "32129": {
+  "group": "consumer-ai-apps",
+  "form": "app"
+ },
+ "32130": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32131": {
+  "group": "procurement",
+  "form": "app"
+ },
+ "32133": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "32134": {
+  "group": "inference-compute",
+  "form": "bio"
+ },
+ "32135": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "32136": {
+  "group": "ecommerce",
+  "form": "agent"
+ },
+ "32137": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "32138": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "32154": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "32155": {
+  "group": "order-to-cash",
+  "form": "service"
+ },
+ "32156": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "32157": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32160": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32161": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "32162": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "32164": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "32167": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "32168": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "32169": {
+  "group": "voice-agents",
+  "form": "infra"
+ },
+ "32170": {
+  "group": "consumer-health",
+  "form": "bio"
+ },
+ "32171": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "32172": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "32187": {
+  "group": "health-plans",
+  "form": "app"
+ },
+ "32188": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "32189": {
+  "group": "govtech",
+  "form": "agent"
+ },
+ "32190": {
+  "group": "games",
+  "form": "app"
+ },
+ "32191": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "32192": {
+  "group": "climate-chemicals",
+  "form": "hardware"
+ },
+ "32193": {
+  "group": "app-builders",
+  "form": "app"
+ },
+ "32194": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "32195": {
+  "group": "property",
+  "form": "agent"
+ },
+ "32197": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32198": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "32200": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "32201": {
+  "group": "agent-coordination",
+  "form": "app"
+ },
+ "32202": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "32204": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "32205": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "32206": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "32220": {
+  "group": "sales-copilots",
+  "form": "copilot"
+ },
+ "32221": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "32222": {
+  "group": "order-to-cash",
+  "form": "service"
+ },
+ "32223": {
+  "group": "hospitality",
+  "form": "app"
+ },
+ "32225": {
+  "group": "compute-markets",
+  "form": "marketplace"
+ },
+ "32226": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "32227": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "32229": {
+  "group": "hardware-design",
+  "form": "app"
+ },
+ "32230": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "32233": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "32253": {
+  "group": "compute-markets",
+  "form": "marketplace"
+ },
+ "32254": {
+  "group": "ai-trading",
+  "form": "service"
+ },
+ "32256": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "32257": {
+  "group": "ai-trading",
+  "form": "service"
+ },
+ "32259": {
+  "group": "workflow-automation",
+  "form": "app"
+ },
+ "32260": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "32261": {
+  "group": "ai-science",
+  "form": "infra"
+ },
+ "32262": {
+  "group": "data-infra",
+  "form": "agent"
+ },
+ "32288": {
+  "group": "order-to-cash",
+  "form": "service"
+ },
+ "32319": {
+  "group": "regulatory-compliance",
+  "form": "infra"
+ },
+ "32418": {
+  "group": "ai-security",
+  "form": "app"
+ },
+ "32484": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32517": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "32518": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "32520": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "32521": {
+  "group": "agbio",
+  "form": "bio"
+ },
+ "32522": {
+  "group": "logistics",
+  "form": "service"
+ },
+ "32523": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "32525": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "32526": {
+  "group": "recruiting",
+  "form": "app"
+ },
+ "32527": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "32550": {
+  "group": "video-media",
+  "form": "app"
+ },
+ "32551": {
+  "group": "teacher-tools",
+  "form": "app"
+ },
+ "32552": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "32553": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "32554": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "32583": {
+  "group": "engineering-knowledge",
+  "form": "infra"
+ },
+ "32584": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "32585": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "32586": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "32587": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "32588": {
+  "group": "company-brain",
+  "form": "agent"
+ },
+ "32617": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "32618": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "32619": {
+  "group": "engineering-knowledge",
+  "form": "infra"
+ },
+ "32620": {
+  "group": "aec-design",
+  "form": "agent"
+ },
+ "32621": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "32622": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "32623": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "32624": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "32625": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "32627": {
+  "group": "agent-builders",
+  "form": "infra"
+ },
+ "32649": {
+  "group": "hardware-design",
+  "form": "infra"
+ },
+ "32682": {
+  "group": "simulated-customers",
+  "form": "app"
+ },
+ "32716": {
+  "group": "lab-automation",
+  "form": "hardware"
+ },
+ "32717": {
+  "group": "manufacturing-ops",
+  "form": "hardware"
+ },
+ "32749": {
+  "group": "consumer-investing",
+  "form": "app"
+ },
+ "32750": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "32751": {
+  "group": "property",
+  "form": "app"
+ },
+ "32752": {
+  "group": "aec-design",
+  "form": "agent"
+ },
+ "32753": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "32781": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "32782": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "32814": {
+  "group": "compute-markets",
+  "form": "marketplace"
+ },
+ "32815": {
+  "group": "creator-marketing",
+  "form": "marketplace"
+ },
+ "32816": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "32847": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "32848": {
+  "group": "tax-software",
+  "form": "infra"
+ },
+ "32913": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "32914": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "32947": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "32948": {
+  "group": "procurement",
+  "form": "agent"
+ },
+ "32979": {
+  "group": "consumer-health",
+  "form": "service"
+ },
+ "32981": {
+  "group": "aec-design",
+  "form": "service"
+ },
+ "32985": {
+  "group": "consumer-health",
+  "form": "hardware"
+ },
+ "32988": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "33012": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "33014": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "33016": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "33017": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "33018": {
+  "group": "agent-commerce",
+  "form": "infra"
+ },
+ "33019": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "33020": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "33022": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "33023": {
+  "group": "lending",
+  "form": "agent"
+ },
+ "33045": {
+  "group": "hospitality",
+  "form": "agent"
+ },
+ "33046": {
+  "group": "auto-services",
+  "form": "app"
+ },
+ "33047": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "33048": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "33050": {
+  "group": "procurement",
+  "form": "agent"
+ },
+ "33051": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33052": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "33053": {
+  "group": "robot-software",
+  "form": "hardware"
+ },
+ "33054": {
+  "group": "chips",
+  "form": "hardware"
+ },
+ "33055": {
+  "group": "gov-sales",
+  "form": "service"
+ },
+ "33056": {
+  "group": "ai-science",
+  "form": "service"
+ },
+ "33059": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "33062": {
+  "group": "health-data",
+  "form": "infra"
+ },
+ "33111": {
+  "group": "aviation",
+  "form": "app"
+ },
+ "33144": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "33177": {
+  "group": "sre-agents",
+  "form": "agent"
+ },
+ "33178": {
+  "group": "fin-compliance",
+  "form": "agent"
+ },
+ "33179": {
+  "group": "security-ops",
+  "form": "app"
+ },
+ "33210": {
+  "group": "social",
+  "form": "app"
+ },
+ "33243": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "33248": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "33249": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "33250": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "33277": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "33278": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "33279": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "33281": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "33282": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "33283": {
+  "group": "gov-sales",
+  "form": "service"
+ },
+ "33310": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33311": {
+  "group": "procurement",
+  "form": "service"
+ },
+ "33312": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "33313": {
+  "group": "construction-ops",
+  "form": "hardware"
+ },
+ "33314": {
+  "group": "provider-ops",
+  "form": "agent"
+ },
+ "33316": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "33317": {
+  "group": "tutors",
+  "form": "app"
+ },
+ "33318": {
+  "group": "grid",
+  "form": "service"
+ },
+ "33319": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "33320": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "33342": {
+  "group": "revenue-platforms",
+  "form": "agent"
+ },
+ "33344": {
+  "group": "robot-software",
+  "form": "hardware"
+ },
+ "33345": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33348": {
+  "group": "code-quality",
+  "form": "infra"
+ },
+ "33349": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "33408": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "33441": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "33540": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33573": {
+  "group": "chips",
+  "form": "infra"
+ },
+ "33574": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "33606": {
+  "group": "ai-accounting-firms",
+  "form": "service"
+ },
+ "33607": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "33639": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "33672": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "33673": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "33674": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33705": {
+  "group": "finance-ops",
+  "form": "app"
+ },
+ "33738": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "33804": {
+  "group": "ai-law-firms",
+  "form": "agent"
+ },
+ "33805": {
+  "group": "grid",
+  "form": "agent"
+ },
+ "33806": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "33838": {
+  "group": "hardware-design",
+  "form": "infra"
+ },
+ "33936": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "33969": {
+  "group": "ai-employees",
+  "form": "agent"
+ },
+ "34134": {
+  "group": "creative-tools",
+  "form": "copilot"
+ },
+ "34365": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "34431": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "34464": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "34497": {
+  "group": "games",
+  "form": "app"
+ },
+ "34530": {
+  "group": "ai-search-visibility",
+  "form": "agent"
+ },
+ "34596": {
+  "group": "auto-services",
+  "form": "hardware"
+ },
+ "34597": {
+  "group": "personal-assistants",
+  "form": "agent"
+ },
+ "34629": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "34695": {
+  "group": "govtech",
+  "form": "app"
+ },
+ "34696": {
+  "group": "ai-science",
+  "form": "bio"
+ },
+ "34761": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "34794": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "34828": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "34860": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "34861": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "34862": {
+  "group": "diagnostics",
+  "form": "bio"
+ },
+ "34893": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "34895": {
+  "group": "ai-transformation",
+  "form": "agent"
+ },
+ "34896": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "34897": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "34898": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "34899": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "34901": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "34904": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "34926": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "34928": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "34959": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "35025": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "35058": {
+  "group": "gov-sales",
+  "form": "app"
+ },
+ "35059": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "35091": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "35092": {
+  "group": "ai-transformation",
+  "form": "app"
+ },
+ "35093": {
+  "group": "aviation",
+  "form": "hardware"
+ },
+ "35094": {
+  "group": "lending",
+  "form": "service"
+ },
+ "35095": {
+  "group": "foundation-models",
+  "form": "infra"
+ },
+ "35096": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "35125": {
+  "group": "ai-clinics",
+  "form": "service"
+ },
+ "35126": {
+  "group": "ai-security",
+  "form": "agent"
+ },
+ "35127": {
+  "group": "care-at-home",
+  "form": "hardware"
+ },
+ "35128": {
+  "group": "grid",
+  "form": "hardware"
+ },
+ "35157": {
+  "group": "agbio",
+  "form": "bio"
+ },
+ "35190": {
+  "group": "recruiting",
+  "form": "agent"
+ },
+ "35191": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "35223": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "35224": {
+  "group": "energy-generation",
+  "form": "hardware"
+ },
+ "35256": {
+  "group": "manufacturing-ops",
+  "form": "agent"
+ },
+ "35257": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "35258": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "35260": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "35261": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "35262": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "35263": {
+  "group": "personal-assistants",
+  "form": "agent"
+ },
+ "35265": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "35266": {
+  "group": "logistics",
+  "form": "agent"
+ },
+ "35289": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "35290": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "35291": {
+  "group": "finance-ops",
+  "form": "agent"
+ },
+ "35292": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "35322": {
+  "group": "diagnostics",
+  "form": "bio"
+ },
+ "35355": {
+  "group": "energy-generation",
+  "form": "agent"
+ },
+ "35356": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "35389": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "35391": {
+  "group": "ai-search-visibility",
+  "form": "app"
+ },
+ "35392": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "35393": {
+  "group": "investment-research",
+  "form": "app"
+ },
+ "35394": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "35395": {
+  "group": "code-quality",
+  "form": "infra"
+ },
+ "35396": {
+  "group": "investment-research",
+  "form": "copilot"
+ },
+ "35397": {
+  "group": "revenue-platforms",
+  "form": "agent"
+ },
+ "35421": {
+  "group": "lab-automation",
+  "form": "agent"
+ },
+ "35422": {
+  "group": "law-firm-growth",
+  "form": "agent"
+ },
+ "35454": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "35455": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "35457": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "35458": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "35487": {
+  "group": "navigation",
+  "form": "hardware"
+ },
+ "35520": {
+  "group": "grid",
+  "form": "agent"
+ },
+ "35521": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "35522": {
+  "group": "robot-data",
+  "form": "infra"
+ },
+ "35523": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "35524": {
+  "group": "hardware-design",
+  "form": "agent"
+ },
+ "35525": {
+  "group": "space",
+  "form": "agent"
+ },
+ "35527": {
+  "group": "home-services",
+  "form": "app"
+ },
+ "35553": {
+  "group": "security-ops",
+  "form": "agent"
+ },
+ "35586": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "35587": {
+  "group": "data-apis",
+  "form": "infra"
+ },
+ "35652": {
+  "group": "ai-science",
+  "form": "bio"
+ },
+ "35685": {
+  "group": "property",
+  "form": "service"
+ },
+ "35751": {
+  "group": "code-quality",
+  "form": "infra"
+ },
+ "35784": {
+  "group": "engineering-simulation",
+  "form": "infra"
+ },
+ "35850": {
+  "group": "inference-compute",
+  "form": "infra"
+ },
+ "35883": {
+  "group": "lab-automation",
+  "form": "infra"
+ },
+ "35949": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "35950": {
+  "group": "hardware-design",
+  "form": "service"
+ },
+ "35951": {
+  "group": "lending",
+  "form": "service"
+ },
+ "35982": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "35983": {
+  "group": "aec-design",
+  "form": "copilot"
+ },
+ "36015": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "36016": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "36048": {
+  "group": "chips",
+  "form": "infra"
+ },
+ "36081": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "36082": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
+ "36084": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "36086": {
+  "group": "insurance-software",
+  "form": "agent"
+ },
+ "36088": {
+  "group": "ai-marketing",
+  "form": "app"
+ },
+ "36114": {
+  "group": "govtech",
+  "form": "app"
+ },
+ "36147": {
+  "group": "public-safety",
+  "form": "app"
+ },
+ "36180": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "36181": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "36213": {
+  "group": "games",
+  "form": "app"
+ },
+ "36246": {
+  "group": "logistics",
+  "form": "hardware"
+ },
+ "36279": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "36345": {
+  "group": "hospitality",
+  "form": "app"
+ },
+ "36346": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "36347": {
+  "group": "model-ops",
+  "form": "infra"
+ },
+ "36348": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "36378": {
+  "group": "physical-security",
+  "form": "agent"
+ },
+ "36411": {
+  "group": "creator-marketing",
+  "form": "agent"
+ },
+ "36444": {
+  "group": "robot-software",
+  "form": "infra"
+ },
+ "36510": {
+  "group": "robot-data",
+  "form": "hardware"
+ },
+ "36511": {
+  "group": "construction-ops",
+  "form": "app"
+ },
+ "36512": {
+  "group": "agbio",
+  "form": "bio"
+ },
+ "36513": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "36514": {
+  "group": "grid",
+  "form": "app"
+ },
+ "36543": {
+  "group": "engineering-simulation",
+  "form": "agent"
+ },
+ "36576": {
+  "group": "health-data",
+  "form": "agent"
+ },
+ "36577": {
+  "group": "logistics",
+  "form": "app"
+ },
+ "36643": {
+  "group": "agent-evals",
+  "form": "infra"
+ },
+ "36644": {
+  "group": "consumer-investing",
+  "form": "agent"
+ },
+ "36708": {
+  "group": "autonomous-factories",
+  "form": "hardware"
+ },
+ "36741": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "36774": {
+  "group": "data-infra",
+  "form": "infra"
+ },
+ "36775": {
+  "group": "robot-data",
+  "form": "service"
+ },
+ "36776": {
+  "group": "robot-software",
+  "form": "app"
+ },
+ "36777": {
+  "group": "workflow-automation",
+  "form": "agent"
+ },
+ "36807": {
+  "group": "ai-law-firms",
+  "form": "agent"
+ },
+ "36840": {
+  "group": "robot-data",
+  "form": "hardware"
+ },
+ "36873": {
+  "group": "agent-commerce",
+  "form": "app"
+ },
+ "36907": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "36908": {
+  "group": "llm-gateways",
+  "form": "marketplace"
+ },
+ "36940": {
+  "group": "consumer-ai-apps",
+  "form": "app"
+ },
+ "36972": {
+  "group": "coding-agents",
+  "form": "agent"
+ },
+ "36974": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "37005": {
+  "group": "physical-security",
+  "form": "service"
+ },
+ "37038": {
+  "group": "llm-gateways",
+  "form": "infra"
+ },
+ "37071": {
+  "group": "rl-environments",
+  "form": "infra"
+ },
+ "37104": {
+  "group": "ai-analysts",
+  "form": "infra"
+ },
+ "37105": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "37137": {
+  "group": "revenue-platforms",
+  "form": "app"
+ },
+ "37170": {
+  "group": "banking",
+  "form": "service"
+ },
+ "37171": {
+  "group": "home-services",
+  "form": "agent"
+ },
+ "37203": {
+  "group": "consumer-investing",
+  "form": "agent"
+ },
+ "37236": {
+  "group": "hr-payroll",
+  "form": "service"
+ },
+ "37237": {
+  "group": "legal-ai",
+  "form": "service"
+ },
+ "37238": {
+  "group": "agent-coordination",
+  "form": "infra"
+ },
+ "37272": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "37273": {
+  "group": "revenue-platforms",
+  "form": "infra"
+ },
+ "37274": {
+  "group": "health-plans",
+  "form": "service"
+ },
+ "37401": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "37434": {
+  "group": "care-at-home",
+  "form": "agent"
+ },
+ "37435": {
+  "group": "privacy-identity",
+  "form": "infra"
+ },
+ "37467": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "37468": {
+  "group": "insurance-software",
+  "form": "app"
+ },
+ "37533": {
+  "group": "property",
+  "form": "service"
+ },
+ "37566": {
+  "group": "training-data",
+  "form": "infra"
+ },
+ "37567": {
+  "group": "defense-systems",
+  "form": "infra"
+ },
+ "37599": {
+  "group": "therapeutics",
+  "form": "bio"
+ },
+ "37600": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
+ "37601": {
+  "group": "distribution",
+  "form": "agent"
+ },
+ "37602": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "37665": {
+  "group": "regulatory-compliance",
+  "form": "service"
+ },
+ "37698": {
+  "group": "diagnostics",
+  "form": "bio"
+ },
+ "37731": {
+  "group": "personal-agents",
+  "form": "agent"
+ },
+ "37732": {
+  "group": "manufacturing-ops",
+  "form": "hardware"
+ },
+ "37733": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "37764": {
+  "group": "research-labs",
+  "form": "infra"
+ },
+ "37797": {
+  "group": "devices",
+  "form": "hardware"
+ },
+ "37830": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "37831": {
+  "group": "dental",
+  "form": "agent"
+ },
+ "37863": {
+  "group": "agent-context",
+  "form": "infra"
+ },
+ "37864": {
+  "group": "offensive-security",
+  "form": "agent"
+ },
+ "37896": {
+  "group": "code-quality",
+  "form": "agent"
+ },
+ "37962": {
+  "group": "ai-trading",
+  "form": "service"
+ },
+ "37995": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "37997": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "37998": {
+  "group": "ai-marketing",
+  "form": "service"
+ },
+ "37999": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "38029": {
+  "group": "creative-tools",
+  "form": "agent"
+ },
+ "38061": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "38094": {
+  "group": "defense-systems",
+  "form": "hardware"
+ },
+ "38127": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "38226": {
+  "group": "agent-coordination",
+  "form": "infra"
+ },
+ "38391": {
+  "group": "coding-agent-ops",
+  "form": "infra"
+ },
+ "38490": {
+  "group": "hospitality",
+  "form": "infra"
+ },
+ "38492": {
+  "group": "task-robots",
+  "form": "service"
+ },
+ "38556": {
+  "group": "ai-security",
+  "form": "infra"
+ },
+ "38589": {
+  "group": "counter-drone",
+  "form": "hardware"
+ },
+ "38754": {
+  "group": "datacenter-power",
+  "form": "hardware"
+ },
+ "38953": {
+  "group": "agent-coordination",
+  "form": "app"
+ },
+ "39216": {
+  "group": "ai-transformation",
+  "form": "copilot"
+ },
+ "39579": {
+  "group": "ai-marketing",
+  "form": "agent"
+ }
+}

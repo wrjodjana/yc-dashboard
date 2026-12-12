@@ -1,1 +1,866 @@
-{"industries":[],"groups":[]}
+{
+  "industries": [
+    {
+      "id": "ai-infra",
+      "name": "AI models & compute"
+    },
+    {
+      "id": "agent-infra",
+      "name": "Agent infrastructure"
+    },
+    {
+      "id": "dev-tools",
+      "name": "Developer tools"
+    },
+    {
+      "id": "security",
+      "name": "Security"
+    },
+    {
+      "id": "data",
+      "name": "Data & knowledge"
+    },
+    {
+      "id": "gtm",
+      "name": "Sales, marketing & support"
+    },
+    {
+      "id": "work",
+      "name": "Enterprise operations & work"
+    },
+    {
+      "id": "finance",
+      "name": "Finance & accounting"
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech, markets & insurance"
+    },
+    {
+      "id": "legal",
+      "name": "Legal & compliance"
+    },
+    {
+      "id": "government",
+      "name": "Government & public sector"
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare"
+    },
+    {
+      "id": "bio",
+      "name": "Bio & life sciences"
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics & physical AI"
+    },
+    {
+      "id": "industrials",
+      "name": "Manufacturing & supply chain"
+    },
+    {
+      "id": "defense-space",
+      "name": "Defense, aerospace & space"
+    },
+    {
+      "id": "energy",
+      "name": "Energy & data centre buildout"
+    },
+    {
+      "id": "built-world",
+      "name": "Real estate & construction"
+    },
+    {
+      "id": "consumer",
+      "name": "Consumer"
+    },
+    {
+      "id": "education",
+      "name": "Education"
+    }
+  ],
+  "groups": [
+    {
+      "id": "inference-compute",
+      "industry": "ai-infra",
+      "name": "Inference & GPU cloud",
+      "why": "Sell compute or speed to teams that run models: GPU clouds, inference serving, kernel tuning."
+    },
+    {
+      "id": "foundation-models",
+      "industry": "ai-infra",
+      "name": "Specialised foundation models",
+      "why": "Train their own models for one modality or job (voice, video, physics, edge) and sell access to them."
+    },
+    {
+      "id": "rl-environments",
+      "industry": "ai-infra",
+      "name": "RL environments & evals for labs",
+      "why": "Build training environments, benchmarks and evals that AI labs use to train and test models."
+    },
+    {
+      "id": "training-data",
+      "industry": "ai-infra",
+      "name": "Training data for AI labs",
+      "why": "Collect or curate expert human data and sell it to labs training frontier models."
+    },
+    {
+      "id": "research-labs",
+      "industry": "ai-infra",
+      "name": "AI research labs",
+      "why": "Research-first labs working on new learning methods or general intelligence, not a product for one buyer."
+    },
+    {
+      "id": "model-ops",
+      "industry": "ai-infra",
+      "name": "Fine-tuning, post-training & ML tooling",
+      "why": "Help companies train, fine-tune and track their own models."
+    },
+    {
+      "id": "llm-gateways",
+      "industry": "ai-infra",
+      "name": "LLM gateways & cost control",
+      "why": "Sit between apps and model providers to route requests and cut token spend."
+    },
+    {
+      "id": "compute-markets",
+      "industry": "ai-infra",
+      "name": "Compute exchanges & GPU markets",
+      "why": "Trade compute capacity as a market: exchanges, futures and marketplaces for GPUs and inference."
+    },
+    {
+      "id": "agent-computers",
+      "industry": "agent-infra",
+      "name": "Sandboxes & computers for agents",
+      "why": "Give AI agents a VM, desktop, phone or sandbox where they can run code and act."
+    },
+    {
+      "id": "agent-web-access",
+      "industry": "agent-infra",
+      "name": "Browser & web access for agents",
+      "why": "Let agents read and act on websites and APIs that were built for humans."
+    },
+    {
+      "id": "agent-evals",
+      "industry": "agent-infra",
+      "name": "Agent testing, evals & monitoring",
+      "why": "Test and watch AI agents (text and voice) in production so they fail less."
+    },
+    {
+      "id": "agent-builders",
+      "industry": "agent-infra",
+      "name": "Agent frameworks & builders",
+      "why": "Frameworks and platforms that developers or non-engineers use to build and run their own agents."
+    },
+    {
+      "id": "agent-context",
+      "industry": "agent-infra",
+      "name": "Context, memory & tools for agents",
+      "why": "Give agents company context, memory, retrieval or tool access (MCP) so they act with the right information."
+    },
+    {
+      "id": "agent-commerce",
+      "industry": "agent-infra",
+      "name": "Payments, identity & inboxes for agents",
+      "why": "Give agents money, accounts, email, phone numbers or a way to hire humans."
+    },
+    {
+      "id": "agent-coordination",
+      "industry": "agent-infra",
+      "name": "Agent workspaces & coordination",
+      "why": "Places where teams and many agents share work, tasks and messages."
+    },
+    {
+      "id": "coding-agents",
+      "industry": "dev-tools",
+      "name": "Coding agents",
+      "why": "Agents that write and ship code for engineering teams."
+    },
+    {
+      "id": "coding-agent-ops",
+      "industry": "dev-tools",
+      "name": "Running many coding agents",
+      "why": "Tools to run, manage and pay for many coding agents in parallel."
+    },
+    {
+      "id": "code-quality",
+      "industry": "dev-tools",
+      "name": "Code review & QA testing",
+      "why": "Find bugs before release: AI code review, end-to-end and mobile QA, simulated users."
+    },
+    {
+      "id": "sre-agents",
+      "industry": "dev-tools",
+      "name": "AI SRE & incident response",
+      "why": "Agents that triage, debug and fix production incidents for on-call engineers."
+    },
+    {
+      "id": "app-builders",
+      "industry": "dev-tools",
+      "name": "AI app builders",
+      "why": "Let people build and ship apps or internal tools by describing them."
+    },
+    {
+      "id": "data-infra",
+      "industry": "dev-tools",
+      "name": "Databases & data infrastructure",
+      "why": "Store, stream, move and query data for engineering teams."
+    },
+    {
+      "id": "dev-platforms",
+      "industry": "dev-tools",
+      "name": "Developer platforms & infra",
+      "why": "Cloud, CI, environments, auth, git and other base tools developers build on."
+    },
+    {
+      "id": "engineering-knowledge",
+      "industry": "dev-tools",
+      "name": "Docs & codebase understanding",
+      "why": "Keep docs and code knowledge current for engineers and their agents."
+    },
+    {
+      "id": "offensive-security",
+      "industry": "security",
+      "name": "AI pentesting & red teaming",
+      "why": "Attack your apps and systems continuously to find holes before attackers do."
+    },
+    {
+      "id": "security-ops",
+      "industry": "security",
+      "name": "Security operations & monitoring",
+      "why": "Detect and respond to threats across cloud, code, devices and people."
+    },
+    {
+      "id": "ai-security",
+      "industry": "security",
+      "name": "Security & governance for AI",
+      "why": "Control what AI models and agents can access and do; guardrails, permissions, audit."
+    },
+    {
+      "id": "privacy-identity",
+      "industry": "security",
+      "name": "Privacy, identity & fraud",
+      "why": "Protect personal data and verify who people are."
+    },
+    {
+      "id": "physical-security",
+      "industry": "security",
+      "name": "Physical security & video AI",
+      "why": "Use cameras and AI to watch sites, buildings and public spaces."
+    },
+    {
+      "id": "ai-analysts",
+      "industry": "data",
+      "name": "AI data analysts & BI",
+      "why": "Answer business questions from company data without a data team."
+    },
+    {
+      "id": "company-brain",
+      "industry": "data",
+      "name": "Company brain & enterprise knowledge",
+      "why": "Collect what a company knows into one searchable layer for people and agents."
+    },
+    {
+      "id": "document-ai",
+      "industry": "data",
+      "name": "Document & unstructured data AI",
+      "why": "Turn documents and messy data into clean, structured data."
+    },
+    {
+      "id": "simulated-customers",
+      "industry": "data",
+      "name": "Market research & simulated people",
+      "why": "Predict how customers or markets will react using AI simulations of people."
+    },
+    {
+      "id": "data-apis",
+      "industry": "data",
+      "name": "Web, company & people data",
+      "why": "Sell data about companies, people, products or the web through APIs."
+    },
+    {
+      "id": "ai-sdrs",
+      "industry": "gtm",
+      "name": "AI SDRs & outbound",
+      "why": "Find and contact prospects automatically to book meetings."
+    },
+    {
+      "id": "sales-copilots",
+      "industry": "gtm",
+      "name": "Sales call copilots & coaching",
+      "why": "Help reps during and after sales calls, and train them."
+    },
+    {
+      "id": "revenue-platforms",
+      "industry": "gtm",
+      "name": "AI CRM & revenue platforms",
+      "why": "System of record and revenue engine for GTM teams."
+    },
+    {
+      "id": "ai-marketing",
+      "industry": "gtm",
+      "name": "AI marketing & ads",
+      "why": "Create and run ads, content and campaigns with AI."
+    },
+    {
+      "id": "creator-marketing",
+      "industry": "gtm",
+      "name": "Creator & social marketing",
+      "why": "Run creator, influencer and social content programs for brands."
+    },
+    {
+      "id": "ai-search-visibility",
+      "industry": "gtm",
+      "name": "AI search visibility (GEO)",
+      "why": "Get products found and picked by ChatGPT, AI search and shopping agents."
+    },
+    {
+      "id": "customer-support",
+      "industry": "gtm",
+      "name": "AI customer support & CX",
+      "why": "Answer and resolve customer questions, and train support teams."
+    },
+    {
+      "id": "voice-agents",
+      "industry": "gtm",
+      "name": "Voice AI agent platforms",
+      "why": "Horizontal voice agents and voice infrastructure for calls in any industry."
+    },
+    {
+      "id": "ecommerce",
+      "industry": "gtm",
+      "name": "Retail, e-commerce & DTC",
+      "why": "Run stores and consumer brands, online or physical: shopping agents, retention, store operations."
+    },
+    {
+      "id": "product-analytics",
+      "industry": "gtm",
+      "name": "Product & user insight",
+      "why": "Show product teams how users behave and where they churn."
+    },
+    {
+      "id": "ai-employees",
+      "industry": "work",
+      "name": "AI employees",
+      "why": "General AI workers that do business tasks across roles, sold as a hire."
+    },
+    {
+      "id": "workflow-automation",
+      "industry": "work",
+      "name": "Workflow & process automation",
+      "why": "Find and automate repeated business processes and desktop work."
+    },
+    {
+      "id": "ai-transformation",
+      "industry": "work",
+      "name": "AI transformation & deployment",
+      "why": "Platforms plus engineers that deploy AI and agents into enterprises and their ERPs."
+    },
+    {
+      "id": "personal-assistants",
+      "industry": "work",
+      "name": "Personal AI assistants",
+      "why": "Assistants that help one person with email, notes, tasks and their day."
+    },
+    {
+      "id": "recruiting",
+      "industry": "work",
+      "name": "Recruiting & hiring",
+      "why": "Find, screen and hire people, for companies and staffing firms."
+    },
+    {
+      "id": "hr-payroll",
+      "industry": "work",
+      "name": "HR, payroll & benefits",
+      "why": "Run people operations: payroll, benefits, workforce tools."
+    },
+    {
+      "id": "creative-tools",
+      "industry": "work",
+      "name": "Design & creative tools",
+      "why": "Tools for designers and creative teams to make visuals and products."
+    },
+    {
+      "id": "accounting-automation",
+      "industry": "finance",
+      "name": "Accounting, close & audit automation",
+      "why": "Software and agents that do bookkeeping, month-end close and audit for finance teams and CPA firms."
+    },
+    {
+      "id": "ai-accounting-firms",
+      "industry": "finance",
+      "name": "AI-native accounting & tax firms",
+      "why": "Sell accounting or tax as a service, done mostly by AI."
+    },
+    {
+      "id": "tax-software",
+      "industry": "finance",
+      "name": "Tax software",
+      "why": "Prepare and file taxes for CPA firms and businesses."
+    },
+    {
+      "id": "order-to-cash",
+      "industry": "finance",
+      "name": "Payables, receivables & collections",
+      "why": "Automate money in and out: invoices, payables, reconciliation, collections."
+    },
+    {
+      "id": "finance-ops",
+      "industry": "finance",
+      "name": "Financial ops & spend",
+      "why": "Corporate cards, spend control and finance back-office for companies, banks and fintechs."
+    },
+    {
+      "id": "cross-border",
+      "industry": "fintech",
+      "name": "Cross-border payments & stablecoins",
+      "why": "Move money across borders, often on stablecoin rails."
+    },
+    {
+      "id": "banking",
+      "industry": "fintech",
+      "name": "Neobanks & AI financial institutions",
+      "why": "Banks and financial institutions for people or companies."
+    },
+    {
+      "id": "lending",
+      "industry": "fintech",
+      "name": "Lending & mortgages",
+      "why": "Underwrite and give loans and mortgages."
+    },
+    {
+      "id": "insurance-carriers",
+      "industry": "fintech",
+      "name": "AI-native insurance brokers & carriers",
+      "why": "Sell insurance themselves, as a broker or carrier run mostly by AI."
+    },
+    {
+      "id": "insurance-software",
+      "industry": "fintech",
+      "name": "Insurance software & claims",
+      "why": "Software and agents for insurers and brokers: quoting, underwriting, claims."
+    },
+    {
+      "id": "prediction-markets",
+      "industry": "fintech",
+      "name": "Exchanges & prediction markets",
+      "why": "Build trading venues, exchanges and prediction-market infrastructure."
+    },
+    {
+      "id": "ai-trading",
+      "industry": "fintech",
+      "name": "AI trading & quant",
+      "why": "Trade or help trade with AI models: quant funds, trading agents, trading desks."
+    },
+    {
+      "id": "investment-research",
+      "industry": "fintech",
+      "name": "Investment research & private markets",
+      "why": "Research and diligence tools for investors, PE and private markets."
+    },
+    {
+      "id": "consumer-investing",
+      "industry": "fintech",
+      "name": "Consumer investing & wealth",
+      "why": "Apps and advisors that help people invest and manage money."
+    },
+    {
+      "id": "fin-compliance",
+      "industry": "fintech",
+      "name": "Financial compliance & crime",
+      "why": "Help banks and fintechs stay compliant and stop financial crime."
+    },
+    {
+      "id": "collectibles",
+      "industry": "fintech",
+      "name": "Collectibles & alternative assets",
+      "why": "Trade and price collectibles and other alternative assets."
+    },
+    {
+      "id": "legal-ai",
+      "industry": "legal",
+      "name": "AI for lawyers",
+      "why": "Software and agents that do legal research, drafting and case work for law firms and legal teams."
+    },
+    {
+      "id": "ai-law-firms",
+      "industry": "legal",
+      "name": "AI-native law firms",
+      "why": "Sell legal services directly, done mostly by AI."
+    },
+    {
+      "id": "law-firm-growth",
+      "industry": "legal",
+      "name": "Law firm intake & operations",
+      "why": "Help law firms win and run clients: intake, client acquisition, firm operations."
+    },
+    {
+      "id": "ip-patents",
+      "industry": "legal",
+      "name": "IP & patents",
+      "why": "Protect and enforce intellectual property."
+    },
+    {
+      "id": "regulatory-compliance",
+      "industry": "legal",
+      "name": "Regulatory & product compliance",
+      "why": "Keep companies compliant with regulations, licences and trade rules."
+    },
+    {
+      "id": "govtech",
+      "industry": "government",
+      "name": "Government software",
+      "why": "Software and agents that run government workflows and public services."
+    },
+    {
+      "id": "public-safety",
+      "industry": "government",
+      "name": "Policing & public safety",
+      "why": "Tools for police and emergency services."
+    },
+    {
+      "id": "gov-sales",
+      "industry": "government",
+      "name": "Selling to government",
+      "why": "Help companies win government contracts, grants and influence policy."
+    },
+    {
+      "id": "rcm",
+      "industry": "healthcare",
+      "name": "Medical billing, claims & prior auth",
+      "why": "Get providers paid: billing, denials, prior auth and revenue cycle."
+    },
+    {
+      "id": "provider-ops",
+      "industry": "healthcare",
+      "name": "Provider operations & front office",
+      "why": "Run clinic operations: scheduling, intake, staffing, patient calls."
+    },
+    {
+      "id": "dental",
+      "industry": "healthcare",
+      "name": "Dental practice software",
+      "why": "Software and agents built only for dental practices."
+    },
+    {
+      "id": "clinical-ai",
+      "industry": "healthcare",
+      "name": "Clinical documentation & EHR",
+      "why": "Scribes, EHRs and clinical workflow tools used by clinicians."
+    },
+    {
+      "id": "ai-clinics",
+      "industry": "healthcare",
+      "name": "AI-native care providers",
+      "why": "Deliver care themselves, with AI doing much of the work."
+    },
+    {
+      "id": "consumer-health",
+      "industry": "healthcare",
+      "name": "Consumer health & AI doctors",
+      "why": "Health apps, coaches and AI doctors used directly by patients."
+    },
+    {
+      "id": "health-plans",
+      "industry": "healthcare",
+      "name": "Health plans, payers & benefits",
+      "why": "Health insurance, payer operations and employer health benefits."
+    },
+    {
+      "id": "health-data",
+      "industry": "healthcare",
+      "name": "Healthcare data & integration",
+      "why": "Connect and clean healthcare data across EHRs, payers and systems."
+    },
+    {
+      "id": "medical-imaging",
+      "industry": "healthcare",
+      "name": "Medical imaging & devices",
+      "why": "AI for radiology, surgery planning and medical devices."
+    },
+    {
+      "id": "clinical-trials",
+      "industry": "healthcare",
+      "name": "Clinical trials & pharma operations",
+      "why": "Speed up clinical trials, regulatory work and pharma commercial teams."
+    },
+    {
+      "id": "care-at-home",
+      "industry": "healthcare",
+      "name": "Senior & post-acute care",
+      "why": "Software for senior living, home care and post-acute care operators."
+    },
+    {
+      "id": "drug-discovery",
+      "industry": "bio",
+      "name": "AI drug discovery",
+      "why": "Use AI to find and design new drugs."
+    },
+    {
+      "id": "therapeutics",
+      "industry": "bio",
+      "name": "Therapeutics",
+      "why": "Develop their own drugs and treatments."
+    },
+    {
+      "id": "lab-automation",
+      "industry": "bio",
+      "name": "Lab automation & science tools",
+      "why": "Automate experiments and labs, or give scientists better data tools."
+    },
+    {
+      "id": "ai-science",
+      "industry": "bio",
+      "name": "AI scientists & materials discovery",
+      "why": "AI that runs research or discovers new materials and chemicals."
+    },
+    {
+      "id": "diagnostics",
+      "industry": "bio",
+      "name": "Diagnostics & testing",
+      "why": "Tests that detect disease earlier, for people or animals."
+    },
+    {
+      "id": "agbio",
+      "industry": "bio",
+      "name": "Agriculture & food bio",
+      "why": "Engineer crops, food and farm inputs."
+    },
+    {
+      "id": "general-robots",
+      "industry": "robotics",
+      "name": "Humanoids & general-purpose robots",
+      "why": "Build robots meant to do many kinds of tasks, often humanoid."
+    },
+    {
+      "id": "task-robots",
+      "industry": "robotics",
+      "name": "Robots for specific jobs",
+      "why": "Robots that do one job well: warehouses, data centres, maintenance, farms."
+    },
+    {
+      "id": "robot-software",
+      "industry": "robotics",
+      "name": "Robot models & deployment software",
+      "why": "Software and models that let robots learn and get deployed faster."
+    },
+    {
+      "id": "robot-data",
+      "industry": "robotics",
+      "name": "Robot data, simulation & evals",
+      "why": "Collect real-world data, build simulations or test robots so they can be trained and trusted."
+    },
+    {
+      "id": "robot-parts",
+      "industry": "robotics",
+      "name": "Robot parts & actuators",
+      "why": "Make components that robots and drones are built from."
+    },
+    {
+      "id": "autonomous-factories",
+      "industry": "industrials",
+      "name": "Autonomous factories & contract manufacturing",
+      "why": "Make parts or products for others in highly automated factories."
+    },
+    {
+      "id": "manufacturing-ops",
+      "industry": "industrials",
+      "name": "Manufacturing operations software",
+      "why": "Software and agents that run factory operations, quality and maintenance."
+    },
+    {
+      "id": "hardware-design",
+      "industry": "industrials",
+      "name": "Hardware & mechanical design tools",
+      "why": "Tools for engineers who design mechanical parts, PCBs, firmware and systems."
+    },
+    {
+      "id": "chips",
+      "industry": "industrials",
+      "name": "Semiconductors & chip design",
+      "why": "Design or make chips, or the tools to design them."
+    },
+    {
+      "id": "engineering-simulation",
+      "industry": "industrials",
+      "name": "Physics simulation & engineering AI",
+      "why": "Replace slow simulations and prototypes with AI for physical engineering."
+    },
+    {
+      "id": "distribution",
+      "industry": "industrials",
+      "name": "Distributors & wholesale",
+      "why": "Software and agents for distributors and wholesalers: quotes, orders, sales."
+    },
+    {
+      "id": "logistics",
+      "industry": "industrials",
+      "name": "Freight, trucking & logistics",
+      "why": "Move goods: freight, trucking, fleets and shipping."
+    },
+    {
+      "id": "procurement",
+      "industry": "industrials",
+      "name": "Procurement & sourcing",
+      "why": "Buy and source materials and parts for companies."
+    },
+    {
+      "id": "materials",
+      "industry": "industrials",
+      "name": "Materials & industrial supply",
+      "why": "Supply metals, components and critical materials."
+    },
+    {
+      "id": "counter-drone",
+      "industry": "defense-space",
+      "name": "Counter-drone & air defense",
+      "why": "Detect and stop drones, missiles and aerial threats."
+    },
+    {
+      "id": "defense-systems",
+      "industry": "defense-space",
+      "name": "Defense systems & autonomy",
+      "why": "Build autonomous systems, weapons and the software that runs them for militaries."
+    },
+    {
+      "id": "space",
+      "industry": "defense-space",
+      "name": "Space",
+      "why": "Build rockets, satellites and systems that work in space."
+    },
+    {
+      "id": "aviation",
+      "industry": "defense-space",
+      "name": "Aviation",
+      "why": "Software and hardware for aircraft, airlines and air traffic."
+    },
+    {
+      "id": "navigation",
+      "industry": "defense-space",
+      "name": "Navigation & sensing",
+      "why": "New ways to sense and navigate, like GPS alternatives and new radars."
+    },
+    {
+      "id": "datacenter-power",
+      "industry": "energy",
+      "name": "Data centre power & buildout",
+      "why": "Get power, land, cooling and hardware for AI data centres."
+    },
+    {
+      "id": "grid",
+      "industry": "energy",
+      "name": "Power grid & utilities",
+      "why": "Plan, operate and maintain the electric grid."
+    },
+    {
+      "id": "energy-generation",
+      "industry": "energy",
+      "name": "Energy generation",
+      "why": "Make new energy: fusion, nuclear, solar and power plants."
+    },
+    {
+      "id": "climate-chemicals",
+      "industry": "energy",
+      "name": "Clean fuels & chemicals",
+      "why": "Turn waste or CO2 into fuels and chemicals."
+    },
+    {
+      "id": "aec-design",
+      "industry": "built-world",
+      "name": "AEC design & plan review",
+      "why": "AI for architects, engineers and builders who check drawings, codes and estimates."
+    },
+    {
+      "id": "construction-ops",
+      "industry": "built-world",
+      "name": "Construction operations",
+      "why": "Run construction companies and job sites."
+    },
+    {
+      "id": "property",
+      "industry": "built-world",
+      "name": "Property management & real estate",
+      "why": "Manage, value, buy and sell property."
+    },
+    {
+      "id": "hospitality",
+      "industry": "built-world",
+      "name": "Hotels, restaurants & travel",
+      "why": "Run hotels, short-term rentals, restaurants and travel bookings."
+    },
+    {
+      "id": "home-services",
+      "industry": "built-world",
+      "name": "Home services & trades",
+      "why": "Run home service and trades businesses: plumbers, HVAC, repair."
+    },
+    {
+      "id": "auto-services",
+      "industry": "built-world",
+      "name": "Auto shops & vehicles",
+      "why": "Run auto repair shops, dealerships and fleets."
+    },
+    {
+      "id": "personal-agents",
+      "industry": "consumer",
+      "name": "Personal AI agents",
+      "why": "Agents that do tasks for people in their daily life."
+    },
+    {
+      "id": "social",
+      "industry": "consumer",
+      "name": "Social & communication",
+      "why": "Help people meet, talk and share."
+    },
+    {
+      "id": "games",
+      "industry": "consumer",
+      "name": "Games & interactive stories",
+      "why": "Make or play games and AI stories."
+    },
+    {
+      "id": "video-media",
+      "industry": "consumer",
+      "name": "AI video & media creation",
+      "why": "Create and edit video, music and media with AI."
+    },
+    {
+      "id": "devices",
+      "industry": "consumer",
+      "name": "Wearables & new devices",
+      "why": "New consumer hardware: wearables, glasses, phones, brain interfaces."
+    },
+    {
+      "id": "consumer-commerce",
+      "industry": "consumer",
+      "name": "Shopping & marketplaces",
+      "why": "Help people buy and sell things."
+    },
+    {
+      "id": "consumer-ai-apps",
+      "industry": "consumer",
+      "name": "Consumer AI apps",
+      "why": "Everyday AI apps for people that do not fit another group."
+    },
+    {
+      "id": "tutors",
+      "industry": "education",
+      "name": "AI tutors & learning apps",
+      "why": "Teach students and learners directly with AI."
+    },
+    {
+      "id": "teacher-tools",
+      "industry": "education",
+      "name": "Tools for teachers & schools",
+      "why": "Help teachers and schools run classes, grading and admin."
+    },
+    {
+      "id": "language-learning",
+      "industry": "education",
+      "name": "Language learning",
+      "why": "Help people learn languages."
+    }
+  ]
+}
