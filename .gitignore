@@ -6,3 +6,4 @@ test-results
 public/data/*.json
 *.tsbuildinfo
 .DS_Store
+taxonomy-pr.md

@@ -1,0 +1,42 @@
+name: Propose taxonomy changes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - run: npm run data
+      - run: npx tsx scripts/propose-taxonomy.ts
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/assignments.json; then
+            echo "Every company is already assigned."
+            exit 0
+          fi
+          branch="taxonomy/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/assignments.json
+          git commit -m "New companies join their closest groups"
+          git push origin "$branch"
+          gh pr create --title "New companies join their closest groups" --body-file taxonomy-pr.md --base main --head "$branch"

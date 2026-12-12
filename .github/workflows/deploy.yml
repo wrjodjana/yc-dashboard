@@ -28,6 +28,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - run: npm run data
       - run: npm run build
         env:
           BASE_PATH: /yc-dashboard/

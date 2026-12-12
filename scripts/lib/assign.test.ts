@@ -11,16 +11,18 @@ test("committed assignments always win", () => {
   expect(got.map((p) => [p.group, p.suggested])).toEqual([["a", false], ["b", false]]);
 });
 
-test("new companies join the group of their closest assigned companies", () => {
-  const got = place([1, 2, 3, 4], [v(1, 0), v(0.95, 0.05), v(0, 1), v(0.97, 0.03)], {
+test("new companies join the group whose average they are closest to", () => {
+  const got = place([1, 2, 3, 4], [v(1, 0), v(0.9, 0.1), v(0, 1), v(0.97, 0.03)], {
     "1": { group: "a", form: "agent" },
     "2": { group: "a", form: "agent" },
     "3": { group: "b", form: "infra" },
   });
   expect(got[3]).toMatchObject({ group: "a", form: "agent", suggested: true });
+  expect(got[3]!.candidates.map((c) => c.group)).toEqual(["a", "b"]);
 });
 
 test("a weak match goes to review instead of a group", () => {
   const got = place([1, 2], [v(1, 0), v(0, 1)], { "1": { group: "a", form: "agent" } });
   expect(got[1]).toMatchObject({ group: REVIEW_GROUP, suggested: true });
+  expect(got[1]!.candidates).toEqual([{ group: "a", score: expect.closeTo(0, 5) }]);
 });

@@ -44,8 +44,8 @@ async function main() {
   };
 
   const review = companies
-    .map((c, i) => ({ id: c.id, name: c.name, oneLiner: c.oneLiner, suggestedGroup: c.group, form: c.form, score: placements[i]!.score }))
-    .filter((r, i) => placements[i]!.suggested && r.id);
+    .map((c, i) => ({ id: c.id, name: c.name, batch: c.batch, oneLiner: c.oneLiner, group: c.group, form: c.form, candidates: placements[i]!.candidates }))
+    .filter((r) => !assignments[r.id]);
 
   await mkdir(OUT, { recursive: true });
   await writeFile(`${OUT}/dataset.json`, JSON.stringify(dataset));

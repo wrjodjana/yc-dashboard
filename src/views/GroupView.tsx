@@ -1,0 +1,91 @@
+import { useMemo } from "react";
+import { Link, useParams } from "react-router-dom";
+import { BatchBars } from "../components/BatchBars";
+import { CompanyTable } from "../components/CompanyTable";
+import { useIndex } from "../lib/data";
+import { matches } from "../lib/filters";
+import { FORM_LABEL, number } from "../lib/labels";
+import { useFilters, useLinkTo } from "../lib/nav";
+import type { BatchCode, Form } from "../lib/types";
+import { NotFound } from "./NotFound";
+
+export function GroupView() {
+  const { industry: industryId, group: groupId } = useParams();
+  const index = useIndex();
+  const [filters, update] = useFilters();
+  const linkTo = useLinkTo();
+  const group = groupId ? index.group.get(groupId) : undefined;
+  const industry = industryId ? index.industry.get(industryId) : undefined;
+
+  const all = useMemo(() => index.dataset.companies.filter((c) => c.group === groupId), [index, groupId]);
+  const shown = useMemo(() => all.filter((c) => matches(c, filters)), [all, filters]);
+  const withoutBatch = useMemo(() => all.filter((c) => matches(c, { ...filters, batches: [] })), [all, filters]);
+
+  const forms = useMemo(() => {
+    const counts = new Map<Form, number>();
+    for (const c of shown) counts.set(c.form, (counts.get(c.form) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1]);
+  }, [shown]);
+
+  const related = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const c of all) {
+      for (const id of c.neighbours) {
+        const n = index.byId.get(id);
+        if (n && n.group !== groupId) counts.set(n.group, (counts.get(n.group) ?? 0) + 1);
+      }
+    }
+    return [...counts]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([id]) => index.group.get(id)!)
+      .filter(Boolean);
+  }, [all, index, groupId]);
+
+  if (!group || !industry || group.industry !== industry.id) return <NotFound />;
+
+  const toggleBatch = (b: BatchCode) => update({ batches: filters.batches.includes(b) ? filters.batches.filter((x) => x !== b) : [...filters.batches, b] });
+
+  return (
+    <div className="view">
+      <header className="view-header">
+        <div className="view-heading">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to={linkTo("/")}>Overview</Link>
+            <span aria-hidden>/</span>
+            <Link to={linkTo(`/${industry.id}`)}>{industry.name}</Link>
+          </nav>
+          <h1>{group.name}</h1>
+          <p className="why">
+            <span className="why-label">Why they are grouped</span>
+            {group.why}
+          </p>
+          <div className="stats">
+            <span>
+              <strong>{number.format(shown.length)}</strong> {shown.length === all.length ? (all.length === 1 ? "company" : "companies") : `of ${all.length} companies`}
+            </span>
+            {forms.map(([f, n]) => (
+              <button key={f} type="button" className={`form form-${f}`} aria-pressed={filters.forms.includes(f)} onClick={() => update({ forms: filters.forms.includes(f) ? filters.forms.filter((x) => x !== f) : [...filters.forms, f] })}>
+                {FORM_LABEL[f]} {n}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="view-aside">
+          <BatchBars batches={index.dataset.batches} companies={withoutBatch} active={filters.batches} onToggle={toggleBatch} size="large" />
+        </div>
+      </header>
+      {related.length > 0 && (
+        <div className="related">
+          <span className="related-label">Often similar to</span>
+          {related.map((g) => (
+            <Link key={g.id} to={linkTo(`/${g.industry}/${g.id}`)} title={g.why}>
+              {g.name}
+            </Link>
+          ))}
+        </div>
+      )}
+      <CompanyTable companies={shown} showGroup={false} />
+    </div>
+  );
+}
