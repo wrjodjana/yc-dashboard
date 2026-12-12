@@ -5,7 +5,7 @@ import { FORM_HINT, FORM_LABEL, FORMS, batchName } from "../lib/labels";
 import { useCompare, useFilters, useLinkTo } from "../lib/nav";
 import { useIndex } from "../lib/data";
 import type { BatchCode, Form } from "../lib/types";
-import { MenuIcon, SearchIcon } from "./icons";
+import { GroupsIcon, MenuIcon, SearchIcon } from "./icons";
 
 const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 
@@ -44,6 +44,9 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
         <MenuIcon />
       </button>
       <Link to={linkTo("/")} className="brand">
+        <span className="brand-mark" aria-hidden>
+          <GroupsIcon />
+        </span>
         YC Groups
       </Link>
       <label className="search">
@@ -69,7 +72,7 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
       <Menu label="Form" count={filters.forms.length}>
         {FORMS.map((f: Form) => (
           <label key={f} className="menu-option">
-            <input type="checkbox" checked={filters.forms.includes(f)} onChange={() => update({ forms: toggle(filters.forms, f) })} />
+            <input type="checkbox" className="checkbox" checked={filters.forms.includes(f)} onChange={() => update({ forms: toggle(filters.forms, f) })} />
             <span>
               <strong>{FORM_LABEL[f]}</strong>
               <small>{FORM_HINT[f]}</small>
@@ -125,7 +128,12 @@ function Menu({ label, count, children }: { label: string; count: number; childr
         {label}
         {count > 0 && <span className="count">{count}</span>}
       </button>
-      {open && <div className="menu-panel">{children}</div>}
+      {open && (
+        <div className="menu-panel">
+          <div className="menu-heading section-title">{label}</div>
+          {children}
+        </div>
+      )}
     </div>
   );
 }

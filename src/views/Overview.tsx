@@ -118,8 +118,8 @@ export function Overview() {
                       </Link>
                     </td>
                     {row.map((n, i) => (
-                      <td key={batches[i]} className={`hm-cell${n / max > 0.5 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties} title={`${g.name}, ${batchName(batches[i] as BatchCode)}: ${n}`}>
-                        {n || ""}
+                      <td key={batches[i]} className={`hm-cell${n / max > 0.45 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties} title={`${g.name}, ${batchName(batches[i] as BatchCode)}: ${n}`}>
+                        {n > 0 && <span className="hm-chip">{n}</span>}
                       </td>
                     ))}
                     <td className="hm-total">{total}</td>

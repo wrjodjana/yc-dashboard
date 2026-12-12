@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { matches } from "../lib/filters";
 import { useFilters, useLinkTo } from "../lib/nav";
 import { number } from "../lib/labels";
-import { ChevronIcon } from "./icons";
+import { ChevronIcon, HomeIcon } from "./icons";
 
 const WIDTH_KEY = "yc-groups:rail";
 const MIN = 220;
@@ -27,6 +27,10 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   const [toggled, setToggled] = useState<Map<string, boolean>>(() => new Map());
   const [width, setWidth] = useState(readWidth);
   const dragging = useRef(false);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--rail", `${width}px`);
+  }, [width]);
 
   const counts = useMemo(() => {
     const byGroup = new Map<string, number>();
@@ -55,10 +59,11 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   };
 
   return (
-    <nav className={`rail${open ? " open" : ""}`} style={{ "--rail": `${width}px` } as React.CSSProperties} aria-label="Industries and groups">
+    <nav className={`rail${open ? " open" : ""}`} aria-label="Industries and groups">
       <div className="rail-scroll">
         <NavLink to={linkTo("/")} end className="rail-link overview-link" onClick={onNavigate}>
-          <span>Overview</span>
+          <HomeIcon />
+          <span className="label">Overview</span>
           <span className="rail-count">{number.format(total)}</span>
         </NavLink>
         <div className="rail-heading">Industries</div>

@@ -31,3 +31,18 @@ export const MenuIcon = () => (
     <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
   </svg>
 );
+
+export const GroupsIcon = () => (
+  <svg width={14} height={14} viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+    <rect x="2" y="2" width="5" height="5" rx="1.5" />
+    <rect x="9" y="2" width="5" height="5" rx="1.5" opacity="0.55" />
+    <rect x="2" y="9" width="5" height="5" rx="1.5" opacity="0.55" />
+    <rect x="9" y="9" width="5" height="5" rx="1.5" />
+  </svg>
+);
+
+export const HomeIcon = () => (
+  <svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden>
+    <path d="M4 16.5V11m5 5.5V6.5m5 10v-4m5 4V4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
