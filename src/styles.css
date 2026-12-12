@@ -14,7 +14,7 @@
   --check: oklch(0.35 0.02 65);
   --wash: color-mix(in oklab, var(--ink) 4%, transparent);
   --press: color-mix(in oklab, var(--ink) 8%, transparent);
-  --selected: color-mix(in oklab, var(--ink) 5%, var(--canvas));
+  --selected: color-mix(in oklab, var(--ink) 7%, var(--canvas));
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --c-agent: #6250d6;
   --c-copilot: #1baf7a;
@@ -855,7 +855,6 @@ table {
 
 .companies tbody tr.selected {
   background: var(--selected);
-  box-shadow: inset 2px 0 0 var(--ink);
 }
 
 .companies tbody tr:last-child td {
