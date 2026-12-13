@@ -4411,6 +4411,10 @@
   "group": "dev-platforms",
   "form": "infra"
  },
+ "32165": {
+  "group": "auto-services",
+  "form": "agent"
+ },
  "32167": {
   "group": "inference-compute",
   "form": "infra"
@@ -4575,6 +4579,10 @@
   "group": "data-infra",
   "form": "agent"
  },
+ "32263": {
+  "group": "logistics",
+  "form": "service"
+ },
  "32288": {
   "group": "order-to-cash",
   "form": "service"
@@ -4715,6 +4723,10 @@
   "group": "hardware-design",
   "form": "infra"
  },
+ "32650": {
+  "group": "insurance-carriers",
+  "form": "service"
+ },
  "32682": {
   "group": "simulated-customers",
   "form": "app"
@@ -4811,6 +4823,10 @@
   "group": "task-robots",
   "form": "hardware"
  },
+ "33013": {
+  "group": "manufacturing-ops",
+  "form": "app"
+ },
  "33014": {
   "group": "agent-commerce",
   "form": "infra"
@@ -4834,6 +4850,10 @@
  "33020": {
   "group": "ai-clinics",
   "form": "service"
+ },
+ "33021": {
+  "group": "provider-ops",
+  "form": "agent"
  },
  "33022": {
   "group": "robot-data",
@@ -5026,6 +5046,10 @@
  "33441": {
   "group": "ai-clinics",
   "form": "service"
+ },
+ "33507": {
+  "group": "personal-assistants",
+  "form": "agent"
  },
  "33540": {
   "group": "rl-environments",
@@ -5389,6 +5413,10 @@
  },
  "35455": {
   "group": "task-robots",
+  "form": "hardware"
+ },
+ "35456": {
+  "group": "inference-compute",
   "form": "hardware"
  },
  "35457": {
@@ -5867,6 +5895,10 @@
   "group": "agent-coordination",
   "form": "infra"
  },
+ "38358": {
+  "group": "manufacturing-ops",
+  "form": "service"
+ },
  "38391": {
   "group": "coding-agent-ops",
   "form": "infra"
@@ -5895,12 +5927,96 @@
   "group": "agent-coordination",
   "form": "app"
  },
+ "39117": {
+  "group": "consumer-commerce",
+  "form": "app"
+ },
  "39216": {
   "group": "ai-transformation",
   "form": "copilot"
  },
+ "39381": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
  "39579": {
   "group": "ai-marketing",
   "form": "agent"
+ },
+ "40140": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "41229": {
+  "group": "robot-data",
+  "form": "hardware"
+ },
+ "41297": {
+  "group": "space",
+  "form": "hardware"
+ },
+ "41660": {
+  "group": "ai-search-visibility",
+  "form": "agent"
+ },
+ "41892": {
+  "group": "robot-parts",
+  "form": "hardware"
+ },
+ "41897": {
+  "group": "hardware-design",
+  "form": "copilot"
+ },
+ "41988": {
+  "group": "agent-web-access",
+  "form": "infra"
+ },
+ "42087": {
+  "group": "ai-trading",
+  "form": "app"
+ },
+ "42090": {
+  "group": "agent-computers",
+  "form": "infra"
+ },
+ "42452": {
+  "group": "ai-transformation",
+  "form": "service"
+ },
+ "42459": {
+  "group": "task-robots",
+  "form": "hardware"
+ },
+ "42980": {
+  "group": "ai-trading",
+  "form": "agent"
+ },
+ "42985": {
+  "group": "ai-marketing",
+  "form": "agent"
+ },
+ "43144": {
+  "group": "personal-assistants",
+  "form": "copilot"
+ },
+ "43506": {
+  "group": "general-robots",
+  "form": "hardware"
+ },
+ "44067": {
+  "group": "consumer-health",
+  "form": "hardware"
+ },
+ "44298": {
+  "group": "accounting-automation",
+  "form": "agent"
+ },
+ "44563": {
+  "group": "dev-platforms",
+  "form": "infra"
+ },
+ "45321": {
+  "group": "tutors",
+  "form": "app"
  }
 }
