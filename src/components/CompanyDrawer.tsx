@@ -6,6 +6,7 @@ import { useCompare, useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 import { CloseIcon, GlobeIcon } from "./icons";
 import { Logo } from "./Logo";
+import { SaveButton } from "./SaveButton";
 
 export function CompanyDrawer() {
   const index = useIndex();
@@ -43,6 +44,7 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
           <h2>{c.name}</h2>
           <p>{c.oneLiner}</p>
         </div>
+        <SaveButton kind="companies" id={c.id} name={c.name} />
         <button type="button" className="icon-button" aria-label="Close details" onClick={onClose}>
           <CloseIcon />
         </button>

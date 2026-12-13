@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CompanyTable } from "../components/CompanyTable";
 import { Logo } from "../components/Logo";
+import { SaveButton } from "../components/SaveButton";
 import { useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
 import { number } from "../lib/labels";
@@ -31,7 +32,10 @@ export function IndustryView() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to={linkTo("/")}>Overview</Link>
           </nav>
-          <h1>{industry.name}</h1>
+          <div className="title-row">
+            <h1>{industry.name}</h1>
+            <SaveButton kind="industries" id={industry.id} name={industry.name} />
+          </div>
           <div className="stats">
             <span>
               <strong>{number.format(shown.length)}</strong> {shown.length === 1 ? "company" : "companies"} in <strong>{groups.length}</strong> groups

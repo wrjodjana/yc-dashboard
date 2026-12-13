@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BatchBars } from "../components/BatchBars";
 import { CompanyTable } from "../components/CompanyTable";
+import { SaveButton } from "../components/SaveButton";
 import { useIndex } from "../lib/data";
 import { matches } from "../lib/filters";
 import { FORM_LABEL, number } from "../lib/labels";
@@ -55,7 +56,10 @@ export function GroupView() {
             <span aria-hidden>/</span>
             <Link to={linkTo(`/${industry.id}`)}>{industry.name}</Link>
           </nav>
-          <h1>{group.name}</h1>
+          <div className="title-row">
+            <h1>{group.name}</h1>
+            <SaveButton kind="groups" id={group.id} name={group.name} />
+          </div>
           <p className="why">{group.why}</p>
           <div className="stats">
             <span>

@@ -5,7 +5,7 @@ const dataset = readFileSync(new URL("./fixtures/dataset.json", import.meta.url)
 
 export const test = base.extend({
   page: async ({ page }, provide) => {
-    await page.route("**/*", (route) => {
+    await page.context().route("**/*", (route) => {
       const url = new URL(route.request().url());
       if (url.hostname !== "localhost") return route.abort();
       if (url.pathname.endsWith("/data/dataset.json")) return route.fulfill({ body: dataset, contentType: "application/json" });

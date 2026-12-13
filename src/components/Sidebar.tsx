@@ -4,7 +4,8 @@ import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { matches } from "../lib/filters";
 import { useFilters, useLinkTo } from "../lib/nav";
 import { number } from "../lib/labels";
-import { ChevronIcon, HomeIcon } from "./icons";
+import { useSaved } from "../lib/saved";
+import { ChevronIcon, HomeIcon, StarIcon } from "./icons";
 
 const WIDTH_KEY = "yc-groups:rail";
 const MIN = 220;
@@ -27,6 +28,8 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   const [toggled, setToggled] = useState<Map<string, boolean>>(() => new Map());
   const [width, setWidth] = useState(readWidth);
   const dragging = useRef(false);
+  const { saved } = useSaved();
+  const savedCount = saved.companies.length + saved.groups.length + saved.industries.length;
 
   useEffect(() => {
     document.documentElement.style.setProperty("--rail", `${width}px`);
@@ -65,6 +68,11 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
           <HomeIcon />
           <span className="label">Overview</span>
           <span className="rail-count">{number.format(total)}</span>
+        </NavLink>
+        <NavLink to={linkTo("/saved")} className="rail-link overview-link" onClick={onNavigate}>
+          <StarIcon size={18} />
+          <span className="label">Saved</span>
+          {savedCount > 0 && <span className="rail-count">{number.format(savedCount)}</span>}
         </NavLink>
         <div className="rail-heading">Industries</div>
         <ul className="tree">

@@ -46,3 +46,9 @@ export const HomeIcon = () => (
     <path d="M4 16.5V11m5 5.5V6.5m5 10v-4m5 4V4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+export const StarIcon = ({ filled = false, size = 16 }: { filled?: boolean; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.4} strokeLinejoin="round" aria-hidden>
+    <path d="M8 1.9l1.83 3.8 4.17.56-3.04 2.9.75 4.14L8 11.3l-3.71 2 .75-4.14L2 6.26l4.17-.56L8 1.9Z" />
+  </svg>
+);

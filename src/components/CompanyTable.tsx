@@ -5,6 +5,7 @@ import { FORM_LABEL, batchName } from "../lib/labels";
 import { useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 import { Logo } from "./Logo";
+import { SaveButton } from "./SaveButton";
 
 type SortKey = "name" | "batch" | "team" | "group";
 type Sort = { key: SortKey; dir: 1 | -1 };
@@ -81,6 +82,7 @@ export function CompanyTable({ companies, showGroup, showForm = true }: { compan
                       {c.name}
                     </button>
                     {c.isHiring && <span className="dot-hiring" title="Hiring" />}
+                    <SaveButton kind="companies" id={c.id} name={c.name} className="row-save" />
                   </span>
                 </td>
                 <td className="col-what">{c.oneLiner || <span className="muted">No description</span>}</td>
