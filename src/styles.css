@@ -1238,6 +1238,19 @@ button.bar-col:hover {
   white-space: nowrap;
 }
 
+.share-link input {
+  flex: 0 1 460px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 300 12px var(--font);
+  text-overflow: ellipsis;
+}
+
 .saved-empty {
   display: flex;
   flex-direction: column;

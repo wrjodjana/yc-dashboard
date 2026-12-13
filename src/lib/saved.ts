@@ -51,6 +51,33 @@ export function without(saved: Saved, drop: Partial<Saved>): Saved {
   return out;
 }
 
+export const SHARE_KEYS = { companies: "c", groups: "g", industries: "i" } as const satisfies Record<SavedKind, string>;
+
+export function shareQuery(saved: Saved): string {
+  return (Object.keys(SHARE_KEYS) as SavedKind[])
+    .filter((kind) => saved[kind].length)
+    .map((kind) => `${SHARE_KEYS[kind]}=${saved[kind].join(",")}`)
+    .join("&");
+}
+
+export function readShare(params: URLSearchParams): Saved {
+  const list = (kind: SavedKind) => (params.get(SHARE_KEYS[kind]) ?? "").split(",").filter(Boolean);
+  return {
+    companies: unique(list("companies").map(Number), isCompanyId),
+    groups: unique(list("groups"), isId),
+    industries: unique(list("industries"), isId),
+  };
+}
+
+export function count(saved: Saved): number {
+  return saved.companies.length + saved.groups.length + saved.industries.length;
+}
+
+export function merged(saved: Saved, extra: Saved): Saved {
+  const add = <T,>(mine: T[], theirs: T[]) => [...theirs.filter((x) => !mine.includes(x)), ...mine];
+  return { companies: add(saved.companies, extra.companies), groups: add(saved.groups, extra.groups), industries: add(saved.industries, extra.industries) };
+}
+
 export function createSavedStore(backend: () => Backend | null) {
   const listeners = new Set<() => void>();
   let raw: string | null | undefined;
@@ -107,11 +134,13 @@ export type SavedApi = {
   saved: Saved;
   toggle: <K extends SavedKind>(kind: K, id: SavedId<K>) => void;
   remove: (drop: Partial<Saved>) => void;
+  add: (extra: Saved) => void;
 };
 
 export function useSaved(): SavedApi {
   const saved = useSyncExternalStore(store.subscribe, store.get, () => EMPTY);
   const toggle = useCallback(<K extends SavedKind>(kind: K, id: SavedId<K>) => store.set(toggled(store.get(), kind, id)), []);
   const remove = useCallback((drop: Partial<Saved>) => store.set(without(store.get(), drop)), []);
-  return { saved, toggle, remove };
+  const add = useCallback((extra: Saved) => store.set(merged(store.get(), extra)), []);
+  return { saved, toggle, remove, add };
 }

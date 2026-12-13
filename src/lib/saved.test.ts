@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY, SAVED_KEY, createSavedStore, isSaved, parseSaved, serialise, toggled, without } from "./saved";
+import { EMPTY, SAVED_KEY, count, createSavedStore, isSaved, merged, parseSaved, readShare, serialise, shareQuery, toggled, without } from "./saved";
 
 function memory(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -83,5 +83,31 @@ describe("createSavedStore", () => {
     expect(store.get()).toEqual(EMPTY);
     store.set(toggled(store.get(), "companies", 9));
     expect(store.get().companies).toEqual([9]);
+  });
+});
+
+describe("share links", () => {
+  it("round-trips a list through the query string", () => {
+    const saved = { companies: [31418, 2], groups: ["rcm"], industries: ["healthcare"] };
+    const query = shareQuery(saved);
+    expect(query).toBe("c=31418,2&g=rcm&i=healthcare");
+    expect(readShare(new URLSearchParams(query))).toEqual(saved);
+  });
+
+  it("leaves out empty kinds and reads a link with nothing in it as empty", () => {
+    expect(shareQuery({ ...EMPTY, groups: ["dental"] })).toBe("g=dental");
+    expect(readShare(new URLSearchParams(""))).toEqual(EMPTY);
+  });
+
+  it("drops bad ids from a link someone edited", () => {
+    expect(readShare(new URLSearchParams("c=12,abc,-3,12,4.5&g=,rcm,&i=x"))).toEqual({ companies: [12], groups: ["rcm"], industries: ["x"] });
+  });
+
+  it("adds a shared list to your own without repeats, new items first", () => {
+    const mine = { companies: [1, 2], groups: ["a"], industries: [] };
+    const theirs = { companies: [2, 3], groups: ["a", "b"], industries: ["x"] };
+    const out = merged(mine, theirs);
+    expect(out).toEqual({ companies: [3, 1, 2], groups: ["b", "a"], industries: ["x"] });
+    expect(count(out)).toBe(6);
   });
 });

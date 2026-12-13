@@ -4,7 +4,7 @@ import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { matches } from "../lib/filters";
 import { useFilters, useLinkTo } from "../lib/nav";
 import { number } from "../lib/labels";
-import { useSaved } from "../lib/saved";
+import { count, useSaved } from "../lib/saved";
 import { ChevronIcon, HomeIcon, StarIcon } from "./icons";
 
 const WIDTH_KEY = "yc-groups:rail";
@@ -29,7 +29,7 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   const [width, setWidth] = useState(readWidth);
   const dragging = useRef(false);
   const { saved } = useSaved();
-  const savedCount = saved.companies.length + saved.groups.length + saved.industries.length;
+  const savedCount = count(saved);
 
   useEffect(() => {
     document.documentElement.style.setProperty("--rail", `${width}px`);

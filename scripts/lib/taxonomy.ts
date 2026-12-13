@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const FORMS = ["agent", "copilot", "infra", "app", "marketplace", "hardware", "bio", "service"] as const;
 
-export const RESERVED = new Set(["compare", "saved"]);
+export const RESERVED = new Set(["compare", "saved", "shared"]);
 
 const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 

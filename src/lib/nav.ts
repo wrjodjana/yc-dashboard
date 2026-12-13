@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { readFilters, writeFilters, type Filters } from "./filters";
+import { SHARE_KEYS } from "./saved";
 
 export function useFilters(): [Filters, (next: Partial<Filters>) => void] {
   const [params, setParams] = useSearchParams();
@@ -18,6 +19,7 @@ export function useLinkTo(): (path: string, extra?: Record<string, string | null
     (path, extra = {}) => {
       const next = new URLSearchParams(params);
       next.delete("company");
+      for (const key of Object.values(SHARE_KEYS)) next.delete(key);
       for (const [k, v] of Object.entries(extra)) {
         if (v === null) next.delete(k);
         else next.set(k, v);

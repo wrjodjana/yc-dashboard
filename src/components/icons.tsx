@@ -52,3 +52,9 @@ export const StarIcon = ({ filled = false, size = 16 }: { filled?: boolean; size
     <path d="M8 1.9l1.83 3.8 4.17.56-3.04 2.9.75 4.14L8 11.3l-3.71 2 .75-4.14L2 6.26l4.17-.56L8 1.9Z" />
   </svg>
 );
+
+export const LinkIcon = () => (
+  <svg {...base} aria-hidden>
+    <path d="M6.6 9.4a2.8 2.8 0 0 0 4 0l2.3-2.3a2.8 2.8 0 0 0-4-4l-.8.8M9.4 6.6a2.8 2.8 0 0 0-4 0L3.1 8.9a2.8 2.8 0 0 0 4 4l.8-.8" />
+  </svg>
+);

@@ -10,7 +10,7 @@ import { GroupView } from "./views/GroupView";
 import { IndustryView } from "./views/IndustryView";
 import { NotFound } from "./views/NotFound";
 import { Overview } from "./views/Overview";
-import { SavedView } from "./views/SavedView";
+import { SavedView, SharedView } from "./views/SavedView";
 
 export function App() {
   const load = useLoadDataset();
@@ -39,6 +39,7 @@ function Shell() {
           <Route path="/" element={<Overview />} />
           <Route path="/compare" element={<CompareView />} />
           <Route path="/saved" element={<SavedView />} />
+          <Route path="/shared" element={<SharedView />} />
           <Route path="/:industry" element={<IndustryView />} />
           <Route path="/:industry/:group" element={<GroupView />} />
           <Route path="*" element={<NotFound />} />

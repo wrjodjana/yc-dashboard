@@ -1,14 +1,14 @@
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Fragment, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { CompanyTable } from "../components/CompanyTable";
-import { StarIcon } from "../components/icons";
+import { LinkIcon, StarIcon } from "../components/icons";
 import { Logo } from "../components/Logo";
 import { SaveButton } from "../components/SaveButton";
 import { useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
 import { number } from "../lib/labels";
 import { useFilters, useLinkTo } from "../lib/nav";
-import { useSaved, type Saved } from "../lib/saved";
+import { count, merged, readShare, shareQuery, useSaved, type Saved } from "../lib/saved";
 import type { Company, Group, Industry } from "../lib/types";
 
 function plural(n: number, one: string, many: string): string {
@@ -16,11 +16,95 @@ function plural(n: number, one: string, many: string): string {
 }
 
 export function SavedView() {
+  const { saved, remove } = useSaved();
+  const [link, setLink] = useState<{ url: string; copied: boolean } | null>(null);
+  const share = async () => {
+    const url = `${window.location.origin}${import.meta.env.BASE_URL}shared?${shareQuery(saved)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLink({ url, copied: true });
+    } catch {
+      setLink({ url, copied: false });
+    }
+  };
+  return (
+    <SavedList
+      list={saved}
+      title="Saved"
+      actions={
+        count(saved) > 0 && (
+          <button type="button" className="button" onClick={share}>
+            <LinkIcon /> Share
+          </button>
+        )
+      }
+      banner={
+        link && (
+          <div className="notice share-link" role="status">
+            <span>{link.copied ? "Link copied. Anyone with it can see this list." : "Copy this link to share the list."}</span>
+            <input readOnly aria-label="Share link" value={link.url} onFocus={(e) => e.currentTarget.select()} />
+          </div>
+        )
+      }
+      missingNote={(n, missing) => (
+        <>
+          <span>{plural(n, "saved item is", "saved items are")} no longer in the data, because the company left the batches shown here or the group changed.</span>
+          <button type="button" className="button" onClick={() => remove(missing)}>
+            Remove {n === 1 ? "it" : "them"}
+          </button>
+        </>
+      )}
+      empty={
+        <>
+          <p>Nothing saved yet.</p>
+          <p className="muted">Click the star on a company, a group or an industry to keep it here.</p>
+        </>
+      }
+    />
+  );
+}
+
+export function SharedView() {
+  const [params] = useSearchParams();
+  const shared = useMemo(() => readShare(params), [params]);
+  const { saved, add } = useSaved();
+  const toAdd = count(merged(saved, shared)) - count(saved);
+  return (
+    <SavedList
+      list={shared}
+      title="Shared list"
+      intro="Someone shared these with you. Stars here add single items to your own Saved list."
+      actions={
+        <button type="button" className="button" disabled={toAdd === 0} onClick={() => add(shared)}>
+          <StarIcon filled={toAdd === 0 && count(shared) > 0} />
+          {toAdd === 0 ? "All in your Saved list" : `Add ${plural(toAdd, "item", "items")} to my Saved`}
+        </button>
+      }
+      missingNote={(n) => <span>{plural(n, "item in this link is", "items in this link are")} no longer in the data.</span>}
+      empty={
+        <>
+          <p>This link has nothing in it.</p>
+          <p className="muted">Ask for the link again, or open the Saved page to start your own list.</p>
+        </>
+      }
+    />
+  );
+}
+
+type ListProps = {
+  list: Saved;
+  title: string;
+  intro?: string;
+  actions: React.ReactNode;
+  banner?: React.ReactNode;
+  missingNote: (n: number, missing: Saved) => React.ReactNode;
+  empty: React.ReactNode;
+};
+
+function SavedList({ list: saved, title, intro, actions, banner, missingNote, empty }: ListProps) {
   const index = useIndex();
   const [filters] = useFilters();
   const linkTo = useLinkTo();
-  const { saved, remove } = useSaved();
-
   const found = useMemo(() => {
     const companies = saved.companies.map((id) => index.byId.get(id)).filter((c): c is Company => Boolean(c));
     const groups = saved.groups.map((id) => index.group.get(id)).filter((g): g is Group => Boolean(g));
@@ -42,35 +126,48 @@ export function SavedView() {
   const shown = useMemo(() => found.companies.filter((c) => matches(c, filters)), [found.companies, filters]);
   const missingCount = found.missing.companies.length + found.missing.groups.length + found.missing.industries.length;
   const total = found.companies.length + found.groups.length + found.industries.length;
+  const parts = (
+    [
+      [found.companies.length, "company", "companies"],
+      [found.groups.length, "group", "groups"],
+      [found.industries.length, "industry", "industries"],
+    ] as const
+  ).filter(([n]) => n > 0);
 
   return (
     <div className="view">
       <header className="view-header">
         <div className="view-heading">
-          <h1>Saved</h1>
+          <h1>{title}</h1>
+          {intro && <p className="muted">{intro}</p>}
           <div className="stats">
-            <span>
-              <strong>{number.format(found.companies.length)}</strong> {found.companies.length === 1 ? "company" : "companies"}, <strong>{number.format(found.groups.length)}</strong> {found.groups.length === 1 ? "group" : "groups"} and{" "}
-              <strong>{number.format(found.industries.length)}</strong> {found.industries.length === 1 ? "industry" : "industries"}
-            </span>
+            {total > 0 && (
+              <span>
+                {parts.map(([n, one, many], i) => (
+                  <Fragment key={one}>
+                    {i > 0 && (i === parts.length - 1 ? " and " : ", ")}
+                    <strong>{number.format(n)}</strong> {n === 1 ? one : many}
+                  </Fragment>
+                ))}
+              </span>
+            )}
           </div>
         </div>
+        <div className="view-aside">{actions}</div>
       </header>
+
+      {banner}
 
       {missingCount > 0 && (
         <div className="notice" role="status">
-          <span>{plural(missingCount, "saved item is", "saved items are")} no longer in the data, because the company left the last 8 batches or the group changed.</span>
-          <button type="button" className="button" onClick={() => remove(found.missing)}>
-            Remove {missingCount === 1 ? "it" : "them"}
-          </button>
+          {missingNote(missingCount, found.missing)}
         </div>
       )}
 
-      {total === 0 && (
+      {total === 0 && missingCount === 0 && (
         <div className="saved-empty">
           <StarIcon size={20} />
-          <p>Nothing saved yet.</p>
-          <p className="muted">Click the star on a company, a group or an industry to keep it here.</p>
+          {empty}
         </div>
       )}
 
