@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CompanyTable } from "../components/CompanyTable";
 import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
-import { FORM_HINT, FORM_LABEL, FORMS, batchName, number } from "../lib/labels";
+import { FORM_HINT, FORM_LABEL, FORMS, batchName, batchTitle, number } from "../lib/labels";
 import { useFilters, useLinkTo } from "../lib/nav";
 import type { BatchCode, Company, Group } from "../lib/types";
 
@@ -11,9 +11,9 @@ type Order = "taxonomy" | "size" | "growth";
 
 const sum = (row: number[]) => row.reduce((a, b) => a + b, 0);
 
-function growth(row: number[]): number {
-  const half = Math.floor(row.length / 2);
-  return sum(row.slice(half)) - sum(row.slice(0, half));
+function growth(row: number[], started: number): number {
+  const half = Math.floor(started / 2);
+  return sum(row.slice(half, started)) - sum(row.slice(0, half));
 }
 
 export function Overview() {
@@ -21,7 +21,8 @@ export function Overview() {
   const [filters, update] = useFilters();
   const linkTo = useLinkTo();
   const [order, setOrder] = useState<Order>("taxonomy");
-  const { batches } = index.dataset;
+  const { batches, upcoming } = index.dataset;
+  const started = upcoming ? batches.length - 1 : batches.length;
 
   const shown = useMemo(() => index.dataset.companies.filter((c) => matches(c, filters)), [index, filters]);
   const cells = useMemo(() => {
@@ -43,12 +44,12 @@ export function Overview() {
     if (order === "taxonomy") return industries.map((i) => ({ title: i.name, href: `/${i.id}`, groups: index.groupsOf.get(i.id) ?? [] }));
     const all = index.dataset.groups.filter((g) => g.id !== REVIEW_GROUP || cells.has(REVIEW_GROUP));
     const row = (g: Group) => cells.get(g.id) ?? [];
-    const key = order === "size" ? (g: Group) => sum(row(g)) : (g: Group) => growth(row(g));
+    const key = order === "size" ? (g: Group) => sum(row(g)) : (g: Group) => growth(row(g), started);
     return [{ title: order === "size" ? "All groups, largest first" : "All groups, fastest growing first", href: null, groups: [...all].sort((a, b) => key(b) - key(a) || a.name.localeCompare(b.name)) }];
-  }, [index, order, cells]);
+  }, [index, order, cells, started]);
 
   const busiest = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => sum(b[1]) - sum(a[1]))[0];
-  const rising = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => growth(b[1]) - growth(a[1]))[0];
+  const rising = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => growth(b[1], started) - growth(a[1], started))[0];
 
   return (
     <div className="view">
@@ -56,7 +57,8 @@ export function Overview() {
         <div className="view-heading">
           <h1>What YC companies are building</h1>
           <p className="muted">
-            {batchName(batches[0]!)} to {batchName(batches.at(-1)!)}. Companies sit in stable groups of the same buyer and product. Click a row to open a group.
+            {batchName(batches[0]!)} to {batchName(batches[started - 1]!)}
+            {upcoming && `, and the first ${batchName(upcoming)} companies`}. Companies sit in stable groups of the same buyer and product. Click a row to open a group.
           </p>
         </div>
       </header>
@@ -64,7 +66,7 @@ export function Overview() {
       <div className="kpis">
         <Kpi label="Companies" value={number.format(shown.length)} note={hasFilters(filters) ? `of ${number.format(index.dataset.companies.length)}` : `${batches.length} batches`} />
         {busiest && <Kpi label="Largest group" value={index.group.get(busiest[0])!.name} note={`${sum(busiest[1])} companies`} href={linkTo(`/${index.group.get(busiest[0])!.industry}/${busiest[0]}`)} />}
-        {rising && growth(rising[1]) > 0 && <Kpi label="Fastest growing" value={index.group.get(rising[0])!.name} note={`+${growth(rising[1])} in the last ${Math.ceil(batches.length / 2)} batches`} href={linkTo(`/${index.group.get(rising[0])!.industry}/${rising[0]}`)} />}
+        {rising && growth(rising[1], started) > 0 && <Kpi label="Fastest growing" value={index.group.get(rising[0])!.name} note={`+${growth(rising[1], started)} in the last ${Math.ceil(started / 2)} batches`} href={linkTo(`/${index.group.get(rising[0])!.industry}/${rising[0]}`)} />}
       </div>
 
       <FormMix companies={shown} batches={batches} active={filters.forms} onToggle={(f) => update({ forms: filters.forms.includes(f) ? filters.forms.filter((x) => x !== f) : [...filters.forms, f] })} />
@@ -92,7 +94,7 @@ export function Overview() {
             <tr>
               <th className="hm-name">Group</th>
               {batches.map((b) => (
-                <th key={b} className="hm-cell" title={batchName(b)}>
+                <th key={b} className="hm-cell" title={batchTitle(b, upcoming)}>
                   {b}
                 </th>
               ))}
@@ -149,6 +151,7 @@ function Kpi({ label, value, note, href }: { label: string; value: string; note:
 }
 
 function FormMix({ companies, batches, active, onToggle }: { companies: Company[]; batches: BatchCode[]; active: string[]; onToggle: (f: (typeof FORMS)[number]) => void }) {
+  const { upcoming } = useIndex().dataset;
   return (
     <section className="form-mix" aria-label="What kind of product, by batch">
       <div className="section-bar">
@@ -167,7 +170,7 @@ function FormMix({ companies, batches, active, onToggle }: { companies: Company[
           const inBatch = companies.filter((c) => c.batch === b);
           return (
             <div key={b} className="mix-row">
-              <span className="mix-label" title={batchName(b)}>
+              <span className="mix-label" title={batchTitle(b, upcoming)}>
                 {b}
               </span>
               <span className="mix-bar">

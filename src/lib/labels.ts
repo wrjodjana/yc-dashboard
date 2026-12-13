@@ -30,4 +30,8 @@ export function batchName(code: BatchCode): string {
   return `${SEASON[code[0]!]} 20${code.slice(1)}`;
 }
 
+export function batchTitle(code: BatchCode, upcoming: BatchCode | null): string {
+  return code === upcoming ? `${batchName(code)}: starts soon, YC is still adding companies` : batchName(code);
+}
+
 export const number = new Intl.NumberFormat("en-US");

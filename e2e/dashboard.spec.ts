@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "./fixture";
 
 test("the overview shows groups by batch and opens a group", async ({ page }) => {
@@ -125,4 +126,36 @@ test("the layout fills the whole window", async ({ page }) => {
   const size = page.viewportSize()!;
   expect(box).toMatchObject({ x: 0, y: 0, width: size.width, height: size.height });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width);
+});
+
+test("the top bar fits on one line at every desktop width, folding the batch chips into a menu when needed", async ({ page }) => {
+  await page.goto("./?form=agent&hiring=1&cmp=1");
+  const bar = page.locator(".topbar");
+  for (const width of [1024, 1180, 1280, 1366, 1440, 1600, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => bar.evaluate((el) => el.scrollWidth - el.clientWidth), { message: `width ${width}` }).toBe(0);
+  }
+
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await expect(page.getByRole("group", { name: "Batch" }).getByRole("button", { name: "X26", exact: true })).toBeVisible();
+
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(page.getByRole("group", { name: "Batch" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Batch", exact: true }).click();
+  await page.getByLabel(/^X26/).click();
+  await expect(page.getByLabel(/^X26/)).toBeChecked();
+  await expect(page).toHaveURL(/batch=X26/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: /^Batch/ })).toContainText("1");
+});
+
+test("an upcoming batch is marked as still filling up", async ({ page }) => {
+  const data = JSON.parse(readFileSync(new URL("./fixtures/dataset.json", import.meta.url), "utf8"));
+  await page.route("**/data/dataset.json", (route) => route.fulfill({ json: { ...data, upcoming: "F26" } }));
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.goto("./");
+  await expect(page.getByText("Winter 2025 to Summer 2026, and the first Fall 2026 companies.", { exact: false })).toBeVisible();
+  const chip = page.getByRole("group", { name: "Batch" }).getByRole("button", { name: "F26", exact: true });
+  await expect(chip).toHaveClass(/upcoming/);
+  await expect(chip).toHaveAttribute("title", "Fall 2026: starts soon, YC is still adding companies");
 });

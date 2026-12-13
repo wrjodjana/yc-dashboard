@@ -39,6 +39,7 @@ export type Industry = {
 export type Dataset = {
   builtAt: string;
   batches: BatchCode[];
+  upcoming: BatchCode | null;
   industries: Industry[];
   groups: Group[];
   companies: Company[];

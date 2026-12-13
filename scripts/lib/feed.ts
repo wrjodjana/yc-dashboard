@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Batch } from "./batches.ts";
+import type { Batch, FeedBatch } from "./batches.ts";
 
 const FEED = "https://yc-oss.github.io/api";
 
@@ -35,9 +35,9 @@ async function getJson(url: string): Promise<unknown> {
   return res.json();
 }
 
-export async function fetchBatchSlugs(): Promise<string[]> {
+export async function fetchBatchList(): Promise<FeedBatch[]> {
   const meta = Meta.parse(await getJson(`${FEED}/meta.json`));
-  return Object.keys(meta.batches);
+  return Object.entries(meta.batches).map(([slug, b]) => ({ slug, count: b.count }));
 }
 
 export async function fetchBatch(batch: Batch): Promise<FeedCompany[]> {

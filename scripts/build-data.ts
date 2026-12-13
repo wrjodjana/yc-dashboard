@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Company, Dataset } from "../src/lib/types.ts";
 import { place, REVIEW_GROUP } from "./lib/assign.ts";
-import { recentBatches } from "./lib/batches.ts";
+import { batchWindow } from "./lib/batches.ts";
 import { embedAll } from "./lib/embed.ts";
-import { fetchBatch, fetchBatchSlugs } from "./lib/feed.ts";
+import { fetchBatch, fetchBatchList } from "./lib/feed.ts";
 import { embeddingText, normalise, type BaseCompany } from "./lib/normalise.ts";
 import { nearest } from "./lib/similarity.ts";
 import { loadTaxonomy } from "./lib/taxonomy.ts";
@@ -13,8 +13,8 @@ const NEIGHBOURS = 8;
 const OUT = "public/data";
 
 async function main() {
-  const batches = recentBatches(await fetchBatchSlugs(), new Date(), BATCH_COUNT);
-  if (batches.length < BATCH_COUNT) throw new Error(`expected ${BATCH_COUNT} batches, found ${batches.length}`);
+  const { batches, upcoming } = batchWindow(await fetchBatchList(), new Date(), BATCH_COUNT);
+  if (batches.length - (upcoming ? 1 : 0) < BATCH_COUNT) throw new Error(`expected ${BATCH_COUNT} started batches, found ${batches.length}`);
 
   const byId = new Map<number, BaseCompany>();
   for (const batch of batches) {
@@ -38,6 +38,7 @@ async function main() {
   const dataset: Dataset = {
     builtAt: new Date().toISOString(),
     batches: batches.map((b) => b.code),
+    upcoming: upcoming?.code ?? null,
     industries: taxonomy.industries,
     groups: taxonomy.groups,
     companies,

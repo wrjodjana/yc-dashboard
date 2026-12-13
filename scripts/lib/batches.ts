@@ -27,11 +27,24 @@ export function parseBatch(slug: string): Batch | null {
   };
 }
 
-export function recentBatches(slugs: string[], now: Date, count: number): Batch[] {
-  return slugs
-    .map(parseBatch)
+export type FeedBatch = { slug: string; count: number };
+
+export type BatchWindow = { batches: Batch[]; upcoming: Batch | null };
+
+function nextSlug(b: Batch): string {
+  const i = SEASONS.findIndex((s) => s.code === b.code[0]);
+  const year = b.start.getUTCFullYear() + (i === SEASONS.length - 1 ? 1 : 0);
+  return `${SEASONS[(i + 1) % SEASONS.length]!.name}-${year}`;
+}
+
+export function batchWindow(feed: FeedBatch[], now: Date, count: number): BatchWindow {
+  const started = feed
+    .map((f) => parseBatch(f.slug))
     .filter((b): b is Batch => b !== null && b.start <= now)
-    .sort((a, b) => b.start.getTime() - a.start.getTime())
-    .slice(0, count)
-    .reverse();
+    .sort((a, b) => a.start.getTime() - b.start.getTime())
+    .slice(-count);
+  const last = started.at(-1);
+  const next = last && feed.find((f) => f.slug === nextSlug(last) && f.count > 0);
+  const upcoming = next ? parseBatch(next.slug) : null;
+  return { batches: upcoming ? [...started, upcoming] : started, upcoming };
 }
