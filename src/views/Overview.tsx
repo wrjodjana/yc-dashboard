@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { CompanyTable } from "../components/CompanyTable";
+import { Logo } from "../components/Logo";
 import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
 import { FORM_HINT, FORM_LABEL, FORMS, batchName, batchTitle, number } from "../lib/labels";
@@ -21,6 +23,7 @@ export function Overview() {
   const [filters, update] = useFilters();
   const linkTo = useLinkTo();
   const [order, setOrder] = useState<Order>("taxonomy");
+  const peek = usePeek();
   const { batches, upcoming } = index.dataset;
   const started = upcoming ? batches.length - 1 : batches.length;
 
@@ -58,7 +61,7 @@ export function Overview() {
           <h1>What YC companies are building</h1>
           <p className="muted">
             {batchName(batches[0]!)} to {batchName(batches[started - 1]!)}
-            {upcoming && `, and the first ${batchName(upcoming)} companies`}. Companies sit in stable groups of the same buyer and product. Click a row to open a group.
+            {upcoming && `, and the first ${batchName(upcoming)} companies`}. Companies sit in stable groups of the same buyer and product. Point at a number to see its companies, and click it to open them.
           </p>
         </div>
       </header>
@@ -116,11 +119,26 @@ export function Overview() {
                         {g.name}
                       </Link>
                     </td>
-                    {row.map((n, i) => (
-                      <td key={batches[i]} className={`hm-cell${n / max > 0.45 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties} title={`${g.name}, ${batchName(batches[i] as BatchCode)}: ${n}`}>
-                        {n > 0 && <span className="hm-chip">{n}</span>}
-                      </td>
-                    ))}
+                    {row.map((n, i) => {
+                      const b = batches[i]!;
+                      return (
+                        <td key={b} className={`hm-cell${n / max > 0.45 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties}>
+                          {n > 0 && (
+                            <Link
+                              className="hm-chip"
+                              to={linkTo(`/${g.industry}/${g.id}`, { batch: b })}
+                              aria-label={`${g.name}, ${batchName(b)}: ${n} ${n === 1 ? "company" : "companies"}`}
+                              onPointerEnter={(e) => e.pointerType === "mouse" && peek.show(g, b, e.currentTarget)}
+                              onPointerLeave={peek.hide}
+                              onFocus={(e) => peek.show(g, b, e.currentTarget, 0)}
+                              onBlur={peek.hide}
+                            >
+                              {n}
+                            </Link>
+                          )}
+                        </td>
+                      );
+                    })}
                     <td className="hm-total">{total}</td>
                   </tr>
                 );
@@ -129,7 +147,91 @@ export function Overview() {
           ))}
         </table>
       </div>
+      {peek.at && <CellCard at={peek.at} companies={shown} />}
     </div>
+  );
+}
+
+type Peek = { group: Group; batch: BatchCode; rect: DOMRect };
+
+const PEEK_DELAY = 150;
+
+function usePeek() {
+  const [at, setAt] = useState<Peek | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const open = useRef(false);
+
+  const show = useCallback((group: Group, batch: BatchCode, el: HTMLElement, delay = PEEK_DELAY) => {
+    clearTimeout(timer.current);
+    const reveal = () => {
+      open.current = true;
+      setAt({ group, batch, rect: el.getBoundingClientRect() });
+    };
+    if (open.current || delay === 0) reveal();
+    else timer.current = setTimeout(reveal, delay);
+  }, []);
+
+  const hide = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      open.current = false;
+      setAt(null);
+    }, 60);
+  }, []);
+
+  useEffect(() => {
+    if (!at) return;
+    const close = () => {
+      clearTimeout(timer.current);
+      open.current = false;
+      setAt(null);
+    };
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
+  }, [at]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  return { at, show, hide };
+}
+
+const CARD_WIDTH = 340;
+const CARD_ROOM = 300;
+const CARD_LIMIT = 6;
+
+function CellCard({ at, companies }: { at: Peek; companies: Company[] }) {
+  const { group, batch, rect } = at;
+  const inCell = companies.filter((c) => c.group === group.id && c.batch === batch).sort((a, b) => (b.teamSize ?? 0) - (a.teamSize ?? 0) || a.name.localeCompare(b.name));
+  const below = window.innerHeight - rect.bottom > CARD_ROOM || rect.top < CARD_ROOM;
+  const left = Math.min(Math.max(12, rect.left + rect.width / 2 - CARD_WIDTH / 2), window.innerWidth - CARD_WIDTH - 12);
+  const style = below ? { left, top: rect.bottom + 8 } : { left, bottom: window.innerHeight - rect.top + 8 };
+  const more = inCell.length - CARD_LIMIT;
+  return createPortal(
+    <div className={`cell-card${below ? "" : " above"}`} style={style} role="tooltip">
+      <div className="cell-card-head">
+        <strong>{group.name}</strong>
+        <span>
+          {batchName(batch)} · {inCell.length} {inCell.length === 1 ? "company" : "companies"}
+        </span>
+      </div>
+      <ul>
+        {inCell.slice(0, CARD_LIMIT).map((c) => (
+          <li key={c.id}>
+            <Logo src={c.logo} name={c.name} size={20} />
+            <span>
+              <strong>{c.name}</strong>
+              <span>{c.oneLiner}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="cell-card-foot">{more > 0 ? `${more} more. Click to see them all` : "Click to open this list"}</div>
+    </div>,
+    document.body,
   );
 }
 

@@ -7,7 +7,7 @@ test("the overview shows groups by batch and opens a group", async ({ page }) =>
   await expect(page.locator(".kpi").first()).toContainText("55");
   const row = page.locator(".heatmap tr", { has: page.getByRole("link", { name: "Medical billing, claims & prior auth" }) });
   await expect(row.locator(".hm-total")).toHaveText("12");
-  await row.getByRole("link").click();
+  await row.getByRole("link", { name: "Medical billing, claims & prior auth", exact: true }).click();
   await expect(page).toHaveURL(/\/yc-dashboard\/healthcare\/rcm$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Medical billing, claims & prior auth");
   await expect(page.getByText("Get providers paid")).toBeVisible();
@@ -158,4 +158,27 @@ test("an upcoming batch is marked as still filling up", async ({ page }) => {
   const chip = page.getByRole("group", { name: "Batch" }).getByRole("button", { name: "F26", exact: true });
   await expect(chip).toHaveClass(/upcoming/);
   await expect(chip).toHaveAttribute("title", "Fall 2026: starts soon, YC is still adding companies");
+});
+
+test("a heatmap cell shows its companies on hover and opens them on click", async ({ page }) => {
+  await page.goto("./");
+  const row = page.locator(".heatmap tr", { has: page.getByRole("link", { name: "Medical billing, claims & prior auth", exact: true }) });
+  const cell = row.getByRole("link", { name: /Medical billing, claims & prior auth, Spring 2026: 3 companies/ });
+  await cell.hover();
+  const card = page.getByRole("tooltip");
+  await expect(card).toContainText("Spring 2026 · 3 companies");
+  await expect(card.locator("li")).toHaveCount(3);
+  await expect(card).toContainText("Taiga");
+  const [c, k] = [(await cell.boundingBox())!, (await card.boundingBox())!];
+  const nextTo = Math.abs(k.y - (c.y + c.height)) <= 12 || Math.abs(k.y + k.height - c.y) <= 12;
+  expect(nextTo, "card touches the cell above or below").toBe(true);
+  expect(k.x).toBeLessThanOrEqual(c.x + c.width / 2);
+  expect(k.x + k.width).toBeGreaterThanOrEqual(c.x + c.width / 2);
+
+  await page.mouse.move(5, 5);
+  await expect(card).toHaveCount(0);
+
+  await cell.click();
+  await expect(page).toHaveURL(/\/healthcare\/rcm\?batch=X26$/);
+  await expect(page.locator("table.companies tbody tr")).toHaveCount(3);
 });
