@@ -5,6 +5,7 @@ import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { IndexContext, useLoadDataset } from "./lib/data";
 import { useOpenCompany } from "./lib/nav";
+import { AskView } from "./views/AskView";
 import { CompareView } from "./views/CompareView";
 import { GroupView } from "./views/GroupView";
 import { IndustryView } from "./views/IndustryView";
@@ -37,6 +38,7 @@ function Shell() {
       <main className="main" key={location.pathname}>
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/ask" element={<AskView />} />
           <Route path="/compare" element={<CompareView />} />
           <Route path="/saved" element={<SavedView />} />
           <Route path="/shared" element={<SharedView />} />

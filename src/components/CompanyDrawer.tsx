@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { MAX_CONTEXT, contextStore, toggleContext } from "../lib/ask";
 import { useIndex, industryOf } from "../lib/data";
+import { useLocalStore } from "../lib/localStore";
 import { FORM_HINT, FORM_LABEL, batchName } from "../lib/labels";
 import { useCompare, useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
@@ -34,6 +36,8 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
   const sameGroup = neighbours.filter((n) => n.group === c.group);
   const elsewhere = neighbours.filter((n) => n.group !== c.group);
   const inCompare = compare.includes(c.id);
+  const chat = useLocalStore(contextStore);
+  const inChat = chat.includes(c.id);
   const onGroupPage = useLocation().pathname === `/${group.industry}/${group.id}`;
 
   return (
@@ -60,7 +64,10 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
             YC profile
           </a>
           <button type="button" className="button" aria-pressed={inCompare} onClick={() => toggleCompare(c.id)} disabled={!inCompare && compare.length >= 4} title={!inCompare && compare.length >= 4 ? "You can compare up to 4 companies" : undefined}>
-            {inCompare ? "In compare" : "Add to compare"}
+            {inCompare ? "In compare" : "Compare"}
+          </button>
+          <button type="button" className="button" aria-pressed={inChat} onClick={() => toggleContext(c.id)} disabled={!inChat && chat.length >= MAX_CONTEXT} title={!inChat && chat.length >= MAX_CONTEXT ? `You can add up to ${MAX_CONTEXT} companies to the chat` : undefined}>
+            {inChat ? "In chat" : "Chat"}
           </button>
         </div>
 

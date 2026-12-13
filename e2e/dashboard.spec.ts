@@ -91,9 +91,9 @@ test("j and k move through the table", async ({ page }) => {
 
 test("companies can be compared side by side", async ({ page }) => {
   await page.goto("./healthcare/rcm?company=taiga");
-  await page.getByRole("button", { name: "Add to compare" }).click();
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
   await page.getByRole("button", { name: "ClaimGlide", exact: true }).click();
-  await page.getByRole("button", { name: "Add to compare" }).click();
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
   await expect(page.getByRole("link", { name: /Compare/ })).toContainText("2");
 
   await page.getByRole("link", { name: /Compare/ }).click();

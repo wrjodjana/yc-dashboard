@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { AskButton } from "../components/AskButton";
 import { CompanyTable } from "../components/CompanyTable";
 import { LinkIcon, StarIcon } from "../components/icons";
 import { Logo } from "../components/Logo";
@@ -33,9 +34,12 @@ export function SavedView() {
       title="Saved"
       actions={
         count(saved) > 0 && (
-          <button type="button" className="button" onClick={share}>
-            <LinkIcon /> Share
-          </button>
+          <>
+            {saved.companies.length > 0 && <AskButton ids={saved.companies} />}
+            <button type="button" className="button" onClick={share}>
+              <LinkIcon /> Share
+            </button>
+          </>
         )
       }
       banner={

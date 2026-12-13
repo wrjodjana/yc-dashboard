@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,
-    env: { BASE_PATH: "/yc-dashboard/" },
+    env: { BASE_PATH: "/yc-dashboard/", VITE_CHAT_URL: "https://chat.test/" },
     url: `http://localhost:${PORT}/yc-dashboard/`,
     reuseExistingServer: !process.env.CI,
   },

@@ -58,3 +58,21 @@ export const LinkIcon = () => (
     <path d="M6.6 9.4a2.8 2.8 0 0 0 4 0l2.3-2.3a2.8 2.8 0 0 0-4-4l-.8.8M9.4 6.6a2.8 2.8 0 0 0-4 0L3.1 8.9a2.8 2.8 0 0 0 4 4l.8-.8" />
   </svg>
 );
+
+export const ChatIcon = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinejoin="round" aria-hidden>
+    <path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5.1c0 1-.8 1.7-1.7 1.7H7.2L4.4 13.3V11h-.2c-1 0-1.7-.8-1.7-1.7V4.2Z" />
+  </svg>
+);
+
+export const SendIcon = () => (
+  <svg {...base} aria-hidden>
+    <path d="M8 13V3m0 0L3.8 7.2M8 3l4.2 4.2" />
+  </svg>
+);
+
+export const StopIcon = () => (
+  <svg width={14} height={14} viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+    <rect x="4" y="4" width="8" height="8" rx="1.5" />
+  </svg>
+);

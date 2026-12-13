@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { AskButton } from "../components/AskButton";
 import { Logo } from "../components/Logo";
 import { CloseIcon, GlobeIcon } from "../components/icons";
 import { industryOf, useIndex } from "../lib/data";
@@ -17,7 +18,7 @@ export function CompareView() {
     return (
       <div className="view centered">
         <h1>Compare companies</h1>
-        <p className="muted">Open any company and press “Add to compare”. You can put up to 4 side by side.</p>
+        <p className="muted">Open any company and press “Compare”. You can put up to 4 side by side.</p>
         <Link to={linkTo("/")}>Browse groups</Link>
       </div>
     );
@@ -72,6 +73,7 @@ export function CompareView() {
             {companies.length} of 4 · <button type="button" className="link-button" onClick={() => set([])}>Clear all</button>
           </p>
         </div>
+        <AskButton ids={companies.map((c) => c.id)} />
       </header>
       <div className="table-wrap">
         <table className="compare" style={{ "--cols": companies.length } as React.CSSProperties}>
