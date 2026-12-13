@@ -5,6 +5,6 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
   plugins: [react()],
   test: {
-    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts", "server/**/*.test.ts"],
   },
 });

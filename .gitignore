@@ -7,3 +7,6 @@ public/data/*.json
 *.tsbuildinfo
 .DS_Store
 taxonomy-pr.md
+dist-server
+.aws-sam
+samconfig.toml

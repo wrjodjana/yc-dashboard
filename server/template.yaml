@@ -1,0 +1,115 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Password-locked chat endpoint for the YC Groups dashboard. Calls Claude through Claude Platform on AWS.
+
+Parameters:
+  WorkspaceId:
+    Type: String
+    AllowedPattern: "wrkspc_[A-Za-z0-9]+"
+    Description: Claude Platform on AWS workspace ID. The workspace must be in the region you deploy this stack to.
+  PasswordSha256:
+    Type: String
+    NoEcho: true
+    AllowedPattern: "[0-9a-f]{64}"
+    Description: SHA-256 hex digest of the chat password (npm run chat:hash -- "<password>").
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: "https://wrjodjana.github.io,http://localhost:5173"
+    Description: Sites that may call the endpoint from a browser.
+  AlertEmail:
+    Type: String
+    Description: Email that gets the monthly budget alerts.
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 20
+    Description: Monthly AWS cost (whole account) that triggers an email at 80% and 100%.
+  ReservedConcurrency:
+    Type: Number
+    Default: 2
+    Description: Most chats that can run at the same time. 0 means no limit (needed when the account limit is too low to reserve any).
+
+Conditions:
+  LimitConcurrency: !Not [!Equals [!Ref ReservedConcurrency, 0]]
+
+Resources:
+  ChatLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-chat
+      RetentionInDays: 14
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-chat
+      CodeUri: ../dist-server
+      Handler: index.handler
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 600
+      ReservedConcurrentExecutions: !If [LimitConcurrency, !Ref ReservedConcurrency, !Ref AWS::NoValue]
+      LoggingConfig:
+        LogGroup: !Ref ChatLogs
+      Environment:
+        Variables:
+          ANTHROPIC_AWS_WORKSPACE_ID: !Ref WorkspaceId
+          PASSWORD_SHA256: !Ref PasswordSha256
+          NODE_OPTIONS: --enable-source-maps
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: aws-external-anthropic:CreateInference
+              Resource: !Sub arn:${AWS::Partition}:aws-external-anthropic:${AWS::Region}:${AWS::AccountId}:workspace/${WorkspaceId}
+            - Effect: Allow
+              Action:
+                - sts:GetWebIdentityToken
+                - sts:TagGetWebIdentityToken
+              Resource: "*"
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods: [POST]
+          AllowHeaders: [authorization, content-type]
+          MaxAge: 86400
+
+  ChatInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ChatFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  ChatBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub ${AWS::StackName}-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+Outputs:
+  ChatUrl:
+    Description: Set this as the VITE_CHAT_URL repository variable.
+    Value: !GetAtt ChatFunctionUrl.FunctionUrl
