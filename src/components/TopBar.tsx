@@ -5,7 +5,7 @@ import { FORM_HINT, FORM_LABEL, FORMS, batchName, batchTitle } from "../lib/labe
 import { useCompare, useFilters, useLinkTo } from "../lib/nav";
 import { useIndex } from "../lib/data";
 import type { BatchCode, Form } from "../lib/types";
-import { GroupsIcon, MenuIcon, SearchIcon } from "./icons";
+import { MenuIcon, SearchIcon } from "./icons";
 
 const UNFOLD_SLACK = 24;
 
@@ -73,10 +73,7 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
         <MenuIcon />
       </button>
       <Link to={linkTo("/")} className="brand">
-        <span className="brand-mark" aria-hidden>
-          <GroupsIcon />
-        </span>
-        <span className="brand-name">YC Groups</span>
+        Cohort
       </Link>
       <label className="search">
         <SearchIcon />

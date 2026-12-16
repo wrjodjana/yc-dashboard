@@ -1,4 +1,4 @@
-# YC Groups
+# Cohort
 
 A full-screen dashboard of the last eight YC batches, with companies sorted into stable groups of the same buyer and product. Each group has a line on why its companies belong together.
 
