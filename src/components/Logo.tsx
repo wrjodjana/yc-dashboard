@@ -4,11 +4,7 @@ export function Logo({ src, name, size = 24 }: { src: string | null; name: strin
   const [failed, setFailed] = useState(false);
   const style = { width: size, height: size, fontSize: Math.round(size * 0.45) };
   if (!src || failed) {
-    return (
-      <span className="logo logo-fallback" style={style} aria-hidden>
-        {name.trim().charAt(0).toUpperCase()}
-      </span>
-    );
+    return <span className="logo logo-fallback" style={style} data-letter={name.trim().charAt(0).toUpperCase()} aria-hidden />;
   }
   return <img className="logo" src={src} alt="" style={style} loading="lazy" onError={() => setFailed(true)} />;
 }

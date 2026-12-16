@@ -1017,6 +1017,10 @@ td.col-batch {
   font-weight: 500;
 }
 
+.logo-fallback::before {
+  content: attr(data-letter);
+}
+
 .batch-bars {
   display: flex;
   align-items: flex-end;
