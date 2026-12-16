@@ -193,14 +193,14 @@
     {
       "id": "sre-agents",
       "industry": "dev-tools",
-      "name": "AI SRE & incident response",
-      "why": "Agents that triage, debug and fix production incidents for on-call engineers."
+      "name": "Monitoring & incident response",
+      "why": "Watch production systems, and find and fix incidents for on-call engineers."
     },
     {
       "id": "app-builders",
       "industry": "dev-tools",
-      "name": "AI app builders",
-      "why": "Let people build and ship apps or internal tools by describing them."
+      "name": "App, website & no-code builders",
+      "why": "Let people build and ship websites, apps or internal tools with little or no code."
     },
     {
       "id": "data-infra",
@@ -212,13 +212,19 @@
       "id": "dev-platforms",
       "industry": "dev-tools",
       "name": "Developer platforms & infra",
-      "why": "Cloud, CI, environments, auth, git and other base tools developers build on."
+      "why": "Cloud, hosting, CI, environments, auth, git and other base tools developers build on."
     },
     {
       "id": "engineering-knowledge",
       "industry": "dev-tools",
       "name": "Docs & codebase understanding",
       "why": "Keep docs and code knowledge current for engineers and their agents."
+    },
+    {
+      "id": "dev-apis",
+      "industry": "dev-tools",
+      "name": "APIs & integrations",
+      "why": "Ready-made building blocks for developers: messaging, sign-in, search, maps, media and integration APIs."
     },
     {
       "id": "offensive-security",
@@ -241,8 +247,8 @@
     {
       "id": "privacy-identity",
       "industry": "security",
-      "name": "Privacy, identity & fraud",
-      "why": "Protect personal data and verify who people are."
+      "name": "Privacy, passwords & access",
+      "why": "Protect personal and company data, and control who can sign in to what."
     },
     {
       "id": "physical-security",
@@ -251,15 +257,21 @@
       "why": "Use cameras and AI to watch sites, buildings and public spaces."
     },
     {
+      "id": "fraud-identity",
+      "industry": "security",
+      "name": "Fraud prevention & identity checks",
+      "why": "Stop fraud, bots and abuse, and check that people and businesses are who they say they are."
+    },
+    {
       "id": "ai-analysts",
       "industry": "data",
-      "name": "AI data analysts & BI",
-      "why": "Answer business questions from company data without a data team."
+      "name": "Data analysts & BI",
+      "why": "Answer business questions from company data with dashboards, BI and AI analysts."
     },
     {
       "id": "company-brain",
       "industry": "data",
-      "name": "Company brain & enterprise knowledge",
+      "name": "Company knowledge & search",
       "why": "Collect what a company knows into one searchable layer for people and agents."
     },
     {
@@ -283,26 +295,26 @@
     {
       "id": "ai-sdrs",
       "industry": "gtm",
-      "name": "AI SDRs & outbound",
-      "why": "Find and contact prospects automatically to book meetings."
+      "name": "Prospecting & outbound sales",
+      "why": "Find and contact prospects and book meetings, more and more with AI."
     },
     {
       "id": "sales-copilots",
       "industry": "gtm",
-      "name": "Sales call copilots & coaching",
-      "why": "Help reps during and after sales calls, and train them."
+      "name": "Sales calls, demos & coaching",
+      "why": "Help reps before, during and after sales calls and demos, and train them."
     },
     {
       "id": "revenue-platforms",
       "industry": "gtm",
-      "name": "AI CRM & revenue platforms",
-      "why": "System of record and revenue engine for GTM teams."
+      "name": "CRM & revenue platforms",
+      "why": "System of record and revenue engine for sales teams."
     },
     {
       "id": "ai-marketing",
       "industry": "gtm",
-      "name": "AI marketing & ads",
-      "why": "Create and run ads, content and campaigns with AI."
+      "name": "Marketing & advertising",
+      "why": "Create, run and measure ads, content, email and campaigns."
     },
     {
       "id": "creator-marketing",
@@ -313,14 +325,14 @@
     {
       "id": "ai-search-visibility",
       "industry": "gtm",
-      "name": "AI search visibility (GEO)",
-      "why": "Get products found and picked by ChatGPT, AI search and shopping agents."
+      "name": "Search visibility (SEO & GEO)",
+      "why": "Get products found in Google, ChatGPT, AI search and shopping agents."
     },
     {
       "id": "customer-support",
       "industry": "gtm",
-      "name": "AI customer support & CX",
-      "why": "Answer and resolve customer questions, and train support teams."
+      "name": "Customer support & success",
+      "why": "Answer and resolve customer questions, and keep customers happy."
     },
     {
       "id": "voice-agents",
@@ -331,14 +343,32 @@
     {
       "id": "ecommerce",
       "industry": "gtm",
-      "name": "Retail, e-commerce & DTC",
-      "why": "Run stores and consumer brands, online or physical: shopping agents, retention, store operations."
+      "name": "AI agents for retail & DTC",
+      "why": "AI agents that run stores and consumer brands: shopping agents, retention, store operations."
     },
     {
       "id": "product-analytics",
       "industry": "gtm",
       "name": "Product & user insight",
       "why": "Show product teams how users behave and where they churn."
+    },
+    {
+      "id": "ecommerce-tools",
+      "industry": "gtm",
+      "name": "E-commerce software",
+      "why": "Software and services that online stores and brands use to sell: storefronts, checkout, inventory, returns, fulfilment."
+    },
+    {
+      "id": "retail-tech",
+      "industry": "gtm",
+      "name": "Physical retail technology",
+      "why": "Technology for shops and malls: point of sale, self-checkout, in-store displays and analytics."
+    },
+    {
+      "id": "pr-community",
+      "industry": "gtm",
+      "name": "Community, referrals & events marketing",
+      "why": "Grow through communities, partners, referrals, PR and events."
     },
     {
       "id": "ai-employees",
@@ -350,7 +380,7 @@
       "id": "workflow-automation",
       "industry": "work",
       "name": "Workflow & process automation",
-      "why": "Find and automate repeated business processes and desktop work."
+      "why": "Find and automate repeated business processes, forms and desktop work."
     },
     {
       "id": "ai-transformation",
@@ -383,16 +413,52 @@
       "why": "Tools for designers and creative teams to make visuals and products."
     },
     {
+      "id": "team-collaboration",
+      "industry": "work",
+      "name": "Team collaboration & meetings",
+      "why": "Help teams work together: chat, meetings, shared docs, project and knowledge tools."
+    },
+    {
+      "id": "workplace-training",
+      "industry": "work",
+      "name": "Workplace training & coaching",
+      "why": "Train and coach employees, from onboarding to leadership."
+    },
+    {
+      "id": "job-marketplaces",
+      "industry": "work",
+      "name": "Job boards, freelancers & staffing",
+      "why": "Match people with jobs, shifts or freelance projects through a marketplace."
+    },
+    {
+      "id": "workplace-services",
+      "industry": "work",
+      "name": "Office, travel & workplace services",
+      "why": "Run the workplace: offices, meals, business travel, equipment, swag and facilities."
+    },
+    {
+      "id": "smb-software",
+      "industry": "work",
+      "name": "Small business software",
+      "why": "Booking, payments, messaging and back-office tools for local and small businesses."
+    },
+    {
+      "id": "telecom",
+      "industry": "work",
+      "name": "Telecom & connectivity",
+      "why": "Phone systems, mobile carriers, internet providers and network hardware."
+    },
+    {
       "id": "accounting-automation",
       "industry": "finance",
-      "name": "Accounting, close & audit automation",
-      "why": "Software and agents that do bookkeeping, month-end close and audit for finance teams and CPA firms."
+      "name": "Accounting, close & audit software",
+      "why": "Software and agents that do bookkeeping, month-end close and audit for finance teams and accounting firms."
     },
     {
       "id": "ai-accounting-firms",
       "industry": "finance",
-      "name": "AI-native accounting & tax firms",
-      "why": "Sell accounting or tax as a service, done mostly by AI."
+      "name": "Accounting & tax firms",
+      "why": "Sell bookkeeping, accounting or tax as a service, with software or AI doing most of the work."
     },
     {
       "id": "tax-software",
@@ -409,20 +475,32 @@
     {
       "id": "finance-ops",
       "industry": "finance",
-      "name": "Financial ops & spend",
-      "why": "Corporate cards, spend control and finance back-office for companies, banks and fintechs."
+      "name": "Spend management & financial ops",
+      "why": "Corporate cards, expenses, treasury, planning and finance back-office."
+    },
+    {
+      "id": "billing-pricing",
+      "industry": "finance",
+      "name": "Billing, subscriptions & pricing",
+      "why": "Help software companies meter usage, bill customers and recover revenue."
+    },
+    {
+      "id": "startup-equity",
+      "industry": "finance",
+      "name": "Equity, fundraising & incorporation",
+      "why": "Help founders start a company, raise money and manage shares."
     },
     {
       "id": "cross-border",
       "industry": "fintech",
-      "name": "Cross-border payments & stablecoins",
-      "why": "Move money across borders, often on stablecoin rails."
+      "name": "Cross-border payments & remittances",
+      "why": "Move money across borders, with bank rails or stablecoins."
     },
     {
       "id": "banking",
       "industry": "fintech",
-      "name": "Neobanks & AI financial institutions",
-      "why": "Banks and financial institutions for people or companies."
+      "name": "Neobanks & digital banks",
+      "why": "Bank accounts and cards for people or businesses, without branches."
     },
     {
       "id": "lending",
@@ -433,8 +511,8 @@
     {
       "id": "insurance-carriers",
       "industry": "fintech",
-      "name": "AI-native insurance brokers & carriers",
-      "why": "Sell insurance themselves, as a broker or carrier run mostly by AI."
+      "name": "Insurance brokers & carriers",
+      "why": "Sell insurance themselves, as a broker or carrier built on software or AI."
     },
     {
       "id": "insurance-software",
@@ -451,8 +529,8 @@
     {
       "id": "ai-trading",
       "industry": "fintech",
-      "name": "AI trading & quant",
-      "why": "Trade or help trade with AI models: quant funds, trading agents, trading desks."
+      "name": "Trading & quant",
+      "why": "Trade or help trade: quant funds, trading platforms, trading agents and desks."
     },
     {
       "id": "investment-research",
@@ -479,16 +557,46 @@
       "why": "Trade and price collectibles and other alternative assets."
     },
     {
+      "id": "payments",
+      "industry": "fintech",
+      "name": "Payments & merchant services",
+      "why": "Help businesses accept and send money: gateways, cards, checkout and point of sale."
+    },
+    {
+      "id": "fintech-infra",
+      "industry": "fintech",
+      "name": "Banking & fintech infrastructure",
+      "why": "APIs and back-end systems that banks and fintechs build on: accounts, cards, data, ledgers."
+    },
+    {
+      "id": "personal-finance",
+      "industry": "fintech",
+      "name": "Personal finance & credit building",
+      "why": "Help people budget, save, build credit, pay off debt and manage bills."
+    },
+    {
+      "id": "crypto-consumer",
+      "industry": "fintech",
+      "name": "Crypto wallets, exchanges & DeFi",
+      "why": "Buy, hold, trade, lend and earn with crypto."
+    },
+    {
+      "id": "crypto-infra",
+      "industry": "fintech",
+      "name": "Crypto infrastructure & web3 tools",
+      "why": "Blockchains, protocols and tools for teams that build on crypto."
+    },
+    {
       "id": "legal-ai",
       "industry": "legal",
-      "name": "AI for lawyers",
-      "why": "Software and agents that do legal research, drafting and case work for law firms and legal teams."
+      "name": "Software for lawyers",
+      "why": "Legal research, drafting and case work for law firms and legal teams."
     },
     {
       "id": "ai-law-firms",
       "industry": "legal",
-      "name": "AI-native law firms",
-      "why": "Sell legal services directly, done mostly by AI."
+      "name": "Tech-enabled law firms & legal help",
+      "why": "Sell legal services directly to people or companies, with software or AI doing much of the work."
     },
     {
       "id": "law-firm-growth",
@@ -509,6 +617,12 @@
       "why": "Keep companies compliant with regulations, licences and trade rules."
     },
     {
+      "id": "contracts",
+      "industry": "legal",
+      "name": "Contracts & e-signature",
+      "why": "Draft, negotiate, sign and manage contracts for businesses."
+    },
+    {
       "id": "govtech",
       "industry": "government",
       "name": "Government software",
@@ -517,7 +631,7 @@
     {
       "id": "public-safety",
       "industry": "government",
-      "name": "Policing & public safety",
+      "name": "Public safety & emergency response",
       "why": "Tools for police and emergency services."
     },
     {
@@ -525,6 +639,12 @@
       "industry": "government",
       "name": "Selling to government",
       "why": "Help companies win government contracts, grants and influence policy."
+    },
+    {
+      "id": "civic-nonprofit",
+      "industry": "government",
+      "name": "Nonprofits, giving & civic tech",
+      "why": "Nonprofits, donation platforms and tools for voters and communities."
     },
     {
       "id": "rcm",
@@ -547,20 +667,20 @@
     {
       "id": "clinical-ai",
       "industry": "healthcare",
-      "name": "Clinical documentation & EHR",
-      "why": "Scribes, EHRs and clinical workflow tools used by clinicians."
+      "name": "Clinical software & EHR",
+      "why": "EHRs, scribes, care coordination and clinical workflow tools used by clinicians."
     },
     {
       "id": "ai-clinics",
       "industry": "healthcare",
-      "name": "AI-native care providers",
-      "why": "Deliver care themselves, with AI doing much of the work."
+      "name": "Clinics & telehealth",
+      "why": "Deliver care themselves, online or in person, often with AI doing much of the work."
     },
     {
       "id": "consumer-health",
       "industry": "healthcare",
-      "name": "Consumer health & AI doctors",
-      "why": "Health apps, coaches and AI doctors used directly by patients."
+      "name": "Consumer health apps & testing",
+      "why": "Health apps, coaches, home tests and AI doctors used directly by people."
     },
     {
       "id": "health-plans",
@@ -577,8 +697,8 @@
     {
       "id": "medical-imaging",
       "industry": "healthcare",
-      "name": "Medical imaging & devices",
-      "why": "AI for radiology, surgery planning and medical devices."
+      "name": "Medical imaging & surgery",
+      "why": "Imaging, radiology and surgery planning or navigation."
     },
     {
       "id": "clinical-trials",
@@ -593,10 +713,40 @@
       "why": "Software for senior living, home care and post-acute care operators."
     },
     {
+      "id": "mental-health",
+      "industry": "healthcare",
+      "name": "Mental health",
+      "why": "Therapy, coaching and tools for mental health, addiction and behavioural care."
+    },
+    {
+      "id": "womens-health",
+      "industry": "healthcare",
+      "name": "Women's health & fertility",
+      "why": "Fertility, pregnancy, hormonal and women's health care and products."
+    },
+    {
+      "id": "pharmacy",
+      "industry": "healthcare",
+      "name": "Pharmacies & medication",
+      "why": "Sell, deliver, price and manage medication."
+    },
+    {
+      "id": "fitness-wellness",
+      "industry": "healthcare",
+      "name": "Fitness, sleep & wellness",
+      "why": "Workouts, sleep, nutrition and recovery products for people."
+    },
+    {
+      "id": "medical-devices",
+      "industry": "healthcare",
+      "name": "Medical devices",
+      "why": "Build hardware that diagnoses, monitors or treats patients."
+    },
+    {
       "id": "drug-discovery",
       "industry": "bio",
-      "name": "AI drug discovery",
-      "why": "Use AI to find and design new drugs."
+      "name": "Computational drug discovery",
+      "why": "Use AI and computation to find and design new drugs."
     },
     {
       "id": "therapeutics",
@@ -625,8 +775,26 @@
     {
       "id": "agbio",
       "industry": "bio",
-      "name": "Agriculture & food bio",
-      "why": "Engineer crops, food and farm inputs."
+      "name": "Crop & animal biology",
+      "why": "Engineer crops, livestock health and farm inputs."
+    },
+    {
+      "id": "bio-manufacturing",
+      "industry": "bio",
+      "name": "Synthetic biology & biomanufacturing",
+      "why": "Engineer microbes and cells to make chemicals, materials and biologics."
+    },
+    {
+      "id": "future-food",
+      "industry": "bio",
+      "name": "Alternative proteins & food science",
+      "why": "Make new foods and ingredients: plant-based, cultivated and fermented."
+    },
+    {
+      "id": "bio-tools",
+      "industry": "bio",
+      "name": "Genomics & research tools",
+      "why": "Sequencing, gene editing, cell and protein tools that biologists and drug makers use."
     },
     {
       "id": "general-robots",
@@ -657,6 +825,18 @@
       "industry": "robotics",
       "name": "Robot parts & actuators",
       "why": "Make components that robots and drones are built from."
+    },
+    {
+      "id": "self-driving",
+      "industry": "robotics",
+      "name": "Self-driving vehicles",
+      "why": "Autonomous cars, trucks, shuttles and the sensors and software inside them."
+    },
+    {
+      "id": "commercial-drones",
+      "industry": "robotics",
+      "name": "Commercial drones",
+      "why": "Drones for delivery, inspection, mapping and filming."
     },
     {
       "id": "autonomous-factories",
@@ -692,13 +872,13 @@
       "id": "distribution",
       "industry": "industrials",
       "name": "Distributors & wholesale",
-      "why": "Software and agents for distributors and wholesalers: quotes, orders, sales."
+      "why": "Software, agents and marketplaces for distributors and wholesalers: quotes, orders, sales."
     },
     {
       "id": "logistics",
       "industry": "industrials",
-      "name": "Freight, trucking & logistics",
-      "why": "Move goods: freight, trucking, fleets and shipping."
+      "name": "Freight, delivery & logistics",
+      "why": "Move goods: freight, trucking, last-mile delivery, warehousing and shipping."
     },
     {
       "id": "procurement",
@@ -711,6 +891,12 @@
       "industry": "industrials",
       "name": "Materials & industrial supply",
       "why": "Supply metals, components and critical materials."
+    },
+    {
+      "id": "farm-tech",
+      "industry": "industrials",
+      "name": "Farming & agtech",
+      "why": "Software, hardware and marketplaces for farmers and the food they grow."
     },
     {
       "id": "counter-drone",
@@ -764,7 +950,31 @@
       "id": "climate-chemicals",
       "industry": "energy",
       "name": "Clean fuels & chemicals",
-      "why": "Turn waste or CO2 into fuels and chemicals."
+      "why": "Make fuels, chemicals and materials with lower emissions."
+    },
+    {
+      "id": "batteries-ev",
+      "industry": "energy",
+      "name": "Batteries & electric vehicles",
+      "why": "Better batteries, energy storage, EVs and charging."
+    },
+    {
+      "id": "solar-home-energy",
+      "industry": "energy",
+      "name": "Solar & building energy",
+      "why": "Bring solar, heat pumps and energy savings to homes and buildings."
+    },
+    {
+      "id": "carbon-climate",
+      "industry": "energy",
+      "name": "Carbon removal & climate software",
+      "why": "Capture carbon, or measure, offset and cut emissions."
+    },
+    {
+      "id": "water-waste",
+      "industry": "energy",
+      "name": "Water, waste & recycling",
+      "why": "Clean water, reduce waste and recycle materials."
     },
     {
       "id": "aec-design",
@@ -781,26 +991,44 @@
     {
       "id": "property",
       "industry": "built-world",
-      "name": "Property management & real estate",
-      "why": "Manage, value, buy and sell property."
+      "name": "Property management & commercial real estate",
+      "why": "Manage, lease, value and sell property for landlords, brokers and developers."
     },
     {
       "id": "hospitality",
       "industry": "built-world",
-      "name": "Hotels, restaurants & travel",
-      "why": "Run hotels, short-term rentals, restaurants and travel bookings."
+      "name": "Hotels & short-term rentals",
+      "why": "Software for hotels, short-term rentals and travel sellers."
     },
     {
       "id": "home-services",
       "industry": "built-world",
       "name": "Home services & trades",
-      "why": "Run home service and trades businesses: plumbers, HVAC, repair."
+      "why": "Software and marketplaces for plumbers, cleaners, HVAC, repair and other home services."
     },
     {
       "id": "auto-services",
       "industry": "built-world",
       "name": "Auto shops & vehicles",
       "why": "Run auto repair shops, dealerships and fleets."
+    },
+    {
+      "id": "restaurants",
+      "industry": "built-world",
+      "name": "Restaurant technology",
+      "why": "Ordering, staffing, kitchen and supply tools for restaurants and food service."
+    },
+    {
+      "id": "home-buying",
+      "industry": "built-world",
+      "name": "Home buying, renting & housing",
+      "why": "Help people find, finance, buy, rent, share or build a home."
+    },
+    {
+      "id": "mobility",
+      "industry": "built-world",
+      "name": "Cars, rides & transit",
+      "why": "Buy, rent, share or ride: car marketplaces, ride sharing, bikes, parking and public transport."
     },
     {
       "id": "personal-agents",
@@ -811,32 +1039,32 @@
     {
       "id": "social",
       "industry": "consumer",
-      "name": "Social & communication",
+      "name": "Social networks & messaging",
       "why": "Help people meet, talk and share."
     },
     {
       "id": "games",
       "industry": "consumer",
       "name": "Games & interactive stories",
-      "why": "Make or play games and AI stories."
+      "why": "Make, play or host games and interactive stories."
     },
     {
       "id": "video-media",
       "industry": "consumer",
-      "name": "AI video & media creation",
-      "why": "Create and edit video, music and media with AI."
+      "name": "Video & media creation",
+      "why": "Create and edit video, images, music and media."
     },
     {
       "id": "devices",
       "industry": "consumer",
-      "name": "Wearables & new devices",
-      "why": "New consumer hardware: wearables, glasses, phones, brain interfaces."
+      "name": "Consumer electronics & wearables",
+      "why": "New consumer hardware: wearables, smart home, glasses, phones, brain interfaces."
     },
     {
       "id": "consumer-commerce",
       "industry": "consumer",
       "name": "Shopping & marketplaces",
-      "why": "Help people buy and sell things."
+      "why": "Help people buy, sell and rent things."
     },
     {
       "id": "consumer-ai-apps",
@@ -845,15 +1073,111 @@
       "why": "Everyday AI apps for people that do not fit another group."
     },
     {
+      "id": "food-delivery",
+      "industry": "consumer",
+      "name": "Food & grocery delivery",
+      "why": "Deliver groceries, meals and everyday goods to people."
+    },
+    {
+      "id": "food-drink-brands",
+      "industry": "consumer",
+      "name": "Food & drink brands",
+      "why": "Make and sell their own food, drinks and supplements."
+    },
+    {
+      "id": "consumer-brands",
+      "industry": "consumer",
+      "name": "Fashion, beauty & home brands",
+      "why": "Design and sell their own clothes, beauty, furniture and home products."
+    },
+    {
+      "id": "fashion-shopping",
+      "industry": "consumer",
+      "name": "Fashion & beauty shopping",
+      "why": "Marketplaces, rental and discovery for clothes, sneakers and beauty services."
+    },
+    {
+      "id": "dating",
+      "industry": "consumer",
+      "name": "Dating & relationships",
+      "why": "Help people find a partner or stay close to one."
+    },
+    {
+      "id": "family-pets",
+      "industry": "consumer",
+      "name": "Family, kids & pets",
+      "why": "Childcare, parenting, toys, life events and pet care."
+    },
+    {
+      "id": "travel",
+      "industry": "consumer",
+      "name": "Travel & experiences",
+      "why": "Plan and book trips, stays and experiences as a traveller."
+    },
+    {
+      "id": "events-tickets",
+      "industry": "consumer",
+      "name": "Events & tickets",
+      "why": "Discover, host and sell tickets to events and nightlife."
+    },
+    {
+      "id": "sports",
+      "industry": "consumer",
+      "name": "Sports & fans",
+      "why": "Products for athletes, teams, fantasy players and fans."
+    },
+    {
+      "id": "creator-tools",
+      "industry": "consumer",
+      "name": "Creator monetisation & communities",
+      "why": "Help creators publish, earn and run their communities."
+    },
+    {
+      "id": "news-publishing",
+      "industry": "consumer",
+      "name": "News, blogs & publishing",
+      "why": "Publish and read news, blogs, books and stories."
+    },
+    {
+      "id": "music-audio",
+      "industry": "consumer",
+      "name": "Music, podcasts & audio",
+      "why": "Make, stream and share music, podcasts and voice."
+    },
+    {
+      "id": "video-streaming",
+      "industry": "consumer",
+      "name": "Video sharing & streaming",
+      "why": "Watch, share and broadcast video."
+    },
+    {
+      "id": "photos-files",
+      "industry": "consumer",
+      "name": "Photos, files & personal tools",
+      "why": "Store and share photos and files, and personal tools such as notes, browsers and reminders."
+    },
+    {
+      "id": "search-discovery",
+      "industry": "consumer",
+      "name": "Search & local discovery",
+      "why": "Search engines, reviews, maps and recommendations for places and products."
+    },
+    {
+      "id": "vr-ar",
+      "industry": "consumer",
+      "name": "Virtual & augmented reality",
+      "why": "Headsets, software and content for VR and AR."
+    },
+    {
       "id": "tutors",
       "industry": "education",
-      "name": "AI tutors & learning apps",
-      "why": "Teach students and learners directly with AI."
+      "name": "Tutors & learning apps",
+      "why": "Teach students and learners directly, with apps or AI."
     },
     {
       "id": "teacher-tools",
       "industry": "education",
-      "name": "Tools for teachers & schools",
+      "name": "Software for teachers & schools",
       "why": "Help teachers and schools run classes, grading and admin."
     },
     {
@@ -861,6 +1185,18 @@
       "industry": "education",
       "name": "Language learning",
       "why": "Help people learn languages."
+    },
+    {
+      "id": "online-schools",
+      "industry": "education",
+      "name": "Schools & online courses",
+      "why": "Run schools, tutoring services and online courses themselves."
+    },
+    {
+      "id": "career-training",
+      "industry": "education",
+      "name": "Coding & career training",
+      "why": "Teach job skills and coding, often tied to a job at the end."
     }
   ]
 }
