@@ -14,7 +14,8 @@ test("on a phone the industry list opens from the menu button", async ({ page })
 
 test("on a phone the year menu fits the screen", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Pick years" }).click();
+  await expect(page.getByRole("group", { name: "Years" })).toHaveCount(0);
+  await page.getByRole("button", { name: "All years", exact: true }).click();
   const panel = (await page.locator(".years-panel").boundingBox())!;
   const { width, height } = page.viewportSize()!;
   expect(panel.x).toBeGreaterThanOrEqual(0);
