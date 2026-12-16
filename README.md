@@ -13,19 +13,19 @@ Live: https://wrjodjana.github.io/yc-dashboard/
 
 ## Ask (chat)
 
-The Ask page lets people with the password chat with Claude (Opus 5.5, with web search) about the companies they add. Records of new companies go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
+The Ask page lets people with the password chat with Claude (Opus 4.6 on Amazon Bedrock) about the companies they add. Claude can search the web through Amazon Bedrock AgentCore Web Search and cites the pages it used. Records of new companies go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
 
-The page calls one AWS Lambda (`server/`), which checks the password and streams the answer from Claude Platform on AWS. Without `VITE_CHAT_URL` at build time, the page says the chat is not set up.
+The page calls one AWS Lambda (`server/`), which checks the password, runs Claude's searches and streams the answer. Without `VITE_CHAT_URL` at build time, the page says the chat is not set up.
 
-Set it up once:
+Claude Opus 4.6 on Bedrock does not accept API version `2026-10-21`, so `@anthropic-ai/sdk` and `@anthropic-ai/bedrock-sdk` stay pinned to their last 0.x releases. Moving to Claude Opus 4.7 or later lifts this.
 
-1. In the AWS Console, sign up for **Claude Platform on AWS**, create a workspace, and note its ID (`wrkspc_...`) and region.
-2. Run `aws iam enable-outbound-web-identity-federation` once for the account.
-3. In the Claude Console (opened from that AWS page), set a monthly spend limit for the workspace.
-4. Install the AWS CLI and SAM CLI (`brew install awscli aws-sam-cli`) and sign in to AWS.
-5. `npm run chat:hash -- "<password>"` prints the password hash.
-6. `npm run chat:deploy -- --guided --region <workspace region>` and give the workspace ID, the hash and an email for budget alerts. Later deploys are `npm run chat:deploy`.
-7. Set the `ChatUrl` output as the `VITE_CHAT_URL` repository variable (Settings > Secrets and variables > Actions > Variables), then run the Deploy workflow.
+Set it up once, in `us-west-2`:
+
+1. In the Bedrock console, open Claude Opus 4.6 in the playground and send one message. This turns the model on for the account (Anthropic may ask for use-case details first).
+2. Install the AWS CLI and SAM CLI (`brew install awscli aws-sam-cli`) and sign in to AWS.
+3. `npm run chat:hash -- "<password>"` prints the password hash.
+4. `npm run chat:deploy -- --guided --region us-west-2` and give the hash and an email for budget alerts. Later deploys are `npm run chat:deploy`.
+5. Set the `ChatUrl` output as the `VITE_CHAT_URL` repository variable (Settings > Secrets and variables > Actions > Variables), then run the Deploy workflow.
 
 To change the password, deploy again with a new hash. Anyone who has it must enter the new one.
 

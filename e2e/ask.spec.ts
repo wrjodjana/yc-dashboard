@@ -15,10 +15,15 @@ const answer = (text: string) =>
     {
       type: "done",
       stopReason: "end_turn",
-      content: [
-        { type: "server_tool_use", id: "s1", name: "web_search", input: { query: "dental billing market" } },
-        { type: "web_search_tool_result", tool_use_id: "s1", content: [] },
-        { type: "text", text, citations: [{ type: "web_search_result_location", url: "https://example.com/report", title: "Billing report 2026", cited_text: "x", encrypted_index: "e" }] },
+      messages: [
+        { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "web_search", input: { query: "dental billing market" } }] },
+        { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: [] }] },
+        {
+          role: "assistant",
+          content: [
+            { type: "text", text, citations: [{ type: "search_result_location", source: "https://example.com/report", title: "Billing report 2026", cited_text: "x", search_result_index: 0, start_block_index: 0, end_block_index: 1 }] },
+          ],
+        },
       ],
     },
   );
@@ -85,9 +90,9 @@ test("companies added as context reach Claude once, and the answer shows with it
   await expect(thread.nth(1).locator(".context-note")).toHaveText("Removed ClaimGlide");
 
   const second = requests.at(-1)!.postDataJSON() as Sent;
-  expect(second.messages.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
-  expect(second.messages[1]).toEqual({ role: "assistant", content: expect.arrayContaining([expect.objectContaining({ type: "web_search_tool_result" })]) });
-  expect(second.messages[2]!.content.map((b) => b.text)).toEqual(["<companies_removed>ClaimGlide</companies_removed>", "What if it sold to vets?"]);
+  expect(second.messages.map((m) => m.role)).toEqual(["user", "assistant", "user", "assistant", "user"]);
+  expect(second.messages[2]).toEqual({ role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: [] }] });
+  expect(second.messages[4]!.content.map((b) => b.text)).toEqual(["<companies_removed>ClaimGlide</companies_removed>", "What if it sold to vets?"]);
 
   await page.getByRole("button", { name: "New chat" }).click();
   await expect(thread).toHaveCount(0);

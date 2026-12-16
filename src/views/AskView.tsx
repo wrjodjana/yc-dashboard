@@ -12,19 +12,19 @@ import {
   contextStore,
   hostOf,
   keyStore,
-  readAnswer,
+  turnAnswers,
   sendChat,
   toggleContext,
   userTurn,
   type Answer,
-  type Turn,
+  type Asked,
 } from "../lib/ask";
 import { useIndex } from "../lib/data";
 import { useLocalStore } from "../lib/localStore";
 import { useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 
-type Pending = { turn: Turn; text: string; searches: string[] };
+type Pending = { turn: Asked; text: string; searches: string[] };
 
 export function AskView() {
   const password = useLocalStore(keyStore);
@@ -101,7 +101,7 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
     if (main && stick.current) main.scrollTop = main.scrollHeight;
   }, [chat.turns.length, pending, error]);
 
-  const answers = chat.turns.map((_, i) => readAnswer(chat.messages[i * 2 + 1]!.content as Parameters<typeof readAnswer>[0]));
+  const answers = useMemo(() => turnAnswers(chat), [chat]);
 
   const send = async (question: string) => {
     const q = question.trim();
@@ -121,7 +121,7 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
         else if (event.type === "error") throw new ChatError(event.message);
         else if (event.stopReason === "refusal") throw new ChatError("Claude declined to answer this. Try asking it another way.");
         else {
-          chatStore.set({ messages: [...messages, { role: "assistant", content: event.content }], turns: [...chat.turns, turn], sent: context });
+          chatStore.set({ messages: [...messages, ...event.messages], turns: [...chat.turns, { ...turn, size: 1 + event.messages.length }], sent: context });
           setPending(null);
           return;
         }
@@ -308,7 +308,7 @@ function Starters({ companies, onPick }: { companies: Company[]; onPick: (q: str
   );
 }
 
-function Exchange({ turn, answer, streaming = false }: { turn: Turn; answer: Answer; streaming?: boolean }) {
+function Exchange({ turn, answer, streaming = false }: { turn: Asked; answer: Answer; streaming?: boolean }) {
   return (
     <article className="exchange">
       <div className="question">

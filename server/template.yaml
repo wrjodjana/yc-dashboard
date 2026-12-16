@@ -1,12 +1,8 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Password-locked chat endpoint for the YC Groups dashboard. Calls Claude through Claude Platform on AWS.
+Description: Password-locked chat endpoint for the YC Groups dashboard. Calls Claude on Amazon Bedrock and searches with Amazon Bedrock AgentCore Web Search.
 
 Parameters:
-  WorkspaceId:
-    Type: String
-    AllowedPattern: "wrkspc_[A-Za-z0-9]+"
-    Description: Claude Platform on AWS workspace ID. The workspace must be in the region you deploy this stack to.
   PasswordSha256:
     Type: String
     NoEcho: true
@@ -53,19 +49,20 @@ Resources:
         LogGroup: !Ref ChatLogs
       Environment:
         Variables:
-          ANTHROPIC_AWS_WORKSPACE_ID: !Ref WorkspaceId
           PASSWORD_SHA256: !Ref PasswordSha256
           NODE_OPTIONS: --enable-source-maps
       Policies:
         - Statement:
             - Effect: Allow
-              Action: aws-external-anthropic:CreateInference
-              Resource: !Sub arn:${AWS::Partition}:aws-external-anthropic:${AWS::Region}:${AWS::AccountId}:workspace/${WorkspaceId}
-            - Effect: Allow
               Action:
-                - sts:GetWebIdentityToken
-                - sts:TagGetWebIdentityToken
-              Resource: "*"
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource:
+                - !Sub arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/global.anthropic.claude-opus-4-6-v1
+                - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-opus-4-6-v1
+            - Effect: Allow
+              Action: bedrock-agentcore:InvokeWebSearch
+              Resource: !Sub arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:aws:tool/web-search.v1
       FunctionUrlConfig:
         AuthType: NONE
         InvokeMode: RESPONSE_STREAM

@@ -1,18 +1,41 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import type { ContentBlock, Message, MessageCreateParamsBase, MessageParam, MessageStreamEvent } from "@anthropic-ai/sdk/resources/messages";
+import type {
+  Message,
+  MessageCreateParamsBase,
+  MessageParam,
+  MessageStreamEvent,
+  SearchResultBlockParam,
+  ToolResultBlockParam,
+  ToolUseBlock,
+} from "@anthropic-ai/sdk/resources/messages";
 import { MAX_BODY_BYTES, type ChatEvent, type ChatRequest } from "../src/lib/askProtocol.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
 
-export const MODEL = "claude-opus-5-5";
-const MAX_MESSAGES = 200;
-const MAX_RESUMES = 5;
+export const MODEL = "global.anthropic.claude-opus-4-6-v1";
+const MAX_MESSAGES = 400;
+const MAX_ROUNDS = 8;
+const MAX_SEARCHES = 6;
 
 export type ChatStream = AsyncIterable<MessageStreamEvent> & { finalMessage(): Promise<Message> };
 export type StreamFn = (params: MessageCreateParamsBase) => ChatStream;
+export type SearchFn = (query: string) => Promise<SearchResultBlockParam[]>;
+export type Deps = { stream: StreamFn; search: SearchFn };
 
 export type HttpRequest = { method: string; authorization: string | undefined; body: string };
 export type Reply = { status: number; events?: AsyncIterable<ChatEvent>; error?: string };
+
+export const SEARCH_TOOL = {
+  name: "web_search",
+  description:
+    "Search the web for current facts the company records do not hold: market size, competitors, pricing, regulation, funding, news. Returns ranked pages with a text extract each. Use a short, specific query; search again with a different query when the results miss.",
+  input_schema: {
+    type: "object" as const,
+    properties: { query: { type: "string", description: "The search query, a few words." } },
+    required: ["query"],
+    additionalProperties: false,
+  },
+};
 
 export function hashPassword(password: string): string {
   return createHash("sha256").update(password, "utf8").digest("hex");
@@ -44,56 +67,66 @@ export function parseRequest(body: string): MessageParam[] | null {
   return valid && messages.length % 2 === 1 ? (messages as MessageParam[]) : null;
 }
 
-export function requestParams(messages: MessageParam[], container: string | undefined): MessageCreateParamsBase {
+function withCacheBreakpoint(messages: MessageParam[]): MessageParam[] {
+  const last = messages.at(-1);
+  if (!last || typeof last.content === "string" || last.content.length === 0) return messages;
+  const blocks = last.content.map((b, i) => (i === last.content.length - 1 ? { ...b, cache_control: { type: "ephemeral" as const } } : b));
+  return [...messages.slice(0, -1), { ...last, content: blocks } as MessageParam];
+}
+
+export function requestParams(messages: MessageParam[]): MessageCreateParamsBase {
   return {
     model: MODEL,
     max_tokens: 32000,
-    system: SYSTEM_PROMPT,
+    system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+    thinking: { type: "adaptive" },
     output_config: { effort: "high" },
-    cache_control: { type: "ephemeral" },
-    tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 5 }],
-    messages,
-    ...(container ? { container } : {}),
+    tools: [SEARCH_TOOL],
+    messages: withCacheBreakpoint(messages),
   };
 }
 
-export async function* answer(stream: StreamFn, messages: MessageParam[]): AsyncGenerator<ChatEvent> {
-  const content: ContentBlock[] = [];
-  let container: string | undefined;
-  for (let resume = 0; resume <= MAX_RESUMES; resume++) {
-    const turn = content.length ? [...messages, { role: "assistant" as const, content }] : messages;
-    const response = stream(requestParams(turn, container));
-    const searchInput = new Map<number, string>();
-    for await (const event of response) {
-      if (event.type === "content_block_start" && event.content_block.type === "server_tool_use" && event.content_block.name === "web_search") {
-        searchInput.set(event.index, "");
-      } else if (event.type === "content_block_delta") {
-        if (event.delta.type === "text_delta") yield { type: "text", text: event.delta.text };
-        else if (event.delta.type === "input_json_delta" && searchInput.has(event.index)) searchInput.set(event.index, searchInput.get(event.index) + event.delta.partial_json);
-      } else if (event.type === "content_block_stop" && searchInput.has(event.index)) {
-        const query = searchQuery(searchInput.get(event.index)!);
-        if (query) yield { type: "search", query };
-        searchInput.delete(event.index);
-      }
-    }
-    const message = await response.finalMessage();
-    content.push(...message.content);
-    container = message.container?.id ?? container;
-    if (message.stop_reason !== "pause_turn") {
-      yield { type: "done", content, stopReason: message.stop_reason };
-      return;
-    }
+async function runSearch(search: SearchFn, call: ToolUseBlock, allowed: boolean): Promise<ToolResultBlockParam> {
+  const query = (call.input as { query?: unknown } | null)?.query;
+  if (call.name !== SEARCH_TOOL.name || typeof query !== "string" || !query.trim()) {
+    return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Unknown tool or missing query." };
   }
-  yield { type: "error", message: "Claude kept searching for too long. Ask a narrower question." };
+  if (!allowed) return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Search limit reached. Answer with what you have." };
+  try {
+    const results = await search(query);
+    return { type: "tool_result", tool_use_id: call.id, content: results.length ? results : "No results. Try another query." };
+  } catch (error) {
+    console.error(error);
+    return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "The search failed. Try again or answer without it." };
+  }
 }
 
-function searchQuery(json: string): string | null {
-  try {
-    const query = (JSON.parse(json) as { query?: unknown }).query;
-    return typeof query === "string" ? query : null;
-  } catch {
-    return null;
+export async function* answer(deps: Deps, messages: MessageParam[]): AsyncGenerator<ChatEvent> {
+  const added: MessageParam[] = [];
+  let searches = 0;
+  for (let round = 0; round < MAX_ROUNDS; round++) {
+    const response = deps.stream(requestParams([...messages, ...added]));
+    for await (const event of response) {
+      if (event.type === "content_block_delta" && event.delta.type === "text_delta") yield { type: "text", text: event.delta.text };
+    }
+    const message = await response.finalMessage();
+    added.push({ role: "assistant", content: message.content });
+    const calls = message.content.filter((b): b is ToolUseBlock => b.type === "tool_use");
+    if (message.stop_reason !== "tool_use" || calls.length === 0) {
+      yield { type: "done", messages: added, stopReason: message.stop_reason };
+      return;
+    }
+    const planned = calls.map((call) => {
+      const query = (call.input as { query?: unknown } | null)?.query;
+      const allowed = call.name === SEARCH_TOOL.name && typeof query === "string" && searches < MAX_SEARCHES;
+      if (allowed) searches++;
+      return { call, query, allowed };
+    });
+    for (const p of planned) if (p.allowed && typeof p.query === "string") yield { type: "search", query: p.query };
+    const results = await Promise.all(planned.map((p) => runSearch(deps.search, p.call, p.allowed)));
+    added.push({ role: "user", content: results });
   }
+  yield { type: "error", message: "Claude kept searching for too long. Ask a narrower question." };
 }
 
 export function errorMessage(error: unknown): string {
@@ -103,10 +136,10 @@ export function errorMessage(error: unknown): string {
   return "Something went wrong on the server. Try again.";
 }
 
-export function handle(request: HttpRequest, deps: { stream: StreamFn; passwordHash: string }): Reply {
+export function handle(request: HttpRequest, deps: Deps & { passwordHash: string }): Reply {
   if (request.method !== "POST") return { status: 405, error: "Use POST." };
   if (!passwordMatches(request.authorization, deps.passwordHash)) return { status: 401, error: "Wrong password." };
   const messages = parseRequest(request.body);
   if (!messages) return { status: 400, error: "The chat could not be read." };
-  return { status: 200, events: answer(deps.stream, messages) };
+  return { status: 200, events: answer(deps, messages) };
 }

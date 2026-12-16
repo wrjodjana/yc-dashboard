@@ -1,4 +1,4 @@
-import type { ContentBlock, MessageParam } from "@anthropic-ai/sdk/resources/messages";
+import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import type { ChatEvent } from "./askProtocol";
 import type { Index } from "./data";
 import { industryOf } from "./data";
@@ -9,7 +9,8 @@ import type { Company } from "./types";
 export const MAX_CONTEXT = 20;
 export const CHAT_URL: string = import.meta.env.VITE_CHAT_URL ?? "";
 
-export type Turn = { question: string; added: string[]; removed: string[] };
+export type Asked = { question: string; added: string[]; removed: string[] };
+export type Turn = Asked & { size: number };
 export type Chat = { messages: MessageParam[]; turns: Turn[]; sent: number[] };
 
 export const NO_CHAT: Chat = { messages: [], turns: [], sent: [] };
@@ -25,7 +26,9 @@ export function parseIds(raw: string): number[] | null {
 export function parseChat(raw: string): Chat | null {
   const data = JSON.parse(raw) as Partial<Chat> | null;
   if (!data || !Array.isArray(data.messages) || !Array.isArray(data.turns) || !Array.isArray(data.sent)) return null;
-  if (data.messages.length !== data.turns.length * 2) return null;
+  const sizes = data.turns.map((t) => t?.size);
+  if (!sizes.every((n) => Number.isInteger(n) && n >= 2)) return null;
+  if (data.messages.length !== sizes.reduce((a, b) => a + b, 0)) return null;
   return { messages: data.messages, turns: data.turns, sent: data.sent.filter(isId) };
 }
 
@@ -64,7 +67,7 @@ export function record(index: Index, c: Company): string {
   return lines.filter(Boolean).join("\n");
 }
 
-export function userTurn(index: Index, question: string, context: number[], sent: number[]): { message: MessageParam; turn: Turn } {
+export function userTurn(index: Index, question: string, context: number[], sent: number[]): { message: MessageParam; turn: Asked } {
   const added = context
     .filter((id) => !sent.includes(id))
     .map((id) => index.byId.get(id))
@@ -80,21 +83,38 @@ export function userTurn(index: Index, question: string, context: number[], sent
 export type Source = { url: string; title: string };
 export type Answer = { text: string; sources: Source[]; searches: string[] };
 
-export function readAnswer(content: ContentBlock[] | string): Answer {
-  if (typeof content === "string") return { text: content, sources: [], searches: [] };
+export function readAnswer(messages: MessageParam[]): Answer {
   const sources = new Map<string, Source>();
   const searches: string[] = [];
-  let text = "";
-  for (const block of content) {
-    if (block.type === "text") {
-      text += block.text;
-      for (const c of block.citations ?? []) if (c.type === "web_search_result_location" && !sources.has(c.url)) sources.set(c.url, { url: c.url, title: c.title || hostOf(c.url) });
-    } else if (block.type === "server_tool_use" && block.name === "web_search") {
-      const query = (block.input as { query?: unknown } | null)?.query;
-      if (typeof query === "string") searches.push(query);
+  const parts: string[] = [];
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    if (typeof message.content === "string") {
+      parts.push(message.content);
+      continue;
     }
+    let text = "";
+    for (const block of message.content) {
+      if (block.type === "text") {
+        text += block.text;
+        for (const c of block.citations ?? []) if (c.type === "search_result_location" && !sources.has(c.source)) sources.set(c.source, { url: c.source, title: c.title || hostOf(c.source) });
+      } else if (block.type === "tool_use" && block.name === "web_search") {
+        const query = (block.input as { query?: unknown } | null)?.query;
+        if (typeof query === "string") searches.push(query);
+      }
+    }
+    if (text.trim()) parts.push(text.trim());
   }
-  return { text, sources: [...sources.values()], searches };
+  return { text: parts.join("\n\n"), sources: [...sources.values()], searches };
+}
+
+export function turnAnswers(chat: Chat): Answer[] {
+  let start = 0;
+  return chat.turns.map((turn) => {
+    const answer = readAnswer(chat.messages.slice(start + 1, start + turn.size));
+    start += turn.size;
+    return answer;
+  });
 }
 
 export function hostOf(url: string): string {

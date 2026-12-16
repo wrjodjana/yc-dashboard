@@ -20,8 +20,9 @@
     "chat:deploy": "npm run chat:build && sam deploy --template-file server/template.yaml --capabilities CAPABILITY_IAM --resolve-s3"
   },
   "dependencies": {
-    "@anthropic-ai/aws-sdk": "1.1.2",
-    "@anthropic-ai/sdk": "1.14.0",
+    "@anthropic-ai/bedrock-sdk": "0.36.0",
+    "@anthropic-ai/sdk": "0.137.0",
+    "@aws-sdk/client-bedrock-agentcore": "3.1183.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",

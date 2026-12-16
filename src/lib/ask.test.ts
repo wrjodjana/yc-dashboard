@@ -1,6 +1,6 @@
-import type { ContentBlock } from "@anthropic-ai/sdk/resources/messages";
+import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import { describe, expect, it } from "vitest";
-import { NO_CHAT, parseChat, parseIds, readAnswer, readEvents, record, userTurn } from "./ask";
+import { NO_CHAT, parseChat, parseIds, readAnswer, readEvents, record, turnAnswers, userTurn } from "./ask";
 import { buildIndex } from "./data";
 import { createLocalStore } from "./localStore";
 import type { Company, Dataset } from "./types";
@@ -37,6 +37,7 @@ const dataset: Dataset = {
 };
 const index = buildIndex(dataset);
 
+const ask = (text: string) => ({ role: "user" as const, content: text });
 const text = (content: unknown) => (content as { text: string }[]).map((b) => b.text);
 
 describe("record", () => {
@@ -84,22 +85,41 @@ describe("userTurn", () => {
 });
 
 describe("readAnswer", () => {
-  it("joins the text and lists each web source once", () => {
-    const cite = (url: string, title: string | null) => ({ type: "web_search_result_location", url, title, cited_text: "", encrypted_index: "" });
-    const content = [
-      { type: "server_tool_use", id: "s", name: "web_search", input: { query: "dental billing market" } },
-      { type: "text", text: "The market ", citations: null },
-      { type: "text", text: "is large", citations: [cite("https://www.a.com/x", "A report"), cite("https://b.org/", null)] },
-      { type: "text", text: ".", citations: [cite("https://www.a.com/x", "A report")] },
-    ] as ContentBlock[];
-    expect(readAnswer(content)).toEqual({
-      text: "The market is large.",
+  it("joins the text of every step and lists each searched page once", () => {
+    const cite = (source: string, title: string | null) => ({ type: "search_result_location", source, title, cited_text: "", search_result_index: 0, start_block_index: 0, end_block_index: 1 });
+    const messages = [
+      { role: "assistant", content: [{ type: "text", text: "Let me check." }, { type: "tool_use", id: "t1", name: "web_search", input: { query: "dental billing market" } }] },
+      { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: [] }] },
+      {
+        role: "assistant",
+        content: [
+          { type: "text", text: "The market " },
+          { type: "text", text: "is large", citations: [cite("https://www.a.com/x", "A report"), cite("https://b.org/", null)] },
+          { type: "text", text: ".", citations: [cite("https://www.a.com/x", "A report")] },
+        ],
+      },
+    ] as MessageParam[];
+    expect(readAnswer(messages)).toEqual({
+      text: "Let me check.\n\nThe market is large.",
       searches: ["dental billing market"],
       sources: [
         { url: "https://www.a.com/x", title: "A report" },
         { url: "https://b.org/", title: "b.org" },
       ],
     });
+  });
+
+  it("gives each turn the answer from its own messages", () => {
+    const say = (text: string) => ({ role: "assistant" as const, content: [{ type: "text" as const, text }] });
+    const chat = {
+      messages: [ask("q1"), say("a1"), ask("q2"), say("searching"), { role: "user" as const, content: [{ type: "tool_result" as const, tool_use_id: "t", content: "" }] }, say("a2")],
+      turns: [
+        { question: "q1", added: [], removed: [], size: 2 },
+        { question: "q2", added: [], removed: [], size: 4 },
+      ],
+      sent: [],
+    };
+    expect(turnAnswers(chat).map((a) => a.text)).toEqual(["a1", "searching\n\na2"]);
   });
 });
 
@@ -131,6 +151,7 @@ describe("stored state", () => {
 
   it("rejects a chat whose parts do not line up", () => {
     expect(parseChat(JSON.stringify({ messages: [{ role: "user", content: "x" }], turns: [], sent: [] }))).toBeNull();
+    expect(parseChat(JSON.stringify({ messages: [ask("x"), ask("y")], turns: [{ question: "x", added: [], removed: [] }], sent: [] }))).toBeNull();
     expect(parseChat(JSON.stringify(NO_CHAT))).toEqual(NO_CHAT);
   });
 
@@ -139,7 +160,7 @@ describe("stored state", () => {
     const backend = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
     const store = createLocalStore("k", NO_CHAT, parseChat, () => backend);
     expect(store.get()).toBe(NO_CHAT);
-    const chat = { messages: [{ role: "user" as const, content: "a" }, { role: "assistant" as const, content: "b" }], turns: [{ question: "a", added: [], removed: [] }], sent: [1] };
+    const chat = { messages: [{ role: "user" as const, content: "a" }, { role: "assistant" as const, content: "b" }], turns: [{ question: "a", added: [], removed: [], size: 2 }], sent: [1] };
     store.set(chat);
     expect(parseChat(data.get("k")!)).toEqual(chat);
     store.set(NO_CHAT);
