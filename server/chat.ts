@@ -10,7 +10,7 @@ import type {
   ToolUseBlock,
 } from "@anthropic-ai/sdk/resources/messages";
 import { MAX_BODY_BYTES, type ChatEvent, type ChatRequest } from "../src/lib/askProtocol.ts";
-import { SYSTEM_PROMPT } from "./prompt.ts";
+import { systemPrompt } from "./prompt.ts";
 
 export const MODEL = "global.anthropic.claude-opus-4-6-v1";
 const MAX_MESSAGES = 400;
@@ -20,7 +20,7 @@ const MAX_SEARCHES = 6;
 export type ChatStream = AsyncIterable<MessageStreamEvent> & { finalMessage(): Promise<Message> };
 export type StreamFn = (params: MessageCreateParamsBase) => ChatStream;
 export type SearchFn = (query: string) => Promise<SearchResultBlockParam[]>;
-export type Deps = { stream: StreamFn; search: SearchFn };
+export type Deps = { stream: StreamFn; search?: SearchFn };
 
 export type HttpRequest = { method: string; authorization: string | undefined; body: string };
 export type Reply = { status: number; events?: AsyncIterable<ChatEvent>; error?: string };
@@ -74,21 +74,21 @@ function withCacheBreakpoint(messages: MessageParam[]): MessageParam[] {
   return [...messages.slice(0, -1), { ...last, content: blocks } as MessageParam];
 }
 
-export function requestParams(messages: MessageParam[]): MessageCreateParamsBase {
+export function requestParams(messages: MessageParam[], search: boolean): MessageCreateParamsBase {
   return {
     model: MODEL,
     max_tokens: 32000,
-    system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+    system: [{ type: "text", text: systemPrompt(search), cache_control: { type: "ephemeral" } }],
     thinking: { type: "adaptive" },
     output_config: { effort: "high" },
-    tools: [SEARCH_TOOL],
+    ...(search ? { tools: [SEARCH_TOOL] } : {}),
     messages: withCacheBreakpoint(messages),
   };
 }
 
-async function runSearch(search: SearchFn, call: ToolUseBlock, allowed: boolean): Promise<ToolResultBlockParam> {
+async function runSearch(search: SearchFn | undefined, call: ToolUseBlock, allowed: boolean): Promise<ToolResultBlockParam> {
   const query = (call.input as { query?: unknown } | null)?.query;
-  if (call.name !== SEARCH_TOOL.name || typeof query !== "string" || !query.trim()) {
+  if (!search || call.name !== SEARCH_TOOL.name || typeof query !== "string" || !query.trim()) {
     return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Unknown tool or missing query." };
   }
   if (!allowed) return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Search limit reached. Answer with what you have." };
@@ -105,7 +105,7 @@ export async function* answer(deps: Deps, messages: MessageParam[]): AsyncGenera
   const added: MessageParam[] = [];
   let searches = 0;
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const response = deps.stream(requestParams([...messages, ...added]));
+    const response = deps.stream(requestParams([...messages, ...added], Boolean(deps.search)));
     for await (const event of response) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta") yield { type: "text", text: event.delta.text };
     }
@@ -118,7 +118,7 @@ export async function* answer(deps: Deps, messages: MessageParam[]): AsyncGenera
     }
     const planned = calls.map((call) => {
       const query = (call.input as { query?: unknown } | null)?.query;
-      const allowed = call.name === SEARCH_TOOL.name && typeof query === "string" && searches < MAX_SEARCHES;
+      const allowed = Boolean(deps.search) && call.name === SEARCH_TOOL.name && typeof query === "string" && searches < MAX_SEARCHES;
       if (allowed) searches++;
       return { call, query, allowed };
     });

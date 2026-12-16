@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Password-locked chat endpoint for the YC Groups dashboard. Calls Claude on Amazon Bedrock and searches with Amazon Bedrock AgentCore Web Search.
+Description: Password-locked chat endpoint for the YC Groups dashboard. Calls Claude on Amazon Bedrock.
 
 Parameters:
   PasswordSha256:
@@ -60,9 +60,6 @@ Resources:
               Resource:
                 - !Sub arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/global.anthropic.claude-opus-4-6-v1
                 - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-opus-4-6-v1
-            - Effect: Allow
-              Action: bedrock-agentcore:InvokeWebSearch
-              Resource: !Sub arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:aws:tool/web-search.v1
       FunctionUrlConfig:
         AuthType: NONE
         InvokeMode: RESPONSE_STREAM

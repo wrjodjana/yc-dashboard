@@ -13,9 +13,9 @@ Live: https://wrjodjana.github.io/yc-dashboard/
 
 ## Ask (chat)
 
-The Ask page lets people with the password chat with Claude (Opus 4.6 on Amazon Bedrock) about the companies they add. Claude can search the web through Amazon Bedrock AgentCore Web Search and cites the pages it used. Records of new companies go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
+The Ask page lets people with the password chat with Claude (Opus 4.6 on Amazon Bedrock) about the companies they add. Claude does not search the web yet: the Lambda can run searches for Claude, but no search service is connected. Records of new companies go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
 
-The page calls one AWS Lambda (`server/`), which checks the password, runs Claude's searches and streams the answer. Without `VITE_CHAT_URL` at build time, the page says the chat is not set up.
+The page calls one AWS Lambda (`server/`), which checks the password and streams the answer. Without `VITE_CHAT_URL` at build time, the page says the chat is not set up.
 
 Claude Opus 4.6 on Bedrock does not accept API version `2026-10-21`, so `@anthropic-ai/sdk` and `@anthropic-ai/bedrock-sdk` stay pinned to their last 0.x releases. Moving to Claude Opus 4.7 or later lifts this.
 

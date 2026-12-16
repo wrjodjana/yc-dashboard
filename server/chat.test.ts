@@ -1,9 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { ContentBlock, Message, MessageCreateParamsBase, MessageStreamEvent, StopReason } from "@anthropic-ai/sdk/resources/messages";
+import type { ContentBlock, Message, MessageCreateParamsBase, MessageStreamEvent, SearchResultBlockParam, StopReason } from "@anthropic-ai/sdk/resources/messages";
 import { describe, expect, it } from "vitest";
 import type { ChatEvent } from "../src/lib/askProtocol.ts";
 import { MODEL, answer, errorMessage, handle, hashPassword, parseRequest, passwordMatches, type SearchFn, type StreamFn } from "./chat.ts";
-import { toSearchResults } from "./search.ts";
 
 const HASH = hashPassword("open sesame");
 const ask = (text: string) => ({ role: "user" as const, content: text });
@@ -31,7 +30,7 @@ const textEvents = (index: number, ...parts: string[]): MessageStreamEvent[] =>
   parts.map((text) => ({ type: "content_block_delta", index, delta: { type: "text_delta", text } }) as MessageStreamEvent);
 
 const toolUse = (id: string, query: unknown, name = "web_search") => ({ type: "tool_use", id, name, input: { query } }) as ContentBlock;
-const page = (url: string) => toSearchResults([{ url, title: "Page", text: "Some facts." }]);
+const page = (url: string): SearchResultBlockParam[] => [{ type: "search_result", source: url, title: "Page", content: [{ type: "text", text: "Some facts." }], citations: { enabled: true } }];
 const noSearch: SearchFn = async () => {
   throw new Error("search was not expected");
 };
@@ -89,15 +88,25 @@ describe("answer", () => {
   it("streams a plain answer and returns it as the new messages", async () => {
     const content = [{ type: "text", text: "Hello there", citations: null }] as ContentBlock[];
     const { stream, calls } = fakeStream([{ events: textEvents(0, "Hello", " there"), content, stopReason: "end_turn" }]);
-    const events = await collect(answer({ stream, search: noSearch }, [ask("hi")]));
+    const events = await collect(answer({ stream }, [ask("hi")]));
     expect(events).toEqual([
       { type: "text", text: "Hello" },
       { type: "text", text: " there" },
       { type: "done", messages: [{ role: "assistant", content }], stopReason: "end_turn" },
     ]);
-    expect(calls[0]).toMatchObject({ model: MODEL, thinking: { type: "adaptive" }, tools: [{ name: "web_search" }] });
+    expect(calls[0]).toMatchObject({ model: MODEL, thinking: { type: "adaptive" } });
+    expect(calls[0]).not.toHaveProperty("tools");
     expect(calls[0]).not.toHaveProperty("cache_control");
+    expect(JSON.stringify(calls[0]!.system)).toContain("You cannot search the web.");
     expect(calls[0]!.messages).toEqual([{ role: "user", content: "hi" }]);
+  });
+
+  it("offers the search tool only when a search service is connected", async () => {
+    const content = [{ type: "text", text: "Hi", citations: null }] as ContentBlock[];
+    const { stream, calls } = fakeStream([{ events: [], content, stopReason: "end_turn" }]);
+    await collect(answer({ stream, search: noSearch }, [ask("hi")]));
+    expect(calls[0]).toMatchObject({ tools: [{ name: "web_search" }] });
+    expect(JSON.stringify(calls[0]!.system)).toContain("Use web search");
   });
 
   it("runs the searches Claude asks for and sends the pages back", async () => {
@@ -160,22 +169,6 @@ describe("answer", () => {
     const turns = Array.from({ length: 8 }, (_, i) => ({ events: [], content: [toolUse(`t${i}`, 7)], stopReason: "tool_use" as const }));
     const events = await collect(answer({ stream: fakeStream(turns).stream, search: noSearch }, [ask("hi")]));
     expect(events.at(-1)).toMatchObject({ type: "error" });
-  });
-});
-
-describe("toSearchResults", () => {
-  it("turns web results into citable search results and drops empty ones", () => {
-    expect(
-      toSearchResults([
-        { url: "https://a.com/", title: "A", text: " Facts ", publishedAt: new Date("2026-11-02T10:00:00Z") },
-        { url: "https://b.com/", text: "More" },
-        { url: "https://c.com/", text: "  " },
-        { title: "No url", text: "x" },
-      ]),
-    ).toEqual([
-      { type: "search_result", source: "https://a.com/", title: "A (2026-11-02)", content: [{ type: "text", text: "Facts" }], citations: { enabled: true } },
-      { type: "search_result", source: "https://b.com/", title: "https://b.com/", content: [{ type: "text", text: "More" }], citations: { enabled: true } },
-    ]);
   });
 });
 

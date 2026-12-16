@@ -149,7 +149,7 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
       <header className="view-header">
         <div className="view-heading">
           <h1>Ask</h1>
-          <p className="muted">Add companies, then ask Claude what you want to decide. It reads their YC records and searches the web.</p>
+          <p className="muted">Add companies, then ask Claude what you want to decide. It reads their YC records.</p>
         </div>
         {!empty && (
           <button type="button" className="button" disabled={Boolean(pending)} onClick={() => (chatStore.set(NO_CHAT), setError(null))}>
