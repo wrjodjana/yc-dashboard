@@ -16,7 +16,8 @@ export const handler = awslambda.streamifyResponse(async (event: LambdaFunctionU
 
   if (!reply.events) {
     const out = awslambda.HttpResponseStream.from(responseStream, { statusCode: reply.status, headers: { "content-type": "application/json" } });
-    out.end(JSON.stringify({ error: reply.error }));
+    out.write(JSON.stringify({ error: reply.error }));
+    out.end();
     return;
   }
 
