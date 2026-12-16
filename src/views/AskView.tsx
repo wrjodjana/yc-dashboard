@@ -234,6 +234,11 @@ function Composer({ companies, docked, value, onChange, onSend, onStop, busy }: 
   const ref = useRef<HTMLTextAreaElement>(null);
   const [, open] = useOpenCompany();
   const [showAll, setShowAll] = useState(false);
+  const removeAll = () => {
+    contextStore.set([]);
+    setShowAll(false);
+    ref.current?.focus();
+  };
   const hidden = showAll ? 0 : Math.max(0, companies.length - SHOWN_CHIPS);
   useEffect(() => {
     const el = ref.current;
@@ -282,6 +287,13 @@ function Composer({ companies, docked, value, onChange, onSend, onStop, busy }: 
                 <li>
                   <button type="button" className="chips-more" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
                     {showAll ? "Show fewer" : `${hidden} more`}
+                  </button>
+                </li>
+              )}
+              {companies.length > 1 && (
+                <li>
+                  <button type="button" className="chips-more" aria-label="Remove all companies from the chat" onClick={removeAll}>
+                    Remove all
                   </button>
                 </li>
               )}

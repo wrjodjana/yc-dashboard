@@ -64,7 +64,7 @@ test("companies added as context reach Claude once, and the answer shows with it
   const picker = page.getByRole("combobox", { name: "Add a company to the chat" });
   await picker.fill("ClaimGl");
   await page.getByRole("option", { name: /ClaimGlide/ }).click();
-  await expect(page.getByRole("region", { name: "Companies in this chat" }).getByRole("listitem")).toHaveText([/Taiga$/, /ClaimGlide$/, ""]);
+  await expect(page.getByRole("region", { name: "Companies in this chat" }).getByRole("listitem")).toHaveText([/Taiga$/, /ClaimGlide$/, "Remove all", ""]);
 
   await page.getByLabel("Question").fill("Who does Taiga sell to?");
   await page.getByRole("button", { name: "Send" }).click();
@@ -123,4 +123,13 @@ test("a failed answer can be tried again, and the compare page sends its compani
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.locator(".exchange .markdown")).toHaveText("Done now.");
   await expect(page.getByRole("alert")).toHaveCount(0);
+
+  const removeAll = page.getByRole("button", { name: "Remove all companies from the chat" });
+  await removeAll.click();
+  await expect(page.getByRole("region", { name: "Companies in this chat" }).getByRole("listitem")).toHaveCount(1);
+  await expect(removeAll).toHaveCount(0);
+  await expect(page.getByLabel("Question")).toBeFocused();
+  await page.getByLabel("Question").fill("Which groups grew the most?");
+  await page.getByLabel("Question").press("Enter");
+  await expect(page.locator(".exchange").nth(1).locator(".context-note")).toHaveText("Removed Taiga, ClaimGlide");
 });
