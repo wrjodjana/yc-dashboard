@@ -4,8 +4,8 @@ import { errorMessage, handle, hashPassword } from "./chat.ts";
 import { liveDeps } from "./deps.ts";
 
 const PORT = 8787;
-const password = process.env.CHAT_PASSWORD ?? "localhost";
-const deps = { ...liveDeps(), passwordHash: hashPassword(password) };
+const live = liveDeps();
+const deps = { ...live, passwordHash: live.passwordHash || hashPassword("localhost") };
 const cors = { "access-control-allow-origin": "http://localhost:5173", "access-control-allow-headers": "authorization,content-type" };
 const sse = (event: ChatEvent) => `data: ${JSON.stringify(event)}\n\n`;
 
@@ -29,4 +29,4 @@ createServer(async (req, res) => {
     res.write(sse({ type: "error", message: errorMessage(error) }));
   }
   res.end();
-}).listen(PORT, "127.0.0.1", () => process.stdout.write(`Chat server on http://localhost:${PORT}/ with the password "${password}"\n`));
+}).listen(PORT, "127.0.0.1", () => process.stdout.write(`Chat server on http://localhost:${PORT}/ with ${live.passwordHash ? "the password of PASSWORD_SHA256" : 'the password "localhost"'}\n`));

@@ -47,11 +47,12 @@ npm run data   # fetch and embed; about 3 minutes the first time, then seconds
 npm run dev
 ```
 
-To run the chat locally, sign in to AWS and start its server, then point the site at it. The password is `localhost`.
+To run the chat locally, sign in to AWS and start its server, then point the site at it. This uses the password of the live chat; without `PASSWORD_SHA256`, the password is `localhost`.
 
 ```sh
-eval "$(aws configure export-credentials --format env)"
-AWS_REGION=us-west-2 npm run chat:dev
+export AWS_REGION=us-west-2
+export PASSWORD_SHA256=$(aws lambda get-function-configuration --function-name yc-chat-chat --query Environment.Variables.PASSWORD_SHA256 --output text)
+npm run chat:dev
 VITE_CHAT_URL=http://localhost:8787/ npm run dev   # in a second terminal
 ```
 
