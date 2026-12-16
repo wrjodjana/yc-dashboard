@@ -76,3 +76,9 @@ export const StopIcon = () => (
     <rect x="4" y="4" width="8" height="8" rx="1.5" />
   </svg>
 );
+
+export const PlusIcon = () => (
+  <svg {...base} aria-hidden>
+    <path d="M8 3v10M3 8h10" />
+  </svg>
+);

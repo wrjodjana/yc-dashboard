@@ -13,7 +13,13 @@ Live: https://wrjodjana.github.io/yc-dashboard/
 
 ## Ask (chat)
 
-The Ask page lets people with the password chat with Claude (Opus 4.6 on Amazon Bedrock) about the companies they add. Claude does not search the web yet: the Lambda can run searches for Claude, but no search service is connected. Records of new companies go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
+The Ask page lets people with the password research and compare companies with Claude (Opus 4.6 on Amazon Bedrock). Claude gets an overview of every batch, industry and group, and looks up the rest itself:
+
+- `find_companies`, `read_companies` and `rank_groups` read the same `dataset.json` as the live site, reloaded every hour.
+- `read_yc_profile` reads a company's YC page live: founders, year founded, news, jobs and launch posts.
+- `read_website` reads pages on a company's own website. It opens only public addresses.
+
+Claude does not search the rest of the web: no search service is connected, so funding numbers come only from YC news and company websites. Records of companies added by the user go into the next question, so the chat history only grows. The chat and its companies stay in the browser.
 
 The page calls one AWS Lambda (`server/`), which checks the password and streams the answer. Without `VITE_CHAT_URL` at build time, the page says the chat is not set up.
 
@@ -39,6 +45,14 @@ GitHub Actions deploys to GitHub Pages on every push to `main` and every day at 
 npm ci
 npm run data   # fetch and embed; about 3 minutes the first time, then seconds
 npm run dev
+```
+
+To run the chat locally, sign in to AWS and start its server, then point the site at it. The password is `localhost`.
+
+```sh
+eval "$(aws configure export-credentials --format env)"
+AWS_REGION=us-west-2 npm run chat:dev
+VITE_CHAT_URL=http://localhost:8787/ npm run dev   # in a second terminal
 ```
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run e2e`.

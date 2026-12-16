@@ -15,6 +15,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "data": "tsx scripts/build-data.ts",
+    "chat:dev": "tsx server/dev.ts",
     "chat:build": "tsx server/build.ts",
     "chat:hash": "tsx server/hash.ts",
     "chat:deploy": "npm run chat:build && sam deploy --template-file server/template.yaml --capabilities CAPABILITY_IAM --resolve-s3"

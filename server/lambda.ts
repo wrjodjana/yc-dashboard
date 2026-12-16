@@ -1,9 +1,9 @@
-import { AnthropicBedrock } from "@anthropic-ai/bedrock-sdk";
 import type { LambdaFunctionURLEvent } from "aws-lambda";
 import type { ChatEvent } from "../src/lib/askProtocol.ts";
 import { errorMessage, handle } from "./chat.ts";
+import { liveDeps } from "./deps.ts";
 
-const client = new AnthropicBedrock();
+const deps = liveDeps();
 
 const sse = (event: ChatEvent) => `data: ${JSON.stringify(event)}\n\n`;
 
@@ -11,7 +11,7 @@ export const handler = awslambda.streamifyResponse(async (event: LambdaFunctionU
   const body = event.isBase64Encoded ? Buffer.from(event.body ?? "", "base64").toString("utf8") : (event.body ?? "");
   const reply = handle(
     { method: event.requestContext.http.method, authorization: event.headers.authorization, body },
-    { stream: (params) => client.messages.stream(params), passwordHash: process.env.PASSWORD_SHA256 ?? "" },
+    deps,
   );
 
   if (!reply.events) {

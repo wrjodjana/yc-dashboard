@@ -2,8 +2,15 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { ContentBlock, Message, MessageCreateParamsBase, MessageStreamEvent, SearchResultBlockParam, StopReason } from "@anthropic-ai/sdk/resources/messages";
 import { describe, expect, it } from "vitest";
 import type { ChatEvent } from "../src/lib/askProtocol.ts";
-import { MODEL, answer, errorMessage, handle, hashPassword, parseRequest, passwordMatches, type SearchFn, type StreamFn } from "./chat.ts";
+import { MODEL, answer, errorMessage, handle, hashPassword, parseRequest, passwordMatches, type StreamFn } from "./chat.ts";
+import { DashboardError, buildDashboard } from "./dashboard.ts";
+import type { SearchFn } from "./tools.ts";
 
+const dashboard = async () => buildDashboard({ builtAt: "2026-12-01", batches: ["W26"], upcoming: null, industries: [], groups: [], companies: [] });
+const readPage = async () => {
+  throw new Error("no page was expected");
+};
+const base = { dashboard, readPage };
 const HASH = hashPassword("open sesame");
 const ask = (text: string) => ({ role: "user" as const, content: text });
 
@@ -73,7 +80,7 @@ describe("parseRequest", () => {
 });
 
 describe("handle", () => {
-  const deps = { stream: fakeStream([]).stream, search: noSearch, passwordHash: HASH };
+  const deps = { ...base, stream: fakeStream([]).stream, search: noSearch, passwordHash: HASH };
   const body = JSON.stringify({ messages: [ask("hi")] });
 
   it("checks the method, then the password, then the body", () => {
@@ -88,24 +95,25 @@ describe("answer", () => {
   it("streams a plain answer and returns it as the new messages", async () => {
     const content = [{ type: "text", text: "Hello there", citations: null }] as ContentBlock[];
     const { stream, calls } = fakeStream([{ events: textEvents(0, "Hello", " there"), content, stopReason: "end_turn" }]);
-    const events = await collect(answer({ stream }, [ask("hi")]));
+    const events = await collect(answer({ ...base, stream }, [ask("hi")]));
     expect(events).toEqual([
       { type: "text", text: "Hello" },
       { type: "text", text: " there" },
       { type: "done", messages: [{ role: "assistant", content }], stopReason: "end_turn" },
     ]);
     expect(calls[0]).toMatchObject({ model: MODEL, thinking: { type: "adaptive" } });
-    expect(calls[0]).not.toHaveProperty("tools");
+    expect(calls[0]!.tools!.map((t) => "name" in t && t.name)).toEqual(["find_companies", "read_companies", "rank_groups", "read_yc_profile", "read_website"]);
+    expect(calls[0]).not.toHaveProperty("tool_choice");
     expect(calls[0]).not.toHaveProperty("cache_control");
-    expect(JSON.stringify(calls[0]!.system)).toContain("You cannot search the web.");
+    expect(JSON.stringify(calls[0]!.system)).toContain("You cannot search the web beyond YC profiles and company websites.");
     expect(calls[0]!.messages).toEqual([{ role: "user", content: "hi" }]);
   });
 
   it("offers the search tool only when a search service is connected", async () => {
     const content = [{ type: "text", text: "Hi", citations: null }] as ContentBlock[];
     const { stream, calls } = fakeStream([{ events: [], content, stopReason: "end_turn" }]);
-    await collect(answer({ stream, search: noSearch }, [ask("hi")]));
-    expect(calls[0]).toMatchObject({ tools: [{ name: "web_search" }] });
+    await collect(answer({ ...base, stream, search: noSearch }, [ask("hi")]));
+    expect(calls[0]).toHaveProperty("tools.5.name", "web_search");
     expect(JSON.stringify(calls[0]!.system)).toContain("Use web search");
   });
 
@@ -118,7 +126,7 @@ describe("answer", () => {
     ]);
     const queries: string[] = [];
     const search: SearchFn = async (q) => (queries.push(q), q.includes("rivals") ? [] : page("https://a.com/"));
-    const events = await collect(answer({ stream, search }, [ask("hi")]));
+    const events = await collect(answer({ ...base, stream, search }, [ask("hi")]));
 
     const results = [
       { type: "tool_result", tool_use_id: "t1", content: page("https://a.com/") },
@@ -127,8 +135,8 @@ describe("answer", () => {
     expect(queries).toEqual(["dental market", "dental rivals"]);
     expect(events).toEqual([
       { type: "text", text: "Checking." },
-      { type: "search", query: "dental market" },
-      { type: "search", query: "dental rivals" },
+      { type: "step", name: "web_search", input: { query: "dental market" } },
+      { type: "step", name: "web_search", input: { query: "dental rivals" } },
       { type: "text", text: "Done" },
       { type: "done", messages: [{ role: "assistant", content: first }, { role: "user", content: results }, { role: "assistant", content: second }], stopReason: "end_turn" },
     ]);
@@ -138,8 +146,8 @@ describe("answer", () => {
     expect(last[0]!.cache_control).toBeUndefined();
   });
 
-  it("answers bad calls, failed searches and searches past the limit with an error result", async () => {
-    const calls = [toolUse("bad", 5), toolUse("other", "x", "calculator"), ...Array.from({ length: 7 }, (_, i) => toolUse(`s${i}`, `q${i}`))];
+  it("answers bad calls, failed searches and reads past the limit with an error result", async () => {
+    const calls = [toolUse("bad", 5), toolUse("other", "x", "calculator"), ...Array.from({ length: 24 }, (_, i) => toolUse(`s${i}`, `q${i}`))];
     const { stream, calls: sent } = fakeStream([
       { events: [], content: calls, stopReason: "tool_use" },
       { events: [], content: [], stopReason: "end_turn" },
@@ -148,27 +156,20 @@ describe("answer", () => {
       if (q === "q0") throw new Error("down");
       return page(`https://x.com/${q}`);
     };
-    const events = await collect(answer({ stream, search }, [ask("hi")]));
-    expect(events.filter((e) => e.type === "search")).toHaveLength(6);
+    const events = await collect(answer({ ...base, stream, search }, [ask("hi")]));
+    expect(events.filter((e) => e.type === "step")).toHaveLength(24);
     const results = sent[1]!.messages.at(-1)!.content as { tool_use_id: string; is_error?: boolean; content: unknown }[];
-    expect(results.map((r) => [r.tool_use_id, Boolean(r.is_error)])).toEqual([
-      ["bad", true],
-      ["other", true],
-      ["s0", true],
-      ["s1", false],
-      ["s2", false],
-      ["s3", false],
-      ["s4", false],
-      ["s5", false],
-      ["s6", true],
-    ]);
-    expect(results.at(-1)!.content).toBe("Search limit reached. Answer with what you have.");
+    expect(results.filter((r) => r.is_error).map((r) => r.tool_use_id)).toEqual(["bad", "other", "s0", "s23"]);
+    expect(results.at(-1)!.content).toBe("Reading limit reached. Answer with what you have.");
   });
 
-  it("gives up after too many rounds", async () => {
-    const turns = Array.from({ length: 8 }, (_, i) => ({ events: [], content: [toolUse(`t${i}`, 7)], stopReason: "tool_use" as const }));
-    const events = await collect(answer({ stream: fakeStream(turns).stream, search: noSearch }, [ask("hi")]));
-    expect(events.at(-1)).toMatchObject({ type: "error" });
+  it("makes Claude answer without tools in the last round", async () => {
+    const turns: Turn[] = Array.from({ length: 9 }, (_, i) => ({ events: [], content: [toolUse(`t${i}`, 7)], stopReason: "tool_use" }));
+    turns.push({ events: textEvents(0, "Enough"), content: [{ type: "text", text: "Enough", citations: null }] as ContentBlock[], stopReason: "end_turn" });
+    const { stream, calls } = fakeStream(turns);
+    const events = await collect(answer({ ...base, stream }, [ask("hi")]));
+    expect(calls.map((c) => c.tool_choice?.type)).toEqual([...Array(9).fill(undefined), "none"]);
+    expect(events.at(-1)).toMatchObject({ type: "done", stopReason: "end_turn" });
   });
 });
 
@@ -178,6 +179,7 @@ describe("errorMessage", () => {
     expect(errorMessage(apiError(429))).toMatch(/Try again in a minute/);
     expect(errorMessage(apiError(400))).toMatch(/Start a new chat/);
     expect(errorMessage(apiError(529))).toMatch(/not available now/);
+    expect(errorMessage(new DashboardError("x"))).toMatch(/dashboard data did not load/);
     expect(errorMessage(new Error("boom"))).toMatch(/went wrong/);
   });
 });

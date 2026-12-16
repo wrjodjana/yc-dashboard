@@ -1,16 +1,15 @@
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { ChatIcon, CloseIcon, SearchIcon, SendIcon, StopIcon } from "../components/icons";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { CompanyPicker } from "../components/CompanyPicker";
+import { Exchange } from "../components/Exchange";
+import { Focus } from "../components/Focus";
+import { ChatIcon, CloseIcon, SendIcon, StopIcon } from "../components/icons";
 import { Logo } from "../components/Logo";
 import {
   CHAT_URL,
   ChatError,
-  MAX_CONTEXT,
   NO_CHAT,
   chatStore,
   contextStore,
-  hostOf,
   keyStore,
   turnAnswers,
   sendChat,
@@ -18,13 +17,15 @@ import {
   userTurn,
   type Answer,
   type Asked,
+  type Step,
 } from "../lib/ask";
 import { useIndex } from "../lib/data";
 import { useLocalStore } from "../lib/localStore";
+import { number } from "../lib/labels";
 import { useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 
-type Pending = { turn: Asked; text: string; searches: string[] };
+type Pending = { turn: Asked; text: string; steps: Step[] };
 
 export function AskView() {
   const password = useLocalStore(keyStore);
@@ -61,7 +62,7 @@ function Unlock({ wrong = false }: { wrong?: boolean }) {
       <form className="unlock" onSubmit={submit}>
         <ChatIcon size={22} />
         <h1>Ask</h1>
-        <p className="muted">Chat with Claude about the companies here. Enter the password you were given.</p>
+        <p className="muted">Research and compare the companies here with Claude. Enter the password you were given.</p>
         <input type="password" className="field" aria-label="Password" placeholder="Password" autoComplete="current-password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus />
         {wrong && <p className="error-text">That password did not work.</p>}
         <button type="submit" className="button primary" disabled={!value.trim()}>
@@ -81,25 +82,14 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
   const [error, setError] = useState<{ message: string; question: string } | null>(null);
   const [draft, setDraft] = useState(initialDraft);
   const abort = useRef<AbortController | null>(null);
-  const end = useRef<HTMLDivElement>(null);
-  const stick = useRef(true);
+  const thread = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
 
-  useEffect(() => {
-    const main = end.current?.closest(".main");
-    if (!main) return;
-    const onScroll = () => {
-      stick.current = main.scrollHeight - main.scrollTop - main.clientHeight < 120;
-    };
-    main.addEventListener("scroll", onScroll, { passive: true });
-    return () => main.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const main = end.current?.closest(".main");
-    if (main && stick.current) main.scrollTop = main.scrollHeight;
-  }, [chat.turns.length, pending, error]);
+  const count = chat.turns.length + (pending ? 1 : 0);
+  useLayoutEffect(() => {
+    if (count > 0) thread.current?.querySelector(".exchange:last-of-type")?.scrollIntoView({ block: "start" });
+  }, [count]);
 
   const answers = useMemo(() => turnAnswers(chat), [chat]);
 
@@ -110,14 +100,13 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
     const messages = [...chat.messages, message];
     const controller = new AbortController();
     abort.current = controller;
-    stick.current = true;
     setError(null);
     setDraft("");
-    setPending({ turn, text: "", searches: [] });
+    setPending({ turn, text: "", steps: [] });
     try {
       for await (const event of sendChat(messages, password, controller.signal)) {
         if (event.type === "text") setPending((p) => p && { ...p, text: p.text + event.text });
-        else if (event.type === "search") setPending((p) => p && { ...p, searches: [...p.searches, event.query] });
+        else if (event.type === "step") setPending((p) => p && { ...p, text: "", steps: [...p.steps, { name: event.name, input: event.input }] });
         else if (event.type === "error") throw new ChatError(event.message);
         else if (event.stopReason === "refusal") throw new ChatError("Claude declined to answer this. Try asking it another way.");
         else {
@@ -142,229 +131,110 @@ function Chat({ password, initialDraft, onWrongPassword }: { password: string; i
     }
   };
 
-  const empty = chat.turns.length === 0 && !pending;
+  const exchanges: { turn: Asked; answer: Answer; streaming: boolean }[] = chat.turns.map((turn, i) => ({ turn, answer: answers[i]!, streaming: false }));
+  if (pending) exchanges.push({ turn: pending.turn, answer: { text: pending.text, sources: [], steps: pending.steps }, streaming: true });
+  const started = exchanges.length > 0;
 
-  return (
-    <div className="view ask">
-      <header className="view-header">
+  const composer = <Composer companies={companies} docked={started} value={draft} onChange={setDraft} onSend={() => send(draft)} onStop={() => abort.current?.abort()} busy={Boolean(pending)} />;
+  const failure = error && (
+    <div className="notice error" role="alert">
+      <span>{error.message}</span>
+      <button type="button" className="button" onClick={() => send(error.question)}>
+        Try again
+      </button>
+    </div>
+  );
+
+  if (!started) {
+    return (
+      <div className="view ask">
         <div className="view-heading">
-          <h1>Ask</h1>
-          <p className="muted">Add companies, then ask Claude what you want to decide. It reads their YC records.</p>
+          <h1>Ask about any YC company</h1>
+          <p className="ask-intro">
+            Claude knows all {number.format(index.dataset.companies.length)} companies on this dashboard, and reads founders, news and websites live.
+          </p>
         </div>
-        {!empty && (
-          <button type="button" className="button" disabled={Boolean(pending)} onClick={() => (chatStore.set(NO_CHAT), setError(null))}>
-            New chat
-          </button>
-        )}
-      </header>
-
-      <ContextBar companies={companies} />
-
-      <div className="thread" aria-live="polite">
-        {empty && <Starters companies={companies} onPick={send} />}
-        {chat.turns.map((turn, i) => (
-          <Exchange key={i} turn={turn} answer={answers[i]!} />
-        ))}
-        {pending && <Exchange turn={pending.turn} answer={{ text: pending.text, sources: [], searches: pending.searches }} streaming />}
-        {error && (
-          <div className="notice error" role="alert">
-            <span>{error.message}</span>
-            <button type="button" className="button" onClick={() => send(error.question)}>
-              Try again
-            </button>
-          </div>
-        )}
-        <div ref={end} />
+        {composer}
+        {failure}
+        <Focus companies={companies} />
+        <Starters companies={companies} onPick={send} />
       </div>
+    );
+  }
 
-      <Composer value={draft} onChange={setDraft} onSend={() => send(draft)} onStop={() => abort.current?.abort()} busy={Boolean(pending)} />
-    </div>
-  );
-}
-
-function ContextBar({ companies }: { companies: Company[] }) {
-  const [, open] = useOpenCompany();
   return (
-    <section className="context-bar" aria-label="Companies in this chat">
-      <ul className="chip-list">
-        {companies.map((c) => (
-          <li key={c.id} className="context-chip">
-            <button type="button" className="context-chip-name" onClick={() => open(c.slug)}>
-              <Logo src={c.logo} name={c.name} size={18} />
-              {c.name}
-            </button>
-            <button type="button" className="context-chip-remove" aria-label={`Remove ${c.name} from the chat`} onClick={() => toggleContext(c.id)}>
-              <CloseIcon />
-            </button>
-          </li>
+    <div className="view ask started">
+      <header className="ask-header">
+        <h1>Ask</h1>
+        <button type="button" className="link-button" disabled={Boolean(pending)} onClick={() => (chatStore.set(NO_CHAT), setError(null))}>
+          New chat
+        </button>
+      </header>
+      <div className="thread" aria-live="polite" ref={thread}>
+        {exchanges.map((e, i) => (
+          <Exchange key={i} {...e} />
         ))}
-        <li>
-          <CompanyPicker chosen={companies} />
-        </li>
-      </ul>
-      {companies.length === 0 && <p className="muted small">No companies yet. You can still ask general questions.</p>}
-    </section>
+        {failure}
+      </div>
+      {composer}
+    </div>
   );
 }
 
-function CompanyPicker({ chosen }: { chosen: Company[] }) {
-  const index = useIndex();
-  const [q, setQ] = useState("");
-  const [active, setActive] = useState(0);
-  const [focused, setFocused] = useState(false);
-  const listId = useId();
-  const full = chosen.length >= MAX_CONTEXT;
-  const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    if (!needle) return [];
-    const taken = new Set(chosen.map((c) => c.id));
-    const all = index.dataset.companies.filter((c) => !taken.has(c.id));
-    const byName = all.filter((c) => c.name.toLowerCase().includes(needle));
-    const byLine = all.filter((c) => !byName.includes(c) && c.oneLiner.toLowerCase().includes(needle));
-    return [...byName.sort((a, b) => Number(!a.name.toLowerCase().startsWith(needle)) - Number(!b.name.toLowerCase().startsWith(needle))), ...byLine].slice(0, 8);
-  }, [q, chosen, index]);
+type Starter = { label: string; question: string };
 
-  const pick = (c: Company) => {
-    toggleContext(c.id);
-    setQ("");
-    setActive(0);
-  };
-
-  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    const target = results[active];
-    if (e.key === "ArrowDown") setActive((a) => Math.min(a + 1, results.length - 1));
-    else if (e.key === "ArrowUp") setActive((a) => Math.max(a - 1, 0));
-    else if (e.key === "Enter" && target) pick(target);
-    else if (e.key === "Escape") setQ("");
-    else return;
-    e.preventDefault();
-  };
-
-  return (
-    <div className="picker">
-      <label className="picker-field">
-        <SearchIcon />
-        <input
-          type="text"
-          role="combobox"
-          aria-expanded={focused && results.length > 0}
-          aria-controls={listId}
-          aria-activedescendant={results[active] ? `${listId}-${results[active].id}` : undefined}
-          aria-label="Add a company to the chat"
-          placeholder={full ? `Up to ${MAX_CONTEXT} companies` : "Add a company"}
-          disabled={full}
-          value={q}
-          onChange={(e) => (setQ(e.target.value), setActive(0))}
-          onKeyDown={onKey}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-        />
-      </label>
-      {focused && results.length > 0 && (
-        <ul className="picker-panel" role="listbox" id={listId}>
-          {results.map((c, i) => (
-            <li
-              key={c.id}
-              id={`${listId}-${c.id}`}
-              role="option"
-              aria-selected={i === active}
-              className="picker-option"
-              onMouseEnter={() => setActive(i)}
-              onMouseDown={(e) => (e.preventDefault(), pick(c))}
-            >
-              <Logo src={c.logo} name={c.name} size={20} />
-              <span>
-                <strong>{c.name}</strong> <span className="muted">{c.batch}</span>
-                <span className="picker-line">{c.oneLiner}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+function starters(companies: Company[]): Starter[] {
+  const [a, b] = companies;
+  if (!a) {
+    return [
+      { label: "Momentum", question: "Which groups grew the most over the last three batches?" },
+      { label: "Gaps", question: "Which groups have few companies but a large market?" },
+      { label: "Founders", question: "Who founded the voice AI companies in the latest batch?" },
+      { label: "Head to head", question: "Compare the three closest rivals in dental." },
+    ];
+  }
+  if (!b) {
+    return [
+      { label: "Profile", question: `What does ${a.name} do, who buys it, and who runs it?` },
+      { label: "Founders", question: `Who founded ${a.name}, and what did they do before?` },
+      { label: "Funding", question: `What is public about ${a.name}'s funding and traction?` },
+      { label: "Rivals", question: `Who competes with ${a.name}, inside and outside YC?` },
+      { label: "New market", question: `Which other market could ${a.name} sell to, and what would change?` },
+    ];
+  }
+  const them = companies.length === 2 ? `${a.name} and ${b.name}` : "these companies";
+  return [
+    { label: "Side by side", question: `Compare ${them}: product, buyer, pricing, team and traction.` },
+    { label: "Founders", question: `Compare the founders of ${them}. Who fits their market best?` },
+    { label: "Overlap", question: `Where do ${them} compete directly, and where do they not?` },
+    { label: "Best bet", question: `Which of ${them} would you back, and why?` },
+  ];
 }
 
 function Starters({ companies, onPick }: { companies: Company[]; onPick: (q: string) => void }) {
-  const [a, b] = companies;
-  const prompts = !a
-    ? ["Which YC groups look most crowded, and which have room?", "What kinds of AI agents did the latest batch fund?"]
-    : !b
-      ? [`What if ${a.name} sold to a different market? Name the best two and why.`, `Who competes with ${a.name} outside YC?`, `What is the biggest risk for ${a.name}, and how would you test it fast?`]
-      : [`Compare ${companies.length === 2 ? `${a.name} and ${b.name}` : "these companies"}: who they sell to, how they make money, and their moat.`, "Which one would you back, and why?", `What if ${a.name} used ${b.name}'s go-to-market?`];
   return (
-    <div className="starters">
-      <p className="muted small">Try one of these</p>
-      <ul>
-        {prompts.map((p) => (
-          <li key={p}>
-            <button type="button" className="starter" onClick={() => onPick(p)}>
-              {p}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="starters" aria-label="Starting points">
+      {starters(companies).map((s) => (
+        <li key={s.label}>
+          <button type="button" onClick={() => onPick(s.question)}>
+            <span className="starter-label">{s.label}</span>
+            <span>{s.question}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function Exchange({ turn, answer, streaming = false }: { turn: Asked; answer: Answer; streaming?: boolean }) {
-  return (
-    <article className="exchange">
-      <div className="question">
-        {(turn.added.length > 0 || turn.removed.length > 0) && (
-          <p className="context-note">
-            {turn.added.length > 0 && <>Added {turn.added.join(", ")}</>}
-            {turn.added.length > 0 && turn.removed.length > 0 && " · "}
-            {turn.removed.length > 0 && <>Removed {turn.removed.join(", ")}</>}
-          </p>
-        )}
-        <p className="bubble">{turn.question}</p>
-      </div>
-      <div className="answer" aria-busy={streaming}>
-        {answer.searches.length > 0 && (
-          <p className="searches">
-            <SearchIcon />
-            <span>
-              Searched {answer.searches.map((s, i) => (
-                <span key={i}>
-                  {i > 0 && " · "}“{s}”
-                </span>
-              ))}
-            </span>
-          </p>
-        )}
-        {answer.text ? (
-          <div className="markdown">
-            <Markdown remarkPlugins={[remarkGfm]} components={{ a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>
-              {answer.text}
-            </Markdown>
-          </div>
-        ) : (
-          streaming && <p className="thinking">{answer.searches.length ? "Reading results…" : "Thinking…"}</p>
-        )}
-        {answer.sources.length > 0 && (
-          <details className="sources">
-            <summary>{answer.sources.length === 1 ? "1 source" : `${answer.sources.length} sources`}</summary>
-            <ol>
-              {answer.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noreferrer">
-                    {s.title}
-                  </a>
-                  {s.title !== hostOf(s.url) && <span className="muted"> {hostOf(s.url)}</span>}
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-      </div>
-    </article>
-  );
-}
+const SHOWN_CHIPS = 4;
 
-function Composer({ value, onChange, onSend, onStop, busy }: { value: string; onChange: (v: string) => void; onSend: () => void; onStop: () => void; busy: boolean }) {
+type ComposerProps = { companies: Company[]; docked: boolean; value: string; onChange: (v: string) => void; onSend: () => void; onStop: () => void; busy: boolean };
+
+function Composer({ companies, docked, value, onChange, onSend, onStop, busy }: ComposerProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const [, open] = useOpenCompany();
+  const [showAll, setShowAll] = useState(false);
+  const hidden = showAll ? 0 : Math.max(0, companies.length - SHOWN_CHIPS);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -372,36 +242,65 @@ function Composer({ value, onChange, onSend, onStop, busy }: { value: string; on
     el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
   }, [value]);
   return (
-    <form
-      className="composer"
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSend();
-      }}
-    >
-      <textarea
-        ref={ref}
-        rows={1}
-        aria-label="Question"
-        placeholder="Ask about these companies…"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-            e.preventDefault();
-            if (!busy) onSend();
-          }
+    <div className={`composer${docked ? " docked" : ""}`}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!busy) onSend();
         }}
-      />
-      {busy ? (
-        <button type="button" className="send" aria-label="Stop" onClick={onStop}>
-          <StopIcon />
-        </button>
-      ) : (
-        <button type="submit" className="send" aria-label="Send" disabled={!value.trim()}>
-          <SendIcon />
-        </button>
-      )}
-    </form>
+      >
+        <textarea
+          ref={ref}
+          rows={1}
+          autoFocus
+          aria-label="Question"
+          placeholder={companies.length === 1 ? `Ask about ${companies[0]!.name}` : companies.length ? "Ask about these companies" : "Ask about a company, a group or a trend"}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              if (!busy) onSend();
+            }
+          }}
+        />
+        <div className="composer-row">
+          <section aria-label="Companies in this chat">
+            <ul>
+              {companies.slice(hidden).map((c) => (
+                <li key={c.id} className="context-chip">
+                  <button type="button" className="context-chip-name" onClick={() => open(c.slug)}>
+                    <Logo src={c.logo} name={c.name} size={16} />
+                    {c.name}
+                  </button>
+                  <button type="button" className="context-chip-remove" aria-label={`Remove ${c.name} from the chat`} onClick={() => toggleContext(c.id)}>
+                    <CloseIcon />
+                  </button>
+                </li>
+              ))}
+              {companies.length > SHOWN_CHIPS && (
+                <li>
+                  <button type="button" className="chips-more" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+                    {showAll ? "Show fewer" : `${hidden} more`}
+                  </button>
+                </li>
+              )}
+              <li>
+                <CompanyPicker chosen={companies} up={docked} />
+              </li>
+            </ul>
+          </section>
+          {busy ? (
+            <button type="button" className="send" aria-label="Stop" onClick={onStop}>
+              <StopIcon />
+            </button>
+          ) : (
+            <button type="submit" className="send" aria-label="Send" disabled={!value.trim()}>
+              <SendIcon />
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
   );
 }

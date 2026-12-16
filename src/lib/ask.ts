@@ -1,8 +1,8 @@
 import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import type { ChatEvent } from "./askProtocol";
+import { companyRecord } from "./companyRecord";
 import type { Index } from "./data";
 import { industryOf } from "./data";
-import { FORM_LABEL, batchName } from "./labels";
 import { createLocalStore } from "./localStore";
 import type { Company } from "./types";
 
@@ -51,20 +51,7 @@ export function addContext(ids: number[]): void {
 }
 
 export function record(index: Index, c: Company): string {
-  const group = index.group.get(c.group);
-  const lines = [
-    `<company name="${c.name}" batch="${batchName(c.batch)}">`,
-    `One-liner: ${c.oneLiner}`,
-    c.description && `Description: ${c.description}`,
-    group && `Group: ${industryOf(index, c).name} / ${group.name} - ${group.why}`,
-    `Form: ${FORM_LABEL[c.form]}`,
-    `Team: ${c.teamSize ?? "unknown"}; location: ${c.location || "unknown"}; status: ${c.status}${c.isHiring ? ", hiring" : ""}`,
-    c.tags.length > 0 && `Tags: ${c.tags.join(", ")}`,
-    c.website && `Website: ${c.website}`,
-    `YC profile: ${c.ycUrl}`,
-    "</company>",
-  ];
-  return lines.filter(Boolean).join("\n");
+  return companyRecord(c, index.group.get(c.group), industryOf(index, c).name);
 }
 
 export function userTurn(index: Index, question: string, context: number[], sent: number[]): { message: MessageParam; turn: Asked } {
@@ -81,31 +68,57 @@ export function userTurn(index: Index, question: string, context: number[], sent
 }
 
 export type Source = { url: string; title: string };
-export type Answer = { text: string; sources: Source[]; searches: string[] };
+export type Step = { name: string; input: unknown };
+export type Answer = { text: string; sources: Source[]; steps: Step[] };
 
 export function readAnswer(messages: MessageParam[]): Answer {
   const sources = new Map<string, Source>();
-  const searches: string[] = [];
-  const parts: string[] = [];
+  const steps: Step[] = [];
+  let text = "";
   for (const message of messages) {
     if (message.role !== "assistant") continue;
-    if (typeof message.content === "string") {
-      parts.push(message.content);
-      continue;
-    }
-    let text = "";
-    for (const block of message.content) {
+    const blocks = typeof message.content === "string" ? [{ type: "text" as const, text: message.content }] : message.content;
+    let part = "";
+    for (const block of blocks) {
       if (block.type === "text") {
-        text += block.text;
+        part += block.text;
         for (const c of block.citations ?? []) if (c.type === "search_result_location" && !sources.has(c.source)) sources.set(c.source, { url: c.source, title: c.title || hostOf(c.source) });
-      } else if (block.type === "tool_use" && block.name === "web_search") {
-        const query = (block.input as { query?: unknown } | null)?.query;
-        if (typeof query === "string") searches.push(query);
+      } else if (block.type === "tool_use") {
+        steps.push({ name: block.name, input: block.input });
       }
     }
-    if (text.trim()) parts.push(text.trim());
+    if (part.trim()) text = part.trim();
   }
-  return { text: parts.join("\n\n"), sources: [...sources.values()], searches };
+  return { text, sources: [...sources.values()], steps };
+}
+
+export function describeStep(index: Index, { name, input }: Step): string {
+  const args = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
+  const named = (slug: unknown) => index.bySlug.get(String(slug))?.name ?? String(slug);
+  switch (name) {
+    case "find_companies": {
+      const place = index.group.get(String(args.group))?.name ?? index.industry.get(String(args.industry))?.name;
+      if (args.query) return `Searched ${place ?? "all companies"} for “${String(args.query)}”`;
+      return place ? `Listed the companies in ${place}` : "Filtered all companies";
+    }
+    case "read_companies":
+      return `Read the records of ${Array.isArray(args.slugs) ? args.slugs.map(named).join(", ") : "companies"}`;
+    case "rank_groups":
+      return args.compared_to ? "Ranked groups by growth" : "Ranked groups by size";
+    case "read_yc_profile":
+      return `Read the YC profile of ${named(args.slug)}`;
+    case "read_website":
+      return `Read ${hostOf(index.bySlug.get(String(args.slug))?.website ?? String(args.slug))}${typeof args.path === "string" && args.path !== "/" ? args.path : ""}`;
+    case "web_search":
+      return `Searched the web for “${String(args.query)}”`;
+    default:
+      return "Looked something up";
+  }
+}
+
+export function mentioned(index: Index, text: string): Company[] {
+  const slugs = new Set([...text.matchAll(/\]\(company:([^)\s]+)\)/g)].map((m) => m[1]!));
+  return [...slugs].flatMap((slug) => index.bySlug.get(slug) ?? []);
 }
 
 export function turnAnswers(chat: Chat): Answer[] {

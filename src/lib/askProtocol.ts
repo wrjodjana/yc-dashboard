@@ -4,7 +4,7 @@ export type ChatRequest = { messages: MessageParam[] };
 
 export type ChatEvent =
   | { type: "text"; text: string }
-  | { type: "search"; query: string }
+  | { type: "step"; name: string; input: unknown }
   | { type: "done"; messages: MessageParam[]; stopReason: StopReason | null }
   | { type: "error"; message: string };
 

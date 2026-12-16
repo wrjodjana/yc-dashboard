@@ -5,37 +5,26 @@ import type {
   MessageCreateParamsBase,
   MessageParam,
   MessageStreamEvent,
-  SearchResultBlockParam,
   ToolResultBlockParam,
   ToolUseBlock,
 } from "@anthropic-ai/sdk/resources/messages";
 import { MAX_BODY_BYTES, type ChatEvent, type ChatRequest } from "../src/lib/askProtocol.ts";
+import { DashboardError, type Dashboard } from "./dashboard.ts";
+import type { ReadPage } from "./pages.ts";
 import { systemPrompt } from "./prompt.ts";
+import { ToolInputError, chatTools, type ChatTool, type SearchFn } from "./tools.ts";
 
 export const MODEL = "global.anthropic.claude-opus-4-6-v1";
 const MAX_MESSAGES = 400;
-const MAX_ROUNDS = 8;
-const MAX_SEARCHES = 6;
+const MAX_ROUNDS = 10;
+const MAX_READS = 24;
 
 export type ChatStream = AsyncIterable<MessageStreamEvent> & { finalMessage(): Promise<Message> };
 export type StreamFn = (params: MessageCreateParamsBase) => ChatStream;
-export type SearchFn = (query: string) => Promise<SearchResultBlockParam[]>;
-export type Deps = { stream: StreamFn; search?: SearchFn };
+export type Deps = { stream: StreamFn; dashboard: () => Promise<Dashboard>; readPage: ReadPage; search?: SearchFn };
 
 export type HttpRequest = { method: string; authorization: string | undefined; body: string };
 export type Reply = { status: number; events?: AsyncIterable<ChatEvent>; error?: string };
-
-export const SEARCH_TOOL = {
-  name: "web_search",
-  description:
-    "Search the web for current facts the company records do not hold: market size, competitors, pricing, regulation, funding, news. Returns ranked pages with a text extract each. Use a short, specific query; search again with a different query when the results miss.",
-  input_schema: {
-    type: "object" as const,
-    properties: { query: { type: "string", description: "The search query, a few words." } },
-    required: ["query"],
-    additionalProperties: false,
-  },
-};
 
 export function hashPassword(password: string): string {
   return createHash("sha256").update(password, "utf8").digest("hex");
@@ -74,62 +63,63 @@ function withCacheBreakpoint(messages: MessageParam[]): MessageParam[] {
   return [...messages.slice(0, -1), { ...last, content: blocks } as MessageParam];
 }
 
-export function requestParams(messages: MessageParam[], search: boolean): MessageCreateParamsBase {
+export function requestParams(messages: MessageParam[], overview: string, tools: ChatTool[], last: boolean): MessageCreateParamsBase {
   return {
     model: MODEL,
     max_tokens: 32000,
-    system: [{ type: "text", text: systemPrompt(search), cache_control: { type: "ephemeral" } }],
+    system: [
+      { type: "text", text: systemPrompt(tools.some((t) => t.definition.name === "web_search")) },
+      { type: "text", text: overview, cache_control: { type: "ephemeral" } },
+    ],
     thinking: { type: "adaptive" },
-    output_config: { effort: "high" },
-    ...(search ? { tools: [SEARCH_TOOL] } : {}),
+    output_config: { effort: "medium" },
+    tools: tools.map((t) => t.definition),
+    ...(last ? { tool_choice: { type: "none" as const } } : {}),
     messages: withCacheBreakpoint(messages),
   };
 }
 
-async function runSearch(search: SearchFn | undefined, call: ToolUseBlock, allowed: boolean): Promise<ToolResultBlockParam> {
-  const query = (call.input as { query?: unknown } | null)?.query;
-  if (!search || call.name !== SEARCH_TOOL.name || typeof query !== "string" || !query.trim()) {
-    return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Unknown tool or missing query." };
-  }
-  if (!allowed) return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "Search limit reached. Answer with what you have." };
+async function runTool(tool: ChatTool | undefined, call: ToolUseBlock, allowed: boolean): Promise<ToolResultBlockParam> {
+  const failed = (content: string): ToolResultBlockParam => ({ type: "tool_result", tool_use_id: call.id, is_error: true, content });
+  if (!tool) return failed(`There is no tool named ${call.name}.`);
+  if (!allowed) return failed("Reading limit reached. Answer with what you have.");
   try {
-    const results = await search(query);
-    return { type: "tool_result", tool_use_id: call.id, content: results.length ? results : "No results. Try another query." };
+    return { type: "tool_result", tool_use_id: call.id, content: await tool.run(call.input) };
   } catch (error) {
+    if (error instanceof ToolInputError) return failed(error.message);
     console.error(error);
-    return { type: "tool_result", tool_use_id: call.id, is_error: true, content: "The search failed. Try again or answer without it." };
+    return failed("This page could not be read. Answer without it and say so.");
   }
 }
 
 export async function* answer(deps: Deps, messages: MessageParam[]): AsyncGenerator<ChatEvent> {
+  const dashboard = await deps.dashboard();
+  const tools = chatTools(dashboard, deps.readPage, deps.search);
   const added: MessageParam[] = [];
-  let searches = 0;
-  for (let round = 0; round < MAX_ROUNDS; round++) {
-    const response = deps.stream(requestParams([...messages, ...added], Boolean(deps.search)));
+  let reads = 0;
+  for (let round = 1; ; round++) {
+    const response = deps.stream(requestParams([...messages, ...added], dashboard.overview, tools, round >= MAX_ROUNDS));
     for await (const event of response) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta") yield { type: "text", text: event.delta.text };
     }
     const message = await response.finalMessage();
     added.push({ role: "assistant", content: message.content });
     const calls = message.content.filter((b): b is ToolUseBlock => b.type === "tool_use");
-    if (message.stop_reason !== "tool_use" || calls.length === 0) {
+    if (message.stop_reason !== "tool_use" || calls.length === 0 || round >= MAX_ROUNDS) {
       yield { type: "done", messages: added, stopReason: message.stop_reason };
       return;
     }
     const planned = calls.map((call) => {
-      const query = (call.input as { query?: unknown } | null)?.query;
-      const allowed = Boolean(deps.search) && call.name === SEARCH_TOOL.name && typeof query === "string" && searches < MAX_SEARCHES;
-      if (allowed) searches++;
-      return { call, query, allowed };
+      const tool = tools.find((t) => t.definition.name === call.name);
+      return { call, tool, allowed: !tool?.readsWeb || ++reads <= MAX_READS };
     });
-    for (const p of planned) if (p.allowed && typeof p.query === "string") yield { type: "search", query: p.query };
-    const results = await Promise.all(planned.map((p) => runSearch(deps.search, p.call, p.allowed)));
-    added.push({ role: "user", content: results });
+    for (const { call, tool, allowed } of planned) if (tool && allowed) yield { type: "step", name: call.name, input: call.input };
+    added.push({ role: "user", content: await Promise.all(planned.map((p) => runTool(p.tool, p.call, p.allowed))) });
   }
-  yield { type: "error", message: "Claude kept searching for too long. Ask a narrower question." };
 }
 
 export function errorMessage(error: unknown): string {
+  if (error instanceof DashboardError) return "The dashboard data did not load. Try again in a minute.";
   if (error instanceof Anthropic.RateLimitError) return "Too many questions at once. Try again in a minute.";
   if (error instanceof Anthropic.APIError && error.status === 400) return "Claude could not read this chat. Start a new chat.";
   if (error instanceof Anthropic.APIError && error.status !== undefined && error.status >= 500) return "Claude is not available now. Try again soon.";

@@ -1,6 +1,6 @@
 import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 import { describe, expect, it } from "vitest";
-import { NO_CHAT, parseChat, parseIds, readAnswer, readEvents, record, turnAnswers, userTurn } from "./ask";
+import { NO_CHAT, describeStep, mentioned, parseChat, parseIds, readAnswer, readEvents, record, turnAnswers, userTurn } from "./ask";
 import { buildIndex } from "./data";
 import { createLocalStore } from "./localStore";
 import type { Company, Dataset } from "./types";
@@ -44,7 +44,7 @@ describe("record", () => {
   it("gives Claude every useful fact about the company", () => {
     expect(record(index, base)).toBe(
       [
-        '<company name="Acme" batch="Winter 2026">',
+        '<company name="Acme" slug="acme" batch="Winter 2026">',
         "One-liner: AI agents for dental billing",
         "Description: Acme automates insurance claims for dental clinics.",
         "Group: Healthcare / Dental - They sell to dental clinics.",
@@ -85,7 +85,7 @@ describe("userTurn", () => {
 });
 
 describe("readAnswer", () => {
-  it("joins the text of every step and lists each searched page once", () => {
+  it("keeps the final text, the steps before it, and each cited page once", () => {
     const cite = (source: string, title: string | null) => ({ type: "search_result_location", source, title, cited_text: "", search_result_index: 0, start_block_index: 0, end_block_index: 1 });
     const messages = [
       { role: "assistant", content: [{ type: "text", text: "Let me check." }, { type: "tool_use", id: "t1", name: "web_search", input: { query: "dental billing market" } }] },
@@ -100,8 +100,8 @@ describe("readAnswer", () => {
       },
     ] as MessageParam[];
     expect(readAnswer(messages)).toEqual({
-      text: "Let me check.\n\nThe market is large.",
-      searches: ["dental billing market"],
+      text: "The market is large.",
+      steps: [{ name: "web_search", input: { query: "dental billing market" } }],
       sources: [
         { url: "https://www.a.com/x", title: "A report" },
         { url: "https://b.org/", title: "b.org" },
@@ -119,13 +119,32 @@ describe("readAnswer", () => {
       ],
       sent: [],
     };
-    expect(turnAnswers(chat).map((a) => a.text)).toEqual(["a1", "searching\n\na2"]);
+    expect(turnAnswers(chat).map((a) => a.text)).toEqual(["a1", "a2"]);
+  });
+});
+
+describe("describeStep", () => {
+  it("says in plain words what Claude looked at", () => {
+    const say = (name: string, input: unknown) => describeStep(index, { name, input });
+    expect(say("find_companies", { query: "claims" })).toBe("Searched all companies for “claims”");
+    expect(say("find_companies", { group: "dental" })).toBe("Listed the companies in Dental");
+    expect(say("read_companies", { slugs: ["acme", "beta"] })).toBe("Read the records of Acme, Beta");
+    expect(say("read_yc_profile", { slug: "acme" })).toBe("Read the YC profile of Acme");
+    expect(say("read_website", { slug: "acme", path: "/pricing" })).toBe("Read acme.dev/pricing");
+    expect(say("rank_groups", { batches: ["W26"], compared_to: ["F25"] })).toBe("Ranked groups by growth");
+    expect(say("other", null)).toBe("Looked something up");
+  });
+});
+
+describe("mentioned", () => {
+  it("finds the known companies linked in an answer, once each", () => {
+    expect(mentioned(index, "[Acme](company:acme), [Beta](company:beta), [Acme](company:acme), [X](company:nope), [Dental](group:dental)").map((c) => c.name)).toEqual(["Acme", "Beta"]);
   });
 });
 
 describe("readEvents", () => {
   it("reads events split across chunks in any place", async () => {
-    const wire = 'data: {"type":"text","text":"Hi"}\n\ndata: {"type":"search","query":"q"}\n\ndata: {"type":"text","text":"!"}\n\n';
+    const wire = 'data: {"type":"text","text":"Hi"}\n\ndata: {"type":"step","name":"find_companies","input":{"query":"q"}}\n\ndata: {"type":"text","text":"!"}\n\n';
     const bytes = new TextEncoder().encode(wire);
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
@@ -137,7 +156,7 @@ describe("readEvents", () => {
     for await (const e of readEvents(body)) events.push(e);
     expect(events).toEqual([
       { type: "text", text: "Hi" },
-      { type: "search", query: "q" },
+      { type: "step", name: "find_companies", input: { query: "q" } },
       { type: "text", text: "!" },
     ]);
   });

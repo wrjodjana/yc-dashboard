@@ -10,13 +10,13 @@ const sse = (...events: object[]) => events.map((e) => `data: ${JSON.stringify(e
 
 const answer = (text: string) =>
   sse(
-    { type: "search", query: "dental billing market" },
+    { type: "step", name: "read_yc_profile", input: { slug: "taiga" } },
     { type: "text", text },
     {
       type: "done",
       stopReason: "end_turn",
       messages: [
-        { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "web_search", input: { query: "dental billing market" } }] },
+        { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "read_yc_profile", input: { slug: "taiga" } }] },
         { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: [] }] },
         {
           role: "assistant",
@@ -45,7 +45,7 @@ async function unlock(page: Page, password = PASSWORD) {
 }
 
 test("companies added as context reach Claude once, and the answer shows with its sources", async ({ page }) => {
-  const requests = await fakeChat(page, (body) => answer(body.messages.length === 1 ? "**Taiga** sells to clinics." : "Vets pay less per claim."));
+  const requests = await fakeChat(page, (body) => answer(body.messages.length === 1 ? "[Taiga](company:taiga) beats [ClaimGlide](company:claimglide) in [RCM](group:rcm). [Ghost](company:ghost)" : "Vets pay less per claim."));
 
   await page.goto("./healthcare/rcm?company=taiga");
   await page.getByRole("complementary", { name: "Taiga details" }).getByRole("button", { name: "Chat", exact: true }).click();
@@ -54,7 +54,7 @@ test("companies added as context reach Claude once, and the answer shows with it
   await rail.getByRole("link", { name: /^Ask/ }).click();
 
   await unlock(page, "wrong password");
-  await page.getByRole("button", { name: /^Compare|^Which one|^What if|^Who competes|^What is the biggest/ }).first().waitFor();
+  await expect(page.getByRole("region", { name: "Taiga in focus" })).toBeVisible();
   await page.getByLabel("Question").fill("Who does Taiga sell to?");
   await page.getByLabel("Question").press("Enter");
   await expect(page.getByText("That password did not work.")).toBeVisible();
@@ -69,11 +69,15 @@ test("companies added as context reach Claude once, and the answer shows with it
   await page.getByLabel("Question").fill("Who does Taiga sell to?");
   await page.getByRole("button", { name: "Send" }).click();
   const thread = page.locator(".exchange");
-  await expect(thread.locator(".bubble")).toHaveText("Who does Taiga sell to?");
+  await expect(thread.locator(".question")).toHaveText("Who does Taiga sell to?");
   await expect(thread.locator(".context-note")).toHaveText("Added Taiga, ClaimGlide");
-  await expect(thread.locator(".markdown strong")).toHaveText("Taiga");
-  await expect(thread.locator(".searches")).toContainText("“dental billing market”");
-  await thread.getByText("1 source").click();
+  await expect(thread.locator(".markdown")).toHaveText("Taiga beats ClaimGlide in RCM. Ghost");
+  await expect(thread.locator(".steps")).toContainText("Read the YC profile of Taiga");
+  await expect(thread.locator(".markdown").getByRole("link", { name: "RCM" })).toHaveAttribute("href", /\/yc-dashboard\/healthcare\/rcm/);
+  await expect(thread.getByRole("link", { name: "Open side by side" })).toHaveAttribute("href", /\/compare\?.*cmp=\d+%2C\d+/);
+  await thread.getByRole("button", { name: "ClaimGlide" }).click();
+  await expect(page.getByRole("complementary", { name: "ClaimGlide details" })).toBeVisible();
+  await page.getByRole("button", { name: "Close details" }).click();
   await expect(thread.getByRole("link", { name: "Billing report 2026" })).toHaveAttribute("href", "https://example.com/report");
 
   const first = requests.at(-1)!.postDataJSON() as Sent;
@@ -113,7 +117,7 @@ test("a failed answer can be tried again, and the compare page sends its compani
   await unlock(page);
 
   await expect(page.getByRole("region", { name: "Companies in this chat" })).toHaveText(/Taiga.*ClaimGlide/);
-  await page.getByRole("button", { name: /^Compare Taiga and ClaimGlide/ }).click();
+  await page.getByRole("button", { name: /Compare Taiga and ClaimGlide/ }).click();
   await expect(page.getByRole("alert")).toHaveText(/Claude is not available now/);
   await expect(page.locator(".exchange")).toHaveCount(0);
   await page.getByRole("button", { name: "Try again" }).click();
