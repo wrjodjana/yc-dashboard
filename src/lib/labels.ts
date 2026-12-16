@@ -6,9 +6,9 @@ export const FORM_LABEL: Record<Form, string> = {
   infra: "Infra / API",
   app: "Software",
   marketplace: "Marketplace",
-  hardware: "Hardware",
+  hardware: "Physical product",
   bio: "Bio",
-  service: "AI-native service",
+  service: "Service",
 };
 
 export const FORM_HINT: Record<Form, string> = {
@@ -17,9 +17,9 @@ export const FORM_HINT: Record<Form, string> = {
   infra: "APIs, models, data and infrastructure for builders",
   app: "Software products and platforms",
   marketplace: "Two-sided marketplaces and exchanges",
-  hardware: "Robots, devices, chips, factories, energy",
+  hardware: "Robots, devices, chips, energy, food and consumer goods",
   bio: "Drugs, diagnostics and wet-lab science",
-  service: "Firms that sell the outcome, run mostly by AI",
+  service: "Firms that sell the outcome, such as clinics, lenders and schools",
 };
 
 export const FORMS = Object.keys(FORM_LABEL) as Form[];

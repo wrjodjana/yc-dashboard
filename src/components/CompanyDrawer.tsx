@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { MAX_CONTEXT, contextStore, toggleContext } from "../lib/ask";
 import { useIndex, industryOf } from "../lib/data";
 import { useLocalStore } from "../lib/localStore";
-import { FORM_HINT, FORM_LABEL, batchName } from "../lib/labels";
+import { FORM_HINT, FORM_LABEL, batchName, number } from "../lib/labels";
 import { useCompare, useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 import { CloseIcon, GlobeIcon } from "./icons";
@@ -82,7 +82,7 @@ function DrawerBody({ company: c, onClose }: { company: Company; onClose: () => 
           </div>
           <div>
             <dt>Team</dt>
-            <dd>{c.teamSize ?? "–"}</dd>
+            <dd>{c.teamSize === null ? "–" : number.format(c.teamSize)}</dd>
           </div>
           <div>
             <dt>Status</dt>

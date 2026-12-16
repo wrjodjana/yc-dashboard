@@ -2,6 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { readFilters, writeFilters, type Filters } from "./filters";
 import { SHARE_KEYS } from "./saved";
+import type { Period } from "./years";
 
 export function useFilters(): [Filters, (next: Partial<Filters>) => void] {
   const [params, setParams] = useSearchParams();
@@ -12,6 +13,17 @@ export function useFilters(): [Filters, (next: Partial<Filters>) => void] {
   );
   return [filters, update];
 }
+
+export function usePickPeriod(): (period: Period) => void {
+  const [filters, update] = useFilters();
+  return (p) => {
+    if (p.isYear) return update({ years: { from: p.year, to: p.year }, batches: [] });
+    const [batch] = p.batches;
+    update({ batches: filters.batches.includes(batch!) ? filters.batches.filter((b) => b !== batch) : [...filters.batches, batch!] });
+  };
+}
+
+export const periodQuery = (p: Period): Record<string, string | null> => (p.isYear ? { years: p.id, batch: null } : { batch: p.id });
 
 export function useLinkTo(): (path: string, extra?: Record<string, string | null>) => string {
   const [params] = useSearchParams();

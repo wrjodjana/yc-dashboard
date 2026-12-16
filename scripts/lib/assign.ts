@@ -25,7 +25,7 @@ export function centroids(ids: number[], vectors: Float32Array[], assignments: A
   return sums;
 }
 
-export function place(ids: number[], vectors: Float32Array[], assignments: Assignments): Placement[] {
+export function place(ids: number[], vectors: Float32Array[], assignments: Assignments, isKnown: (index: number) => boolean = () => true): Placement[] {
   const known = ids.map((id, i) => (assignments[id] ? i : -1)).filter((i) => i >= 0);
   const groups = [...centroids(ids, vectors, assignments)].sort(([a], [b]) => a.localeCompare(b));
   return ids.map((id, i) => {
@@ -37,7 +37,7 @@ export function place(ids: number[], vectors: Float32Array[], assignments: Assig
       .slice(0, 3);
     const form = vote(nearest(vectors, i, FORM_NEIGHBOURS, known), (j) => assignments[ids[j]!]!.form)?.label ?? "app";
     const best = candidates[0];
-    const group = best && best.score >= MIN_MATCH ? best.group : REVIEW_GROUP;
+    const group = best && best.score >= MIN_MATCH && isKnown(i) ? best.group : REVIEW_GROUP;
     return { group, form, suggested: true, score: best?.score ?? 0, candidates };
   });
 }

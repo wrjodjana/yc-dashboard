@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CompanyTable } from "../components/CompanyTable";
-import { Logo } from "../components/Logo";
 import { SaveButton } from "../components/SaveButton";
+import { TileLogos } from "../components/TileLogos";
 import { useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
 import { number } from "../lib/labels";
@@ -52,16 +52,12 @@ export function IndustryView() {
               <span className="group-tile-count">{companies.length}</span>
             </span>
             <span className="why">{group.why}</span>
-            <span className="logos">
-              {companies.slice(0, 5).map((c) => (
-                <Logo key={c.id} src={c.logo} name={c.name} size={20} />
-              ))}
-            </span>
+            <TileLogos companies={companies} />
           </Link>
         ))}
       </div>
       <h2 className="section-title">All companies</h2>
-      <CompanyTable companies={shown} showGroup />
+      <CompanyTable companies={shown} showGroup query={filters.q} />
     </div>
   );
 }

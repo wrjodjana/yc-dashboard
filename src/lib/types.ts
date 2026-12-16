@@ -2,6 +2,8 @@ export type BatchCode = `${"W" | "X" | "S" | "F"}${number}`;
 
 export type Form = "agent" | "copilot" | "infra" | "app" | "marketplace" | "hardware" | "bio" | "service";
 
+export type Status = "Active" | "Inactive" | "Acquired" | "Public";
+
 export type Company = {
   id: number;
   slug: string;
@@ -15,7 +17,7 @@ export type Company = {
   teamSize: number | null;
   location: string;
   isHiring: boolean;
-  status: "Active" | "Inactive" | "Acquired" | "Public";
+  status: Status;
   ycIndustry: string;
   tags: string[];
   group: string;
@@ -35,6 +37,8 @@ export type Industry = {
   id: string;
   name: string;
 };
+
+export type Descriptions = Record<string, string>;
 
 export type Dataset = {
   builtAt: string;

@@ -21,7 +21,7 @@ export function parseBatch(slug: string): Batch | null {
   const year = Number(match[2]);
   return {
     slug,
-    code: `${season.code}${year % 100}` as BatchCode,
+    code: `${season.code}${String(year % 100).padStart(2, "0")}` as BatchCode,
     label: `${season.name[0]!.toUpperCase()}${season.name.slice(1)} ${year}`,
     start: new Date(Date.UTC(year, season.startMonth, 1)),
   };
@@ -29,7 +29,7 @@ export function parseBatch(slug: string): Batch | null {
 
 export type FeedBatch = { slug: string; count: number };
 
-export type BatchWindow = { batches: Batch[]; upcoming: Batch | null };
+export type BatchList = { batches: Batch[]; upcoming: Batch | null };
 
 function nextSlug(b: Batch): string {
   const i = SEASONS.findIndex((s) => s.code === b.code[0]);
@@ -37,12 +37,11 @@ function nextSlug(b: Batch): string {
   return `${SEASONS[(i + 1) % SEASONS.length]!.name}-${year}`;
 }
 
-export function batchWindow(feed: FeedBatch[], now: Date, count: number): BatchWindow {
+export function allBatches(feed: FeedBatch[], now: Date): BatchList {
   const started = feed
     .map((f) => parseBatch(f.slug))
     .filter((b): b is Batch => b !== null && b.start <= now)
-    .sort((a, b) => a.start.getTime() - b.start.getTime())
-    .slice(-count);
+    .sort((a, b) => a.start.getTime() - b.start.getTime());
   const last = started.at(-1);
   const next = last && feed.find((f) => f.slug === nextSlug(last) && f.count > 0);
   const upcoming = next ? parseBatch(next.slug) : null;

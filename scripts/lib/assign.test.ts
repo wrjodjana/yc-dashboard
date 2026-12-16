@@ -26,3 +26,8 @@ test("a weak match goes to review instead of a group", () => {
   expect(got[1]).toMatchObject({ group: REVIEW_GROUP, suggested: true });
   expect(got[1]!.candidates).toEqual([{ group: "a", score: expect.closeTo(0, 5) }]);
 });
+
+test("a company that does not say what it does goes to review, even when its name is close", () => {
+  const got = place([1, 2], [v(1, 0), v(1, 0)], { "1": { group: "a", form: "agent" } }, (i) => i !== 1);
+  expect(got[1]!.group).toBe(REVIEW_GROUP);
+});

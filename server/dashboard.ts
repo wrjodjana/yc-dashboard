@@ -1,9 +1,10 @@
 import { companyRecord } from "../src/lib/companyRecord.ts";
 import { FORM_LABEL, FORMS, batchName } from "../src/lib/labels.ts";
-import type { Company, Dataset, Group } from "../src/lib/types.ts";
+import type { BatchCode, Company, Dataset, Group } from "../src/lib/types.ts";
+import { yearOf, yearsIn } from "../src/lib/years.ts";
 
 const MAX_AGE = 60 * 60 * 1000;
-const REVIEW: Group = { id: "needs-review", industry: "needs-review", name: "Needs review", why: "New companies that do not match any group well yet." };
+const REVIEW: Group = { id: "needs-review", industry: "needs-review", name: "Needs review", why: "Companies that match no group well, or that YC lists without saying what they do." };
 
 export type Dashboard = {
   companies: Company[];
@@ -12,7 +13,7 @@ export type Dashboard = {
   groupOf: (c: Company) => Group;
   industryName: (id: string) => string;
   groups: Group[];
-  batches: string[];
+  batches: BatchCode[];
   overview: string;
 };
 
@@ -47,22 +48,28 @@ export function buildDashboard(dataset: Dataset): Dashboard {
 }
 
 function overview(dataset: Dataset, groupOf: (c: Company) => Group, groups: Group[], industries: Map<string, string>): string {
-  const perBatch = (companies: Company[]) => dataset.batches.map((b) => companies.filter((c) => c.batch === b).length).join(" ");
+  const years = yearsIn(dataset.batches);
+  const perYear = (companies: Company[]) => {
+    const counts = new Map<number, number>();
+    for (const c of companies) counts.set(yearOf(c.batch), (counts.get(yearOf(c.batch)) ?? 0) + 1);
+    return years.map((y) => counts.get(y) ?? 0).join(" ");
+  };
   const members = new Map<string, Company[]>();
   for (const c of dataset.companies) members.set(groupOf(c).id, [...(members.get(groupOf(c).id) ?? []), c]);
   const lines = [
     `<dashboard built="${dataset.builtAt.slice(0, 10)}" companies="${dataset.companies.length}">`,
     `Batches, oldest first: ${dataset.batches.map((b) => `${b} = ${batchName(b)}${b === dataset.upcoming ? " (not started, YC is still adding companies)" : ""}`).join("; ")}`,
-    `Companies per batch, in that order: ${perBatch(dataset.companies)}`,
+    `Years: ${years.join(" ")}`,
+    `Companies per year, in that order: ${perYear(dataset.companies)}`,
     `Product forms: ${FORMS.map((f) => `${f} = ${FORM_LABEL[f]} (${dataset.companies.filter((c) => c.form === f).length})`).join("; ")}`,
-    "Each industry lists its groups as: id | name | companies | companies per batch | what they do",
+    "Each industry lists its groups as: id | name | companies | companies per year | what they do",
   ];
   for (const [id, name] of industries) {
     const own = groups.filter((g) => g.industry === id && members.has(g.id));
     const all = own.flatMap((g) => members.get(g.id)!);
     if (!all.length) continue;
-    lines.push(`\n${name} (id ${id}): ${all.length} companies, per batch ${perBatch(all)}`);
-    for (const g of own) lines.push(`${g.id} | ${g.name} | ${members.get(g.id)!.length} | ${perBatch(members.get(g.id)!)} | ${g.why}`);
+    lines.push(`\n${name} (id ${id}): ${all.length} companies, per year ${perYear(all)}`);
+    for (const g of own) lines.push(`${g.id} | ${g.name} | ${members.get(g.id)!.length} | ${perYear(members.get(g.id)!)} | ${g.why}`);
   }
   return [...lines, "</dashboard>"].join("\n");
 }
@@ -81,14 +88,25 @@ function score(d: Dashboard, c: Company, words: string[]): number {
   return words.reduce((sum, word) => sum + Math.max(0, ...folded.map(([text, weight]) => (text.includes(word) ? weight : 0))), 0);
 }
 
+const isYear = (value: string) => /^20\d\d$/.test(value);
+
+function expand(d: Dashboard, values: string[]): { batches: Set<string>; unknown: string[] } {
+  const own = (v: string) => d.batches.filter((b) => (isYear(v) ? yearOf(b) === Number(v) : b === v));
+  return { batches: new Set(values.flatMap(own)), unknown: values.filter((v) => !own(v).length) };
+}
+
+const unknownBatches = (d: Dashboard, unknown: string[]) => `Unknown batches or years: ${unknown.join(", ")}. Use years from ${yearsIn(d.batches).join(", ")} or batches from ${d.batches.join(", ")}.`;
+
 export function findCompanies(d: Dashboard, s: Search): string {
+  const { batches, unknown } = expand(d, s.batches ?? []);
+  if (unknown.length) return unknownBatches(d, unknown);
   const words = fold(s.query ?? "").split(/[^a-z0-9.+]+/).filter((w) => w.length > 1);
   const kept = d.companies.filter((c) => {
     const group = d.groupOf(c);
     return (
       (!s.industry || group.industry === s.industry) &&
       (!s.group || group.id === s.group) &&
-      (!s.batches?.length || s.batches.includes(c.batch)) &&
+      (!batches.size || batches.has(c.batch)) &&
       (!s.forms?.length || s.forms.includes(c.form)) &&
       (!s.status || c.status === s.status) &&
       (s.hiring === undefined || c.isHiring === s.hiring) &&
@@ -113,15 +131,17 @@ export function findCompanies(d: Dashboard, s: Search): string {
 }
 
 export function rankGroups(d: Dashboard, r: { batches: string[]; compared_to?: string[]; industry?: string; order?: "most" | "least"; limit?: number }): string {
-  const unknown = [...r.batches, ...(r.compared_to ?? [])].filter((b) => !d.batches.includes(b));
-  if (unknown.length) return `Unknown batches: ${unknown.join(", ")}. Use ${d.batches.join(", ")}.`;
-  const count = (id: string, batches: string[]) => d.companies.filter((c) => c.group === id && batches.includes(c.batch)).length;
+  const current = expand(d, r.batches);
+  const earlier = expand(d, r.compared_to ?? []);
+  const unknown = [...current.unknown, ...earlier.unknown];
+  if (unknown.length) return unknownBatches(d, unknown);
+  const count = (id: string, batches: Set<string>) => d.companies.filter((c) => c.group === id && batches.has(c.batch)).length;
   const direction = r.order === "least" ? 1 : -1;
   const rows = d.groups
     .filter((g) => !r.industry || g.industry === r.industry)
     .map((g) => {
-      const now = count(g.id, r.batches);
-      const before = r.compared_to ? count(g.id, r.compared_to) : 0;
+      const now = count(g.id, current.batches);
+      const before = r.compared_to ? count(g.id, earlier.batches) : 0;
       return { g, now, before, change: now - before };
     })
     .sort((a, b) => direction * (a.change - b.change) || direction * (a.now - b.now))

@@ -7,12 +7,19 @@ export function dot(a: Float32Array, b: Float32Array): number {
 export type Scored = { index: number; score: number };
 
 export function nearest(vectors: Float32Array[], query: number, k: number, among?: number[]): Scored[] {
-  const pool = among ?? vectors.map((_, i) => i);
-  return pool
-    .filter((i) => i !== query)
-    .map((index) => ({ index, score: dot(vectors[query]!, vectors[index]!) }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, k);
+  const best: Scored[] = [];
+  const size = among?.length ?? vectors.length;
+  for (let n = 0; n < size; n++) {
+    const index = among ? among[n]! : n;
+    if (index === query) continue;
+    const score = dot(vectors[query]!, vectors[index]!);
+    if (best.length === k && score <= best[k - 1]!.score) continue;
+    let at = best.length;
+    while (at > 0 && best[at - 1]!.score < score) at--;
+    best.splice(at, 0, { index, score });
+    if (best.length > k) best.pop();
+  }
+  return best;
 }
 
 export function vote<T extends string>(neighbours: Scored[], labelOf: (index: number) => T): { label: T; score: number } | null {

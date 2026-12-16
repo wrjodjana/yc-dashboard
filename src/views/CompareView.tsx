@@ -3,7 +3,7 @@ import { AskButton } from "../components/AskButton";
 import { Logo } from "../components/Logo";
 import { CloseIcon, GlobeIcon } from "../components/icons";
 import { industryOf, useIndex } from "../lib/data";
-import { FORM_LABEL, batchName } from "../lib/labels";
+import { FORM_LABEL, batchName, number } from "../lib/labels";
 import { useCompare, useLinkTo, useOpenCompany } from "../lib/nav";
 import type { Company } from "../lib/types";
 
@@ -43,7 +43,7 @@ export function CompareView() {
     },
     { label: "Form", render: (c) => <span className={`form form-${c.form}`}>{FORM_LABEL[c.form]}</span> },
     { label: "Batch", render: (c) => batchName(c.batch) },
-    { label: "Team", render: (c) => c.teamSize ?? "–" },
+    { label: "Team", render: (c) => (c.teamSize === null ? "–" : number.format(c.teamSize)) },
     { label: "Location", render: (c) => c.location || "–" },
     { label: "Status", render: (c) => `${c.status}${c.isHiring ? " · Hiring" : ""}` },
     {

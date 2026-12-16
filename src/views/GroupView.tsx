@@ -1,13 +1,14 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BatchBars } from "../components/BatchBars";
 import { CompanyTable } from "../components/CompanyTable";
+import { PeriodBars } from "../components/PeriodBars";
 import { SaveButton } from "../components/SaveButton";
 import { useIndex } from "../lib/data";
 import { matches } from "../lib/filters";
 import { FORM_LABEL, number } from "../lib/labels";
-import { useFilters, useLinkTo } from "../lib/nav";
-import type { BatchCode, Form } from "../lib/types";
+import { useFilters, useLinkTo, usePickPeriod } from "../lib/nav";
+import type { Form } from "../lib/types";
+import { inSpan, periodsOf, yearOf } from "../lib/years";
 import { NotFound } from "./NotFound";
 
 export function GroupView() {
@@ -15,12 +16,16 @@ export function GroupView() {
   const index = useIndex();
   const [filters, update] = useFilters();
   const linkTo = useLinkTo();
+  const pick = usePickPeriod();
   const group = groupId ? index.group.get(groupId) : undefined;
   const industry = industryId ? index.industry.get(industryId) : undefined;
 
   const all = useMemo(() => index.dataset.companies.filter((c) => c.group === groupId), [index, groupId]);
   const shown = useMemo(() => all.filter((c) => matches(c, filters)), [all, filters]);
   const withoutBatch = useMemo(() => all.filter((c) => matches(c, { ...filters, batches: [] })), [all, filters]);
+
+  const { batches, upcoming } = index.dataset;
+  const periods = useMemo(() => periodsOf(batches.filter((b) => inSpan(yearOf(b), filters.years)), upcoming), [batches, upcoming, filters.years]);
 
   const forms = useMemo(() => {
     const counts = new Map<Form, number>();
@@ -44,8 +49,6 @@ export function GroupView() {
   }, [all, index, groupId]);
 
   if (!group || !industry || group.industry !== industry.id) return <NotFound />;
-
-  const toggleBatch = (b: BatchCode) => update({ batches: filters.batches.includes(b) ? filters.batches.filter((x) => x !== b) : [...filters.batches, b] });
 
   return (
     <div className="view">
@@ -73,7 +76,7 @@ export function GroupView() {
           </div>
         </div>
         <div className="view-aside">
-          <BatchBars batches={index.dataset.batches} companies={withoutBatch} active={filters.batches} onToggle={toggleBatch} />
+          <PeriodBars periods={periods} companies={withoutBatch} active={filters.batches} onPick={pick} />
         </div>
       </header>
       {related.length > 0 && (
@@ -86,7 +89,7 @@ export function GroupView() {
           ))}
         </div>
       )}
-      <CompanyTable companies={shown} showGroup={false} showForm={false} />
+      <CompanyTable companies={shown} showGroup={false} showForm={false} query={filters.q} />
     </div>
   );
 }

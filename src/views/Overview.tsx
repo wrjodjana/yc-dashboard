@@ -5,18 +5,14 @@ import { CompanyTable } from "../components/CompanyTable";
 import { Logo } from "../components/Logo";
 import { REVIEW_GROUP, useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
-import { FORM_HINT, FORM_LABEL, FORMS, batchName, batchTitle, number } from "../lib/labels";
-import { useFilters, useLinkTo } from "../lib/nav";
-import type { BatchCode, Company, Group } from "../lib/types";
+import { FORM_HINT, FORM_LABEL, FORMS, batchName, number } from "../lib/labels";
+import { periodQuery, useFilters, useLinkTo, usePickPeriod } from "../lib/nav";
+import type { Company, Form, Group } from "../lib/types";
+import { inSpan, periodsOf, started, trendOf, yearOf, type Period } from "../lib/years";
 
 type Order = "taxonomy" | "size" | "growth";
 
 const sum = (row: number[]) => row.reduce((a, b) => a + b, 0);
-
-function growth(row: number[], started: number): number {
-  const half = Math.floor(started / 2);
-  return sum(row.slice(half, started)) - sum(row.slice(0, half));
-}
 
 export function Overview() {
   const index = useIndex();
@@ -24,35 +20,39 @@ export function Overview() {
   const linkTo = useLinkTo();
   const [order, setOrder] = useState<Order>("taxonomy");
   const peek = usePeek();
-  const { batches, upcoming } = index.dataset;
-  const started = upcoming ? batches.length - 1 : batches.length;
+  const pick = usePickPeriod();
+  const { batches: all, upcoming } = index.dataset;
+  const batches = useMemo(() => all.filter((b) => inSpan(yearOf(b), filters.years) && (!filters.batches.length || filters.batches.includes(b))), [all, filters.years, filters.batches]);
+  const periods = useMemo(() => periodsOf(batches, upcoming), [batches, upcoming]);
+  const begun = useMemo(() => started({ batches, upcoming }), [batches, upcoming]);
 
   const shown = useMemo(() => index.dataset.companies.filter((c) => matches(c, filters)), [index, filters]);
   const cells = useMemo(() => {
     const m = new Map<string, number[]>();
-    const col = new Map(batches.map((b, i) => [b, i]));
+    const col = new Map(periods.flatMap((p, i) => p.batches.map((b) => [b, i] as const)));
     for (const c of shown) {
-      const row = m.get(c.group) ?? batches.map(() => 0);
+      const row = m.get(c.group) ?? periods.map(() => 0);
       row[col.get(c.batch)!]! += 1;
       m.set(c.group, row);
     }
     return m;
-  }, [shown, batches]);
+  }, [shown, periods]);
+  const trend = useMemo(() => trendOf(shown, begun), [shown, begun]);
+  const growth = (g: string) => trend.change.get(g) ?? 0;
 
   const max = Math.max(1, ...[...cells.values()].flat());
-  const rowOf = (g: Group) => cells.get(g.id) ?? batches.map(() => 0);
+  const rowOf = (g: Group) => cells.get(g.id) ?? periods.map(() => 0);
 
   const sections = useMemo(() => {
-    const industries = index.dataset.industries.filter((i) => i.id !== REVIEW_GROUP || cells.has(REVIEW_GROUP));
-    if (order === "taxonomy") return industries.map((i) => ({ title: i.name, href: `/${i.id}`, groups: index.groupsOf.get(i.id) ?? [] }));
-    const all = index.dataset.groups.filter((g) => g.id !== REVIEW_GROUP || cells.has(REVIEW_GROUP));
-    const row = (g: Group) => cells.get(g.id) ?? [];
-    const key = order === "size" ? (g: Group) => sum(row(g)) : (g: Group) => growth(row(g), started);
+    const filled = (groups: Group[]) => groups.filter((g) => cells.has(g.id));
+    if (order === "taxonomy") return index.dataset.industries.map((i) => ({ title: i.name, href: `/${i.id}`, groups: filled(index.groupsOf.get(i.id) ?? []) })).filter((s) => s.groups.length > 0);
+    const all = filled(index.dataset.groups);
+    const key = (g: Group) => (order === "size" ? sum(cells.get(g.id) ?? []) : (trend.change.get(g.id) ?? 0));
     return [{ title: order === "size" ? "All groups, largest first" : "All groups, fastest growing first", href: null, groups: [...all].sort((a, b) => key(b) - key(a) || a.name.localeCompare(b.name)) }];
-  }, [index, order, cells, started]);
+  }, [index, order, cells, trend]);
 
   const busiest = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => sum(b[1]) - sum(a[1]))[0];
-  const rising = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => growth(b[1], started) - growth(a[1], started))[0];
+  const rising = [...cells].filter(([g]) => g !== REVIEW_GROUP).sort((a, b) => growth(b[0]) - growth(a[0]))[0];
 
   return (
     <div className="view">
@@ -60,99 +60,129 @@ export function Overview() {
         <div className="view-heading">
           <h1>What YC companies are building</h1>
           <p className="muted">
-            {batchName(batches[0]!)} to {batchName(batches[started - 1]!)}
-            {upcoming && `, and the first ${batchName(upcoming)} companies`}. Companies sit in stable groups of the same buyer and product. Point at a number to see its companies, and click it to open them.
+            {rangeText(begun.map(batchName), upcoming && batches.includes(upcoming) ? batchName(upcoming) : null)} Companies sit in stable groups of the same buyer and product. {periods[0]?.isYear ? "Click a year to see its batches, or a number to open its companies." : "Point at a number to see its companies, and click it to open them."}
           </p>
         </div>
       </header>
 
-      <div className="kpis">
-        <Kpi label="Companies" value={number.format(shown.length)} note={hasFilters(filters) ? `of ${number.format(index.dataset.companies.length)}` : `${batches.length} batches`} />
-        {busiest && <Kpi label="Largest group" value={index.group.get(busiest[0])!.name} note={`${sum(busiest[1])} companies`} href={linkTo(`/${index.group.get(busiest[0])!.industry}/${busiest[0]}`)} />}
-        {rising && growth(rising[1], started) > 0 && <Kpi label="Fastest growing" value={index.group.get(rising[0])!.name} note={`+${growth(rising[1], started)} in the last ${Math.ceil(started / 2)} batches`} href={linkTo(`/${index.group.get(rising[0])!.industry}/${rising[0]}`)} />}
-      </div>
-
-      <FormMix companies={shown} batches={batches} active={filters.forms} onToggle={(f) => update({ forms: filters.forms.includes(f) ? filters.forms.filter((x) => x !== f) : [...filters.forms, f] })} />
-
-      {filters.q && (
+      {shown.length === 0 ? (
+        <p className="empty-state">No companies match these filters.</p>
+      ) : (
         <>
-          <h2 className="section-title">Companies matching “{filters.q}”</h2>
-          <CompanyTable companies={shown} showGroup />
+          <div className="kpis">
+            <Kpi label="Companies" value={number.format(shown.length)} note={hasFilters(filters) ? `of ${number.format(index.dataset.companies.length)}` : `in ${batches.length} batches`} />
+            {busiest && <Kpi label="Largest group" value={index.group.get(busiest[0])!.name} note={`${sum(busiest[1])} companies`} href={linkTo(`/${index.group.get(busiest[0])!.industry}/${busiest[0]}`)} />}
+            {rising && growth(rising[0]) > 0 && <Kpi label="Fastest growing" value={index.group.get(rising[0])!.name} note={`+${growth(rising[0])} in ${trend.size === 1 ? begun.at(-1) : `the last ${trend.size} batches`}, against the ${trend.size === 1 ? "batch" : trend.size} before`} href={linkTo(`/${index.group.get(rising[0])!.industry}/${rising[0]}`)} />}
+          </div>
+
+          {filters.q && (
+            <>
+              <h2 className="section-title">Companies matching “{filters.q}”</h2>
+              <CompanyTable companies={shown} showGroup query={filters.q} preview />
+            </>
+          )}
+
+          <FormMix companies={shown} periods={periods} onPick={pick} active={filters.forms} onToggle={(f) => update({ forms: filters.forms.includes(f) ? filters.forms.filter((x) => x !== f) : [...filters.forms, f] })} />
+
+          <div className="section-bar">
+            <h2 className="section-title">Groups by {periods[0]?.isYear ? "year" : "batch"}</h2>
+            <div className="segmented" role="group" aria-label="Order groups">
+              {(["taxonomy", "size", "growth"] as Order[]).map((o) => (
+                <button key={o} type="button" aria-pressed={order === o} onClick={() => setOrder(o)}>
+                  {o === "taxonomy" ? "By industry" : o === "size" ? "Largest" : "Fastest growing"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="table-wrap">
+            <table className="heatmap">
+              <thead>
+                <tr>
+                  <th className="hm-name">Group</th>
+                  {periods.map((p) => (
+                    <th key={p.id} className="hm-cell" title={p.title}>
+                      {p.isYear ? (
+                        <button type="button" aria-label={`Show only ${p.id}`} onClick={() => pick(p)}>
+                          <PeriodLabel period={p} />
+                        </button>
+                      ) : (
+                        p.id
+                      )}
+                    </th>
+                  ))}
+                  <th className="hm-total">Total</th>
+                </tr>
+              </thead>
+              {sections.map((s) => (
+                <tbody key={s.title}>
+                  <tr className="hm-section">
+                    <th colSpan={periods.length + 2}>{s.href ? <Link to={linkTo(s.href)}>{s.title}</Link> : s.title}</th>
+                  </tr>
+                  {s.groups.map((g) => {
+                    const row = rowOf(g);
+                    const total = sum(row);
+                    return (
+                      <tr key={g.id}>
+                        <td className="hm-name">
+                          <Link to={linkTo(`/${g.industry}/${g.id}`)} title={g.why}>
+                            {g.name}
+                          </Link>
+                        </td>
+                        {row.map((n, i) => {
+                          const p = periods[i]!;
+                          return (
+                            <td key={p.id} className={`hm-cell${n / max > 0.45 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties}>
+                              {n > 0 && (
+                                <Link
+                                  className="hm-chip"
+                                  to={linkTo(`/${g.industry}/${g.id}`, periodQuery(p))}
+                                  aria-label={`${g.name}, ${periodName(p)}: ${n} ${n === 1 ? "company" : "companies"}`}
+                                  onPointerEnter={(e) => e.pointerType === "mouse" && peek.show(g, p, e.currentTarget)}
+                                  onPointerLeave={peek.hide}
+                                  onFocus={(e) => peek.show(g, p, e.currentTarget, 0)}
+                                  onBlur={peek.hide}
+                                >
+                                  {n}
+                                </Link>
+                              )}
+                            </td>
+                          );
+                        })}
+                        <td className="hm-total">{total}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              ))}
+            </table>
+          </div>
         </>
       )}
-
-      <div className="section-bar">
-        <h2 className="section-title">Groups by batch</h2>
-        <div className="segmented" role="group" aria-label="Order groups">
-          {(["taxonomy", "size", "growth"] as Order[]).map((o) => (
-            <button key={o} type="button" aria-pressed={order === o} onClick={() => setOrder(o)}>
-              {o === "taxonomy" ? "By industry" : o === "size" ? "Largest" : "Fastest growing"}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="table-wrap">
-        <table className="heatmap">
-          <thead>
-            <tr>
-              <th className="hm-name">Group</th>
-              {batches.map((b) => (
-                <th key={b} className="hm-cell" title={batchTitle(b, upcoming)}>
-                  {b}
-                </th>
-              ))}
-              <th className="hm-total">Total</th>
-            </tr>
-          </thead>
-          {sections.map((s) => (
-            <tbody key={s.title}>
-              <tr className="hm-section">
-                <th colSpan={batches.length + 2}>{s.href ? <Link to={linkTo(s.href)}>{s.title}</Link> : s.title}</th>
-              </tr>
-              {s.groups.map((g) => {
-                const row = rowOf(g);
-                const total = sum(row);
-                return (
-                  <tr key={g.id} className={total ? "" : "hm-empty"}>
-                    <td className="hm-name">
-                      <Link to={linkTo(`/${g.industry}/${g.id}`)} title={g.why}>
-                        {g.name}
-                      </Link>
-                    </td>
-                    {row.map((n, i) => {
-                      const b = batches[i]!;
-                      return (
-                        <td key={b} className={`hm-cell${n / max > 0.45 ? " hot" : ""}`} style={{ "--heat": n / max } as React.CSSProperties}>
-                          {n > 0 && (
-                            <Link
-                              className="hm-chip"
-                              to={linkTo(`/${g.industry}/${g.id}`, { batch: b })}
-                              aria-label={`${g.name}, ${batchName(b)}: ${n} ${n === 1 ? "company" : "companies"}`}
-                              onPointerEnter={(e) => e.pointerType === "mouse" && peek.show(g, b, e.currentTarget)}
-                              onPointerLeave={peek.hide}
-                              onFocus={(e) => peek.show(g, b, e.currentTarget, 0)}
-                              onBlur={peek.hide}
-                            >
-                              {n}
-                            </Link>
-                          )}
-                        </td>
-                      );
-                    })}
-                    <td className="hm-total">{total}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          ))}
-        </table>
-      </div>
       {peek.at && <CellCard at={peek.at} companies={shown} />}
     </div>
   );
 }
 
-type Peek = { group: Group; batch: BatchCode; rect: DOMRect };
+const periodName = (p: Period) => (p.isYear ? p.id : batchName(p.batches[0]!));
+
+function PeriodLabel({ period }: { period: Period }) {
+  if (!period.isYear) return period.id;
+  return (
+    <>
+      <span className="century">{period.id.slice(0, 2)}</span>
+      {period.id.slice(2)}
+    </>
+  );
+}
+
+function rangeText(begun: string[], upcoming: string | null): string {
+  const first = begun[0];
+  if (!first) return upcoming ? `The first ${upcoming} companies.` : "";
+  const range = begun.length > 1 ? `${first} to ${begun.at(-1)}` : first;
+  return `${range}${upcoming ? `, and the first ${upcoming} companies` : ""}.`;
+}
+
+type Peek = { group: Group; period: Period; rect: DOMRect };
 
 const PEEK_DELAY = 150;
 
@@ -161,11 +191,11 @@ function usePeek() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const open = useRef(false);
 
-  const show = useCallback((group: Group, batch: BatchCode, el: HTMLElement, delay = PEEK_DELAY) => {
+  const show = useCallback((group: Group, period: Period, el: HTMLElement, delay = PEEK_DELAY) => {
     clearTimeout(timer.current);
     const reveal = () => {
       open.current = true;
-      setAt({ group, batch, rect: el.getBoundingClientRect() });
+      setAt({ group, period, rect: el.getBoundingClientRect() });
     };
     if (open.current || delay === 0) reveal();
     else timer.current = setTimeout(reveal, delay);
@@ -204,8 +234,8 @@ const CARD_ROOM = 300;
 const CARD_LIMIT = 6;
 
 function CellCard({ at, companies }: { at: Peek; companies: Company[] }) {
-  const { group, batch, rect } = at;
-  const inCell = companies.filter((c) => c.group === group.id && c.batch === batch).sort((a, b) => (b.teamSize ?? 0) - (a.teamSize ?? 0) || a.name.localeCompare(b.name));
+  const { group, period, rect } = at;
+  const inCell = companies.filter((c) => c.group === group.id && period.batches.includes(c.batch)).sort((a, b) => (b.teamSize ?? 0) - (a.teamSize ?? 0) || a.name.localeCompare(b.name));
   const below = window.innerHeight - rect.bottom > CARD_ROOM || rect.top < CARD_ROOM;
   const left = Math.min(Math.max(12, rect.left + rect.width / 2 - CARD_WIDTH / 2), window.innerWidth - CARD_WIDTH - 12);
   const style = below ? { left, top: rect.bottom + 8 } : { left, bottom: window.innerHeight - rect.top + 8 };
@@ -215,7 +245,7 @@ function CellCard({ at, companies }: { at: Peek; companies: Company[] }) {
       <div className="cell-card-head">
         <strong>{group.name}</strong>
         <span>
-          {batchName(batch)} · {inCell.length} {inCell.length === 1 ? "company" : "companies"}
+          {periodName(period)} · {inCell.length} {inCell.length === 1 ? "company" : "companies"}
         </span>
       </div>
       <ul>
@@ -252,12 +282,20 @@ function Kpi({ label, value, note, href }: { label: string; value: string; note:
   );
 }
 
-function FormMix({ companies, batches, active, onToggle }: { companies: Company[]; batches: BatchCode[]; active: string[]; onToggle: (f: (typeof FORMS)[number]) => void }) {
-  const { upcoming } = useIndex().dataset;
+function FormMix({ companies, periods, active, onToggle, onPick }: { companies: Company[]; periods: Period[]; active: Form[]; onToggle: (f: Form) => void; onPick: (p: Period) => void }) {
+  const columns = useMemo(
+    () =>
+      periods.map((period) => {
+        const own = companies.filter((c) => period.batches.includes(c.batch));
+        return { period, total: own.length, parts: FORMS.map((f) => ({ form: f, n: own.filter((c) => c.form === f).length })).filter((x) => x.n > 0) };
+      }),
+    [companies, periods],
+  );
+  const unit = periods[0]?.isYear ? "year" : "batch";
   return (
-    <section className="form-mix" aria-label="What kind of product, by batch">
+    <section className="form-mix" aria-label={`What kind of product, by ${unit}`}>
       <div className="section-bar">
-        <h2 className="section-title">What kind of product, by batch</h2>
+        <h2 className="section-title">What kind of product, by {unit}</h2>
         <div className="legend">
           {FORMS.map((f) => (
             <button key={f} type="button" className="legend-item" aria-pressed={active.includes(f)} title={FORM_HINT[f]} onClick={() => onToggle(f)}>
@@ -267,25 +305,20 @@ function FormMix({ companies, batches, active, onToggle }: { companies: Company[
           ))}
         </div>
       </div>
-      <div className="mix-rows">
-        {batches.map((b) => {
-          const inBatch = companies.filter((c) => c.batch === b);
-          return (
-            <div key={b} className="mix-row">
-              <span className="mix-label" title={batchTitle(b, upcoming)}>
-                {b}
-              </span>
-              <span className="mix-bar">
-                {FORMS.map((f) => {
-                  const n = inBatch.filter((c) => c.form === f).length;
-                  if (!n) return null;
-                  return <span key={f} className={`mix-seg form-bg-${f}`} style={{ flexGrow: n }} title={`${batchName(b)} · ${FORM_LABEL[f]}: ${n} (${Math.round((n / inBatch.length) * 100)}%)`} />;
-                })}
-              </span>
-              <span className="mix-total">{inBatch.length}</span>
-            </div>
-          );
-        })}
+      <div className="mix">
+        {columns.map(({ period, total, parts }) => (
+          <button key={period.id} type="button" className="mix-col" aria-label={`Show only ${periodName(period)}: ${number.format(total)} ${total === 1 ? "company" : "companies"}`} onClick={() => onPick(period)}>
+            <span className="mix-total">{number.format(total)}</span>
+            <span className="mix-bar">
+              {parts.map(({ form, n }) => (
+                <span key={form} className={`mix-seg form-bg-${form}`} style={{ flexGrow: n }} title={`${periodName(period)} · ${FORM_LABEL[form]}: ${n} (${Math.round((n / total) * 100)}%)`} />
+              ))}
+            </span>
+            <span className="mix-label" title={period.title}>
+              <PeriodLabel period={period} />
+            </span>
+          </button>
+        ))}
       </div>
     </section>
   );

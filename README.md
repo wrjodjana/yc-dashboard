@@ -1,14 +1,16 @@
 # Cohort
 
-A full-screen dashboard of the last eight YC batches, with companies sorted into stable groups of the same buyer and product. Each group has a line on why its companies belong together.
+A full-screen dashboard of every YC company since 2005, with companies sorted into stable groups of the same buyer and product. Each group has a line on why its companies belong together.
 
 Live: https://wrjodjana.github.io/yc-dashboard/
 
 ## How it works
 
-- `scripts/build-data.ts` fetches the [yc-oss](https://github.com/yc-oss/api) copy of the YC directory, takes the eight most recent batches that have started, and embeds each company with a local model (`bge-base-en-v1.5`, no API key).
+- `scripts/build-data.ts` fetches the [yc-oss](https://github.com/yc-oss/api) copy of the YC directory, takes every batch that has started plus the next one, and embeds each company with a local model (`bge-base-en-v1.5`, no API key).
+- The page loads `companies.json` first and `descriptions.json` after it, so the first view is fast. `dataset.json` holds both, for the chat server.
+- Year filters live in the URL: `years=2022-` (since 2022), `years=2015-2019`, `years=2021`, and `batch=W21,S21` for single batches. Charts show years for long ranges and batches for short ones.
 - `data/taxonomy.json` holds the industries and groups. `data/assignments.json` puts each company in a group and gives its form (Agent, Copilot, Infra / API, ...). Both are reviewed like code, so builds never rename or reshuffle groups.
-- A company that is not in `assignments.json` yet gets the group it is most similar to and is marked "auto" in the UI. If it matches no group well, it goes to "Needs review".
+- A company that is not in `assignments.json` yet gets the group it is most similar to and is marked "auto" in the UI. If it matches no group well, or YC does not say what it does, it goes to "Needs review".
 - The **Propose taxonomy changes** workflow (run it by hand in the Actions tab) opens a pull request that adds new companies to `assignments.json`, with the three closest groups for each one, for a person to check.
 
 ## Ask (chat)
@@ -43,7 +45,7 @@ GitHub Actions deploys to GitHub Pages on every push to `main` and every day at 
 
 ```sh
 npm ci
-npm run data   # fetch and embed; about 3 minutes the first time, then seconds
+npm run data   # fetch and embed; about 4 minutes the first time, then seconds
 npm run dev
 ```
 

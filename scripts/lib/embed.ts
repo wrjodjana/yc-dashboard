@@ -19,6 +19,7 @@ export async function embedAll(texts: string[], cacheDir: string): Promise<Float
   if (missing.length) {
     const extract = await pipeline("feature-extraction", MODEL, { dtype: "fp32" });
     const byKey = new Map(keys.map((k, i) => [k, texts[i]!]));
+    missing.sort((a, b) => byKey.get(a)!.length - byKey.get(b)!.length);
     const BATCH = 32;
     for (let i = 0; i < missing.length; i += BATCH) {
       const chunk = missing.slice(i, i + BATCH);

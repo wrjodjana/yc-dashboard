@@ -3,8 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { AskButton } from "../components/AskButton";
 import { CompanyTable } from "../components/CompanyTable";
 import { LinkIcon, StarIcon } from "../components/icons";
-import { Logo } from "../components/Logo";
 import { SaveButton } from "../components/SaveButton";
+import { TileLogos } from "../components/TileLogos";
 import { useIndex } from "../lib/data";
 import { hasFilters, matches } from "../lib/filters";
 import { number } from "../lib/labels";
@@ -52,7 +52,7 @@ export function SavedView() {
       }
       missingNote={(n, missing) => (
         <>
-          <span>{plural(n, "saved item is", "saved items are")} no longer in the data, because the company left the batches shown here or the group changed.</span>
+          <span>{plural(n, "saved item is", "saved items are")} no longer in the data, because YC removed the company or the group changed.</span>
           <button type="button" className="button" onClick={() => remove(missing)}>
             Remove {n === 1 ? "it" : "them"}
           </button>
@@ -231,19 +231,9 @@ function SavedList({ list: saved, title, intro, actions, banner, missingNote, em
           <h2 className="section-title">
             Companies{hasFilters(filters) && shown.length < found.companies.length ? ` - ${shown.length} of ${found.companies.length} match the filters` : ""}
           </h2>
-          <CompanyTable companies={shown} showGroup />
+          <CompanyTable companies={shown} showGroup query={filters.q} />
         </section>
       )}
     </div>
-  );
-}
-
-function TileLogos({ companies }: { companies: Company[] }) {
-  return (
-    <span className="logos">
-      {companies.slice(0, 5).map((c) => (
-        <Logo key={c.id} src={c.logo} name={c.name} size={20} />
-      ))}
-    </span>
   );
 }

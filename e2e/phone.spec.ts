@@ -11,3 +11,16 @@ test("on a phone the industry list opens from the menu button", async ({ page })
   await expect(rail).not.toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });
+
+test("on a phone the year menu fits the screen", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Pick years" }).click();
+  const panel = (await page.locator(".years-panel").boundingBox())!;
+  const { width, height } = page.viewportSize()!;
+  expect(panel.x).toBeGreaterThanOrEqual(0);
+  expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+  expect(panel.y + panel.height).toBeLessThanOrEqual(height);
+  await page.getByRole("group", { name: "Years" }).getByRole("button", { name: "10 years" }).click();
+  await expect(page).toHaveURL(/years=2017-/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+});

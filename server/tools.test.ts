@@ -52,9 +52,9 @@ function run(name: string, input: unknown, readPage: ReadPage = async () => Prom
 }
 
 describe("overview", () => {
-  it("gives every industry and group with its count per batch", () => {
+  it("gives every industry and group with its count per year", () => {
     expect(dashboard.overview).toContain("W26 = Winter 2026 (not started, YC is still adding companies)");
-    expect(dashboard.overview).toContain("Healthcare (id health): 1 companies, per batch 0 1");
+    expect(dashboard.overview).toContain("Healthcare (id health): 1 companies, per year 0 1");
     expect(dashboard.overview).toContain("robots | Farm robots | 1 | 1 0 | Work on farms.");
   });
 });
@@ -80,8 +80,9 @@ describe("find_companies", () => {
 describe("rank_groups", () => {
   it("counts each group exactly and sorts by the change", async () => {
     const out = (await run("rank_groups", { batches: ["W26"], compared_to: ["F25"] })) as string;
+    expect(((await run("rank_groups", { batches: ["2026"], compared_to: ["2025"] })) as string).split("\n").slice(1)).toEqual(out.split("\n").slice(1));
     expect(out.split("\n").slice(2)).toEqual(["dental | Dental | Healthcare | 0 | 1 | +1", "robots | Farm robots | Robotics | 1 | 0 | -1"]);
-    expect(await run("rank_groups", { batches: ["W99"] })).toBe("Unknown batches: W99. Use F25, W26.");
+    expect(await run("rank_groups", { batches: ["W99"] })).toBe("Unknown batches or years: W99. Use years from 2025, 2026 or batches from F25, W26.");
   });
 });
 

@@ -57,6 +57,10 @@ export function normalise(company: FeedCompany, batch: Batch): BaseCompany {
   };
 }
 
+const MIN_TEXT = 16;
+
+export const saysWhatItDoes = (c: BaseCompany) => c.oneLiner.length + c.description.length >= MIN_TEXT;
+
 export function embeddingText(c: BaseCompany): string {
   return [c.name, c.oneLiner, c.description, c.tags.join(", ")]
     .map((part) => part.replace(/[.\s]+$/, ""))

@@ -248,7 +248,7 @@ kbd {
   color: var(--ink);
 }
 
-.chips .chip.upcoming::after {
+.chip.upcoming::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -387,6 +387,13 @@ kbd {
   margin: 0;
 }
 
+.menu-option.apart {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  padding-top: 12px;
+}
+
 .checkbox {
   appearance: none;
   flex-shrink: 0;
@@ -425,6 +432,131 @@ kbd {
 .batch-slot {
   display: flex;
   flex: 0 0 auto;
+}
+
+.years-panel {
+  width: 484px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.years-panel > .chips {
+  align-self: flex-start;
+}
+
+.year-range {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.year-range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-range-head strong {
+  font-size: 16px;
+}
+
+.year-range-head .muted {
+  font-size: 13px;
+}
+
+.year-bars {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+}
+
+.year-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+  border-radius: 6px;
+}
+
+.year-bar:hover {
+  background: var(--wash);
+}
+
+.year-bar-track {
+  width: 100%;
+  height: 76px;
+  padding: 4px 2px 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.year-bar .bar {
+  border-radius: 4px 4px 2px 2px;
+}
+
+.year-bar.off .bar {
+  background: var(--line);
+}
+
+.year-bar-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.year-bar.off .year-bar-label {
+  color: var(--faint);
+}
+
+.year-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-selects .select {
+  height: 32px;
+  padding: 0 6px 0 12px;
+}
+
+.year-selects .small {
+  margin-left: auto;
+}
+
+.batch-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.batch-pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.batch-pick-list .chip {
+  width: 46px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.batch-pick-list .chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
 }
 
 .chips-ruler {
@@ -628,6 +760,7 @@ kbd {
 }
 
 .main {
+  container: main / inline-size;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
@@ -952,6 +1085,36 @@ td.col-batch {
   text-underline-offset: 3px;
 }
 
+.status {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+}
+
+.status-public,
+.status-acquired {
+  color: color-mix(in oklch, var(--positive) 70%, black);
+  background: color-mix(in oklch, var(--positive) 9%, white);
+  border-color: color-mix(in oklch, var(--positive) 25%, white);
+}
+
+.show-more {
+  width: 100%;
+  height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+}
+
+.show-more:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
 .dot-hiring {
   width: 6px;
   height: 6px;
@@ -1025,6 +1188,27 @@ td.col-batch {
   align-items: center;
   gap: 4px;
   width: 40px;
+}
+
+.batch-bars.dense {
+  gap: 1px;
+}
+
+.dense .bar-col {
+  width: 25px;
+}
+
+.dense .bar-track {
+  width: 14px;
+}
+
+.dense .bar {
+  border-radius: 4px 4px 2px 2px;
+}
+
+.dense .bar-count,
+.dense .bar-label {
+  font-size: 10px;
 }
 
 button.bar-col {
@@ -1349,17 +1533,27 @@ a.kpi:hover {
   border-radius: 50%;
 }
 
-.mix-rows {
+.mix {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+  margin: 0 -4px -8px;
 }
 
-.mix-row {
-  display: grid;
-  grid-template-columns: 40px 1fr 44px;
+.mix-col {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
+  padding: 6px 3px;
+  border-radius: 9px;
+  transition: background-color 0.22s var(--ease);
+}
+
+.mix-col:hover {
+  background: var(--wash);
 }
 
 .mix-label,
@@ -1370,19 +1564,22 @@ a.kpi:hover {
 }
 
 .mix-total {
-  text-align: right;
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .mix-bar {
   display: flex;
+  flex-direction: column;
   gap: 2px;
-  height: 20px;
+  width: 100%;
+  height: 168px;
 }
 
 .mix-seg {
   flex-basis: 0;
-  min-width: 3px;
-  border-radius: 6px;
+  min-height: 2px;
+  border-radius: 4px;
 }
 
 .segmented {
@@ -1436,6 +1633,7 @@ a.kpi:hover {
 
 .heatmap .hm-cell {
   width: 68px;
+  padding: 0 2px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1445,7 +1643,20 @@ a.kpi:hover {
   color: var(--muted);
 }
 
+.heatmap th.hm-cell button {
+  width: 100%;
+  height: 28px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap th.hm-cell button:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
 .hm-chip {
+  min-width: 26px;
   display: grid;
   place-items: center;
   height: 28px;
@@ -1562,10 +1773,6 @@ a.hm-chip:focus-visible {
 
 .heatmap tr.hm-section th a:hover {
   color: var(--ink);
-}
-
-.heatmap tr.hm-empty {
-  color: var(--faint);
 }
 
 .heatmap tbody tr:not(.hm-section):hover td.hm-name,
@@ -2557,6 +2764,31 @@ a.hm-chip:focus-visible {
   cursor: not-allowed;
 }
 
+@container main (max-width: 1040px) {
+  .table-wrap:has(> .heatmap),
+  .mix {
+    overflow-x: auto;
+  }
+
+  .heatmap .hm-name {
+    min-width: 200px;
+  }
+
+  .mix-col {
+    min-width: 23px;
+    padding: 6px 1px;
+  }
+
+  .mix-total,
+  .mix-label {
+    font-size: 11px;
+  }
+
+  .century {
+    display: none;
+  }
+}
+
 @media (max-width: 1439px) {
   .brand {
     width: auto;
@@ -2657,6 +2889,26 @@ a.hm-chip:focus-visible {
 
   .search {
     width: 200px;
+  }
+
+  .years-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 484px;
+  }
+
+  .years-panel .select {
+    flex: 1;
+  }
+
+  .year-selects {
+    flex-wrap: wrap;
+  }
+
+  .batch-bars {
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
   }
 
   .table-wrap {
